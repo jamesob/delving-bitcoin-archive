@@ -21,3 +21,9 @@ I look forward to your technical critiques and finding out where this mechanism 
 
 -------------------------
 
+bkeroack | 2026-11-29 18:37:42 UTC | #2
+
+Interesting. Before anyone reflexively dismisses this, consider that Ark has a mandatory time-based refresh interval as well.
+
+-------------------------
+
