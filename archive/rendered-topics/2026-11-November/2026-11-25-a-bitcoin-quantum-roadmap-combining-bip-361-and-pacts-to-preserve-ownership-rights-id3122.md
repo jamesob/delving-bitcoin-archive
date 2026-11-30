@@ -27,3 +27,13 @@ Thoughts and comments?
 
 -------------------------
 
+statoshi | 2026-11-30 17:29:17 UTC | #2
+
+My general view is that it's a decent start, but insufficient.
+
+1. I'm generally skeptical of any scheme that requires bitcoin holders to take action prior to a migration in order to claim ownership of funds after a deprecation of ECDSA. Not because I think it's a bad proposal, but because I expect very few users will actually take advantage of the functionality.
+
+2. I believe it will be desirable to have as many post-ECDSA deprecation funds recovery options available as we can stomach supporting so that as few users as possible end up in a situation where their funds are permanently frozen.
+
+-------------------------
+

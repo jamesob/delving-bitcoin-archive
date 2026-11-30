@@ -1,0 +1,370 @@
+# Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin
+
+nazirk | 2026-11-30 16:44:00 UTC | #1
+
+# Background
+
+**For the full motivation behind this proposal, see our [blog post](https://lclhost.org/blog/naest).**
+
+In preparation for a CRQC, the Bitcoin community has been in search of cryptographically conservative signature schemes. Some of this research has culminated in the excellent SHRINCS proposal, which adapts two battle-tested hash-based signature schemes to the constraints of the Bitcoin blockchain.
+
+Unfortunately, the very nature of these schemes is such that they are somewhat inflexible–they do not support many of the features that Bitcoiners depend on in their day-to-day workflows. The question everyone is asking is: can we remain in Bitcoin's conservative trust window while preserving some of these beloved features?
+
+We believe that it is in fact possible. To that end, we are excited to share some constructions we've designed on top of a family of quantum-secure signature schemes known as FAEST.
+
+This writeup briefly explains how FAEST works, then introduces NAEST (Nested FAEST) in two variants: a simpler one that supports watch-only wallets, and a more advanced one that supports both watch-only wallets and stealth addresses with a single proving statement.
+
+Our goal with this research is to offer the community a chance to consider an alternative "stateless" path for SHRINCS (with the caveat that SHRINCS's native hybrid key format would need to be replaced).
+
+## FAEST in brief
+
+Ordinary FAEST signs by proving knowledge of an AES key. Schematically, its public key is $(x,y)$, its secret key is $\mathrm{sk}$, and the proved relation is
+
+$$
+\mathcal{R}_{\mathrm{FAEST}}
+=\left\{\bigl((x,y);\mathrm{sk}\bigr)
+\;:\; y=\operatorname{AES}(\mathrm{sk}, x)\right\}.
+$$
+
+The semicolon separates public inputs from the private witness, the secret value the signer proves it knows. A QuickSilver-based protocol checks the correctness of the AES computation using VOLE correlations supplied by VOLE-in-the-Head, with pseudorandomness generated using pseudorandom generators (PRGs). Fiat–Shamir then binds the proof to the public key and the message we want to sign. The security of the overall scheme rests on conservative assumptions about AES and hash functions. An important property is that, unlike traditional stateless hash-based signatures, it is truly stateless: signing consumes no one-time keys and needs no persistent signing counter. For more details, see the [FAEST specification](https://faest.info/faest-spec-v3.0.pdf).
+
+## How to modify FAEST for advanced Bitcoin features
+
+FAEST's proof system is what makes it flexible. VOLE-in-the-Head lets a prover show that it knows a witness satisfying any circuit, and FAEST uses it for one circuit: a single AES evaluation. To modify FAEST, we extend the statement and leave the proof system alone. The prover commits to a larger witness and proves more constraints about it. The commitments, VOLE correlations, QuickSilver checks and Fiat–Shamir transform stay as they are.
+
+The tradeoff is that each extension has to be built into the verifier ahead of time, and each one makes signatures larger.
+
+# Watch-only wallets from nested AES
+
+First, we'd like to propose an extension that enables watch-only wallets from nested AES. This is a simple scheme and paints a nice picture of FAEST's flexibility.
+
+For illustration, use AES-128 and a public constant $x_0$ fixed once for the entire scheme, identical for every wallet. The signing wallet retains $\mathrm{sk}$ and computes
+
+$$
+y_0=\operatorname{AES}(\mathrm{sk}, x_0).
+$$
+
+Unlike the output in ordinary FAEST, this intermediate $y_0$ is kept confidential. It serves as a viewing key that can be shared with the watch-only device, but spending still requires knowledge of $\mathrm{sk}$. For each child $i$, either wallet computes
+
+$$
+y_1^{(i)}=\operatorname{AES}(y_0, x_i).
+$$
+
+The public child key is $(x_i,y_1^{(i)})$, from which an address can be constructed.
+
+It remains to show how both wallets can independently derive $x_i$. For child inputs, the signing wallet independently samples a confidential seed $s$ and shares it with the watch-only device along with $y_0$. A pseudorandom function (PRF), keyed by $s$, maps each index $i$ to a reproducible 128-bit value:
+
+$$
+x_i=\operatorname{PRF}(s,i),
+$$
+
+where $\operatorname{PRF}(s,i)$ denotes the 128-bit output on input $i$ under key $s$. Both wallets can regenerate the inputs deterministically. Under the PRF's security assumption, the sequence looks random to an observer without $s$. Outputs equal to $x_0$ or an earlier input are skipped. The scheme is illustrated in the diagram below.
+
+![f0e93cae-a36d-441f-a134-f88628b75b1e|690x442](upload://uJgShPiZxOpZA56wkKOFjflLVVk.png)
+
+To summarize, the table below shows which values each party can access or compute through this protocol. It assumes the watch-only device has received the viewing descriptor and the observer sees a published child public key, but no viewing data.
+
+| Variable | What it means | Signing device | Watch-only device | External Observer |
+|----|----|----|----|----|
+| $\mathrm{sk}$ | Master spending secret, needed for the combined proof. | Yes | No | No |
+| 𝑠 | Confidential PRF key for generating child inputs. | Yes | Yes | No |
+| 𝑖 | Unpublished counter used as the PRF input. | Yes | Yes | No |
+| 𝑥₀ | Public plaintext constant shared by every wallet in the scheme. | Yes | Yes | Yes |
+| 𝑥ᵢ | Public plaintext for child i, generated by the PRF. | Yes | Yes | Yes |
+| 𝑦₀ | Confidential viewing key, used as the AES key for children. | Yes | Yes | No |
+| 𝑦₁⁽ⁱ⁾ | Public AES output for child i; paired with xᵢ in its verification key. | Yes | Yes | Yes |
+
+Wallets without watch-only access keep both $s$ and $y_0$ locally and generate addresses themselves. Every wallet uses the same nested relation and on-chain format, whether or not it shares viewing data.
+
+Finally, to spend, the signing device proves both AES computations together in one zero-knowledge proof bound to the transaction:
+
+$$
+\mathcal{R}_{\mathrm{nested}}
+=\left\{
+\bigl((x_i,y_1^{(i)});(\mathrm{sk},y_0)\bigr)
+\;:\;
+\begin{aligned}
+y_0&=\operatorname{AES}(\mathrm{sk}, x_0)\\
+y_1^{(i)}&=\operatorname{AES}(y_0, x_i)
+\end{aligned}
+\right\}.
+$$
+
+The signer uses its master secret for every child, so separate child signing keys are unnecessary. Each spend proves only that child's two computations, regardless of how many other addresses exist. The watch-only device knows $y_0$ and could prove the outer computation alone, but the inner computation is what requires the spending-secret witness. Generating $x_i$ remains outside the proof, so the PRF adds no signature overhead and neither $s$ nor $i$ is published.
+
+Note that keeping $y_0$ confidential is essential for unlinkability: anyone who learns it can recognize the wallet's public child keys. Given $y_0$ and a public key $(x_i,y_1^{(i)})$, an observer can check whether
+
+$$
+\operatorname{AES}(y_0, x_i)=y_1^{(i)}.
+$$
+
+This is why $y_0$ must remain hidden in the spending proof. A security proof of the modified construction remains future work.
+
+### Hierarchical watch-only derivation
+
+The construction above supports one level of derivation. Additional AES nesting could extend the viewing hierarchy: with three AES computations, each first-level child could itself have many children:
+
+$$
+\begin{aligned}
+y_0 &= \operatorname{AES}(\mathrm{sk},x_0),\\
+y_1^{(i)} &= \operatorname{AES}(y_0,x_i),\\
+y_2^{(i,j)} &= \operatorname{AES}(y_1^{(i)},x_{i,j}).
+\end{aligned}
+$$
+
+In this deeper tree, both $y_0$ and $y_1^{(i)}$ would be confidential intermediate viewing keys. A wallet receiving $y_0$ and the necessary PRF keys could derive the entire tree. A wallet receiving only $y_1^{(1)}$ and that branch's PRF key could generate inputs $x_{1,j}$ and derive descendants of branch 1. This would allow separate accounts to have their own viewing descriptors, or a service to receive access to only one branch.
+
+Each additional AES layer would increase the signature size in this approach, so deeper hierarchies may be impractical without further optimization.
+
+### Estimated size overhead
+
+For the two-AES construction, the public-key size stays at 32 bytes. The child key $(x_i,y_1^{(i)})$ contains two 16-byte values, just like ordinary FAEST-128f. ^[The more compact FAEST-128s v3 has a 4,066-byte signature, but verification takes 1.679 ms in the same benchmark—about seven times longer. We therefore prioritize 128f for Bitcoin. See Tables 3.2 and 9.1.] The viewing key $y_0$ and PRF key $s$ remain private, and the global constant $x_0$ needs no per-key encoding.
+
+The signature size grows because the proof checks an additional AES computation, while sharing the commitment and checking machinery. For a back-of-the-envelope estimate, assume the combined circuit doubles the extended witness from 960 to 1,920 bits, with all other parameters unchanged. At the FAEST-128f setting of 17 VOLE groups, the witness-dependent part contributes 17 signature bits per witness bit. This follows from the size formula in [FAEST §3.1](https://faest.info/faest-spec-v3.0.pdf):
+
+$$
+\Delta |\sigma|
+\approx \frac{17\,(1{,}920-960)}{8}
+=2{,}040\ \text{bytes},
+$$
+
+$$
+|\sigma_{\mathrm{nested}}|
+\approx 5{,}170+2{,}040
+=7{,}210\ \text{bytes}.
+$$
+
+
+| Construction | Public key | Signature |
+|----|---:|---:|
+| Ordinary FAEST-128f v3 | 32 B | 5,170 B |
+| Proposed nested AES-128 | 32 B | ≈7,210 B |
+
+The estimated increase is **about 2.0 KB, or 39%**, with no increase in public-key size. Further optimization may reduce the signature size.
+
+### Limitations
+
+[BIP32](https://bips.dev/32/) supports recursive derivation and allows subtrees to be exported with viewing or spending authority. The present one-level construction provides a more limited capability: one viewing descriptor generates receiving addresses, while the signing device retains the spending secret. The deeper viewing hierarchy described above is a proposed extension.
+
+**Accounts.** The basic two-AES construction gives a viewing key access to every address under its root and different derivation seeds do not isolate accounts that share that viewing key. To give a device access to only one account, the signing device can derive a separate root and viewing descriptor for each account from a common master seed. Alternatively, the additional AES nesting described above could support a hierarchy of viewing keys, at the cost of larger signatures.
+
+**Spending delegation.** The current construction uses the same root secret to authorize spends from every child and it does not provide separate child signing keys.
+
+## One relation for both wallet modes
+
+To support stealth addresses, we need a receiving value that Bob can advertise without giving observers a way to recognize his outputs. In the nested construction above, advertising $y_0$ also exposes the viewing key: anyone can check whether $\operatorname{AES}(y_0,x_i)=y_1^{(i)}$.
+
+Our second construction swaps the roles. $y_0$ becomes the *plaintext*, and a fresh per-output secret becomes the *key*. The two wallet modes then differ in how this key is obtained.
+
+The signing device holds a root spending secret $\mathrm{sk}$. Fix two public constants for the entire scheme: a plaintext $x_0$ and a nonzero block $\Delta$. Using AES-128, compute
+
+$$
+y_0=\operatorname{AES}(\mathrm{sk},x_0).
+$$
+
+The value $y_0$ is a reusable receiving value. It can be given to a watch-only wallet or advertised to senders.
+
+For each output, use a fresh 128-bit key $K$ and compute
+
+$$
+\begin{aligned}
+y_1&=\operatorname{AES}(K,y_0),\\
+y_2&=\operatorname{AES}(K,y_0\oplus\Delta).
+\end{aligned}
+$$
+
+The ordered pair
+
+$$
+\mathrm{pk}=(y_1,y_2)
+$$
+
+is the output’s 32-byte public verification key. An address or locking script would commit to this pair.  The exact Bitcoin encoding is left open.
+
+The two modes differ in how $K$ is obtained:
+
+* **Watch-only derivation:** the watch-only device and signing device derive $K$ deterministically from a confidential seed.
+* **Stealth addresses:** the sender and recipient establish $K$, for example using an appropriate post-quantum KEM.
+
+But both modes use the same verification-key format and spending relation.
+
+![faest-design-2-data-flow|690x485](upload://mGn37CgVsAxgPrQ6wWylwYMdFno.png)
+
+### Watch-only address derivation
+
+The signing device creates a confidential derivation seed $s$ and sends the viewing key
+
+$$
+(y_0,s)
+$$
+
+to the watch-only device.
+
+Locally at the device, a pseudorandom function keyed by $s$ maps each index $i$ to a reproducible AES key:
+
+$$
+K_i=\operatorname{PRF}(s,i),
+$$
+
+where $\operatorname{PRF}(s,i)$ denotes the 128-bit output on input $i$ under key $s$. For each index $i$, the device computes
+
+$$
+\begin{aligned}
+y_1^{(i)}&=\operatorname{AES}(K_i,y_0),\\
+y_2^{(i)}&=\operatorname{AES}(K_i,y_0\oplus\Delta).
+\end{aligned}
+$$
+
+It can generate receiving addresses and monitor their outputs while the signing device stays offline. Both wallets follow the same index convention and address-discovery policy.
+
+To spend, the signing device regenerates $K_i$ from $s$, or receives it from the device, and combines it with $\mathrm{sk}$ to produce the spending proof.
+
+#### Accounts and viewing hierarchies
+
+Separate account seeds can be derived from a master viewing seed. An account descriptor contains $y_0$ and only that account’s seed. Receiving and change branches can be separated in the same way, using domain-separated derivation.
+
+A watch-only device receiving one account seed can derive that account’s addresses without receiving the seeds for sibling accounts.
+
+Note that this hierarchy lives in the seed derivation and does not require additional AES layers in the spending proof: each output still uses the same three-AES relation, regardless of its account or derivation depth.
+
+### Stealth addresses
+
+Bob generates a keypair $(\mathrm{ek},\mathrm{dk})$ for an appropriate post-quantum key-encapsulation mechanism. His reusable stealth address contains $(y_0,\mathrm{ek})$: the receiving value and the public encapsulation key. He keeps $\mathrm{dk}$ for scanning, while $\mathrm{sk}$ remains the spending secret.
+
+Alice reads this address and encapsulates to $\mathrm{ek}$, obtaining a fresh shared secret $z$ and a public ciphertext $c$. She derives a 128-bit AES key $K$ from $z$ using a domain-separated key-derivation function, then computes
+
+$$
+\mathrm{pk}=
+\left(
+\operatorname{AES}(K,y_0),
+\operatorname{AES}(K,y_0\oplus\Delta)
+\right).
+$$
+
+She sends the payment to the address corresponding to $\mathrm{pk}$ and includes $c$ in the funding transaction, associated with that output. The reusable address and the payment data serve different purposes: $(y_0,\mathrm{ek})$ tells Alice how to pay Bob, while $c$ lets Bob recover this payment's key. Neither $y_0$ nor $\mathrm{ek}$ needs to appear alongside the output. The exact Bitcoin encoding remains open.
+
+Bob scans candidate payments, decapsulates each ciphertext using $\mathrm{dk}$, derives $K$, and checks whether the resulting pair matches the output. A watch-only device can perform this scanning with $(y_0,\mathrm{dk})$, while $\mathrm{sk}$ stays on the signing device. To spend, the payor's device supplies $K$ to the signing device.
+
+This is a stealth-address construction: payments carry a KEM ciphertext as on-chain notification data. [BIP352](https://bips.dev/352/) avoids this data by reusing elliptic-curve input keys for Diffie–Hellman, a capability our symmetric signing primitives do not provide. Generic key agreement from one-way functions alone faces [black-box impossibility results](https://doi.org/10.1145/73007.73012), so our approach adds a separate post-quantum KEM and thus does not achieve notification-free silent payments.
+
+**Regular payments.** To avoid identifying the mode just by the presence of $c$, payments to deterministically derived addresses can use the same ciphertext field. The sender performs a fresh, valid encapsulation and discards its shared secret, while the actual AES key remains $K_i=\operatorname{PRF}(s,i)$. If the sender has no recipient encapsulation key, a fresh throwaway KEM keypair can supply one. The ciphertext is then only cover data, and the receiving wallet recognizes the payment using its derived addresses. 
+
+Alice knows $y_0$ and $K$ for a payment to a stealth address, so she can compute the two outer AES evaluations. She does not know a root key satisfying
+
+$$
+y_0=\operatorname{AES}(\mathrm{sk},x_0).
+$$
+
+The intended security property is that she cannot find any alternative witness satisfying the complete relation either.
+
+Again, neither KEM operations nor key derivation are checked inside the spending proof. They are local wallet operations. Even if the chosen KEM uses lattices, Bitcoin's signature verifier would not need lattice arithmetic. The KEM must also hide which recipient a ciphertext is intended for; secrecy of the shared key alone does not establish that property. The KEM choice and notification format remain open.
+
+### What is public?
+
+The table assumes the device has the relevant derivation or scanning capability.
+
+| Value | Meaning | Signing device | Payor's device | Outside observer |
+|----|----|----|----|----|
+| $\mathrm{sk}$ | Root spending secret | Yes | No | No |
+| $s$ | Seed for deterministic address derivation | Yes | Yes | No |
+| $K$ | Per-output AES key | Yes, when spending | Yes | No |
+| $x_0,\Delta$ | Scheme-wide constants | Yes | Yes | Yes |
+| $y_0$ | Reusable receiving value | Yes | Yes | May be advertised |
+| $y_1,y_2$ | Public child verification key | Yes | Yes | Yes |
+| $\mathrm{ek}$ | Public KEM encapsulation key | Not needed for spending | Yes | Advertised |
+| $\mathrm{dk}$ | Secret KEM scanning key | Not needed for spending | Yes | No |
+| $c$ | Per-payment KEM ciphertext | Available on-chain | Yes | Yes |
+
+For a payment to a stealth address, Alice also knows that payment’s $K$. The deterministic derivation seed $s$ is not needed for this mode. 
+
+Although $y_0$ may be publicly advertised, the spending proof must not reveal which $y_0$ was used, otherwise unlinkability is violated. It is not necessarily secret from everyone but it is hidden in this particular proof.
+
+### The spending proof
+
+The hardware wallet proves all three AES computations together:
+
+$$
+\mathcal R=
+\left\{
+\bigl((y_1,y_2);(\mathrm{sk},K,y_0)\bigr)
+\;:\;
+\begin{aligned}
+y_0&=\operatorname{AES}(\mathrm{sk},x_0),\\
+y_1&=\operatorname{AES}(K,y_0),\\
+y_2&=\operatorname{AES}(K,y_0\oplus\Delta)
+\end{aligned}
+\right\}.
+$$
+
+Again, the semicolon separates public inputs from the private witness. The constants $x_0,\Delta$ are implicit global parameters. One combined QuickSilver-based proof checks the entire relation, with Fiat–Shamir binding it to the transaction and public key. 
+
+## Security intuition
+
+The intended security claim is that finding any satisfying witness for a generated public key is hard, including when the adversary knows $y_0$ or $K$. An alternative witness must satisfy both
+
+$$
+\begin{aligned}
+\operatorname{AES}^{-1}(K',y_1)\oplus\operatorname{AES}^{-1}(K',y_2)&=\Delta,\\
+\operatorname{AES}(\mathrm{sk}',x_0)&=\operatorname{AES}^{-1}(K',y_1).
+\end{aligned}
+$$
+
+For a fresh unknown $K$, the ideal-cipher intuition is that the output pair does not identify $y_0$. Hiding $y_0$ and $K$ in the spending proof aims to preserve this unlinkability after spending. A formal analysis remains open, and full protocol privacy also depends on the KEM and notification mechanism.
+
+Fixing $x_0$ for every wallet introduces a multi-user security loss: when many receiving values $y_0$ are advertised, one AES key guess can be tested against all of them. This tradeoff may be acceptable with one-way-function parameters chosen to account for the number of targets and the desired classical and quantum security levels but concrete bounds and parameter choices remain future work.
+
+### Estimated size and computation
+
+A straightforward adaptation of FAEST’s witness encoding uses:
+
+| Component | Witness bits |
+|----|---:|
+| Two AES keys and their key schedules | $2\times448$ |
+| Three AES encryption computations | $3\times512$ |
+| Hidden intermediate $y_0$ | $128$ |
+| **Total** | **$2,560$** |
+
+The outer encryptions reuse one key schedule. XOR with fixed $\Delta$ requires no additional witness. The underlying witness costs come from [FAEST Table 3.3](https://faest.info/faest-spec-v3.0.pdf#page=15).
+
+Holding the remaining FAEST-128f parameters fixed, its signature-size formula gives
+
+$$
+\begin{aligned}
+|\sigma_{\mathrm{proposed}}|
+&\approx
+5{,}170+
+\frac{17(2{,}560-960)}{8}\\
+&=\boxed{8{,}570\text{ bytes}}.
+\end{aligned}
+$$
+
+See [FAEST §3.1](https://faest.info/faest-spec-v3.0.pdf#page=13).
+
+| Construction | Public verification key | Spending signature | Ciphertext data per new output |
+|----|---:|---:|----|
+| Ordinary FAEST-128f v3 | 32 B | 5,170 B | None required |
+| Proposed three-AES: regular payment, no cover | 32 B | ≈8,570 B | 0 B |
+| Proposed three-AES: stealth payment or regular payment with cover | 32 B | ≈8,570 B | $C_{\mathrm{KEM}}$ B |
+
+This is approximately 3.4 KB above ordinary FAEST-128f, or 1.36 KB above the earlier two-AES construction’s estimate. $C_{\mathrm{KEM}}$ denotes the ciphertext size in bytes for the chosen KEM. Ciphertext data is carried in the transaction creating the output, the spending signature is paid later, when that output is spent. Note that carrying a ciphertext in both modes adds transaction bytes, but does not enlarge the three-AES spending proof. These figures exclude script framing.
+
+## Concluding Thoughts
+
+Schnorr signatures represent a rare ideal. They are compact, fast to verify, and flexible enough that complex protocols can settle without leaving a distinct footprint on-chain. No post-quantum scheme within reach of Bitcoin consensus today offers that same combination of efficiency and capability.
+
+The two constructions we described illustrate this tradeoff: if Bitcoin commits to a single extended FAEST verifier, every user bears the cost of larger signatures whether they need the extra features or not. If instead it supports a minimal verifier alongside extended ones, basic spends stay smaller, but the anonymity set splits and usage becomes fingerprintable.
+
+The question we have to ask: how important are advanced features to the very shape of Bitcoin? It is tempting to treat post-quantum migration purely as a security emergency and leave flexibility for a later soft fork. Maybe Bitcoin gets a second chance at that decision, and maybe it does not.
+
+Whatever the case, we believe the time to have this conversation is now.
+
+What makes FAEST worth investigating in that context is that, while staying within symmetric cryptography, it behaves less like a rigid signature scheme and more like a design-time platform. Because VOLE-in-the-Head can prove knowledge of a witness for an arbitrary circuit (plain FAEST simply fixes that circuit to one AES evaluation), protocol designers can choose which Bitcoin primitives to fold into a single symmetric-key verifier, rather than bolting general-purpose SNARKs onto hash-based signatures later.
+
+Importantly, that is a different kind of flexibility than Schnorr's: any new statement has to be anticipated and committed to in consensus up front, not invented permissionlessly off-chain. Recent papers exploring FAEST [adaptor signatures](https://eprint.iacr.org/2026/2155.pdf), [blind signatures](https://eprint.iacr.org/2026/109.pdf), show how rich the design space is.
+
+We have also been looking into thresholdization. FAEST gives designers more to work with than hash-based schemes do, albeit with caveats. For instance, threshold signing introduces additional commitment and opening data. We expect the resulting signature to be larger than ordinary FAEST, but smaller than collecting $T$ independent signatures, with the precise overhead depending on the commitment construction. Unlike the wallet extensions above, this requires changes to the distributed proving protocol and commitment verification, rather than simply extending the AES relation.
+
+Whatever the community ultimately converges on, we'll support. In the meantime, we're excited to put this construction on the table to instigate discussion around FAEST and its potential.
+
+-------------------------
+
