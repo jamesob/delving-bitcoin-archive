@@ -28,3 +28,9 @@ Thanks.
 
 -------------------------
 
+bitryonix | 2026-11-30 04:22:58 UTC | #2
+
+We are adding signer compatibility to spending conditions so that user sees what signer can and cannot sign that condition. We are also fixing the API for taprim to improve in usability in other projects.
+
+-------------------------
+
