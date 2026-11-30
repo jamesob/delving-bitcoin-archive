@@ -368,3 +368,20 @@ Whatever the community ultimately converges on, we'll support. In the meantime, 
 
 -------------------------
 
+conduition | 2026-11-30 20:29:52 UTC | #2
+
+This is a very cool result! So basically the FAEST relation becomes *"I know an AES key $\mathrm{sk}$ for which $y_1^{(i)} = \mathrm{AES}(\mathrm{AES}(\mathrm{sk}, x_0), x_i)$", and the pubkey is $(x_i, y_1^{(i)})$*, and by increasing the recursion depth we get a greater degree of hierarchy separating the witness (seckey) from the statement (pubkey), which introduces this notion of intermediate keys that can be used to derive child public keys but cannot sign. 
+
+An odd consequence of this design is if you give the intermediate ciphertext $y_0 = \mathrm{AES}(\mathrm{sk}, x_0)$ out, that party can use it as a standard FAEST key to produce signatures as the (non-nested) FAEST pubkey $(x_0, y_1^{(i)})$. This wouldn't be dangerous (as long as public keys properly commit to their degree of nesting), and would actually introduce a novel concept: 'watch only' child keys can sign to authenticate themselves independently of the parent.
+
+I have a couple of questions pertaining to follow-up/alternative research tracks:
+
+1. Have you investigated using recursive proofs? Your current design uses a flat proof of nested AES, but if we consider a proof system that admits recursion, one could perhaps improve the signature size, as the circuit size of a NAEST verifier would be logarithmic in the nesting level, rather than linear. Though this would require a very highly optimized verifier circuit so i'm not sure if it's realistic for FAEST.
+2. Have you surveyed if using other ciphers or one-way functions as the underlying primitive would affect the speed/size performance? (I'm not super familiar with VitH schemes, how easy is it to replace the cipher?)
+3. Have you assessed the **Even-Mansour** variant of FAEST, and its performance when nested? 
+
+
+I would also be curious to know how signing and verification runtime performance is affected by nesting. I'm guessing signing would be a linear slowdown, but what about verification?
+
+-------------------------
+
