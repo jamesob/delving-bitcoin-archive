@@ -385,3 +385,15 @@ I would also be curious to know how signing and verification runtime performance
 
 -------------------------
 
+nazirk | 2026-11-30 20:58:35 UTC | #3
+
+Thanks for the thoughtful questions!  Yes, as you noted, enforcing the nested relation and nesting depth is essential, so we require every spending signature to prove the full nested relation.
+
+1. We left recursive proofs and other proof-composition techniques as future optimization work. The size calculations deliberately use a naive, flat construction, so they should be read as a rough upper-bound estimate under the stated assumptions.
+2. We haven’t done a broad survey of other primitives. SHA-256 was our main alternative, since both AES and SHA-256 are standardized and extensively studied. VOLE-in-the-Head is not inherently tied to AES, but efficiency depends heavily on how the computation is encoded. A naive SHA-256 circuit would be costly with QuickSilver, particularly because of its nonlinear Boolean operations and carry computations in modular additions. Making it competitive would likely require an optimized encoding or a proof system tailored to that computation, which remains a research direction.
+3. We haven’t benchmarked the nested construction yet, so the quoted signature sizes come from applying FAEST’s size formula to the larger witness required by nesting. We plan to benchmark it soon and would be open to including FAEST-EM in that evaluation. For this initial writeup, we focused on ordinary AES-based FAEST for the reasons above.
+
+Regarding runtime, we expect both signing and verification to grow roughly linearly with the number of AES computations. But again, we haven’t benchmarked the nested construction yet, so concrete signing and verification times remain to be measured.
+
+-------------------------
+
