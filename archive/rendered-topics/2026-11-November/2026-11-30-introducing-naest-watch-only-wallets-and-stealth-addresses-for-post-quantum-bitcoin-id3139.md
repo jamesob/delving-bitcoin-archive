@@ -368,11 +368,11 @@ Whatever the community ultimately converges on, we'll support. In the meantime, 
 
 -------------------------
 
-conduition | 2026-11-30 20:29:52 UTC | #2
+conduition | 2026-11-30 20:33:29 UTC | #2
 
 This is a very cool result! So basically the FAEST relation becomes *"I know an AES key $\mathrm{sk}$ for which $y_1^{(i)} = \mathrm{AES}(\mathrm{AES}(\mathrm{sk}, x_0), x_i)$", and the pubkey is $(x_i, y_1^{(i)})$*, and by increasing the recursion depth we get a greater degree of hierarchy separating the witness (seckey) from the statement (pubkey), which introduces this notion of intermediate keys that can be used to derive child public keys but cannot sign. 
 
-An odd consequence of this design is if you give the intermediate ciphertext $y_0 = \mathrm{AES}(\mathrm{sk}, x_0)$ out, that party can use it as a standard FAEST key to produce signatures as the (non-nested) FAEST pubkey $(x_0, y_1^{(i)})$. This wouldn't be dangerous (as long as public keys properly commit to their degree of nesting), and would actually introduce a novel concept: 'watch only' child keys can sign to authenticate themselves independently of the parent.
+An odd consequence of this design is if you give the intermediate ciphertext $y_0 = \mathrm{AES}(\mathrm{sk}, x_0)$ out, that party can use it as a standard FAEST key to produce signatures as the (non-nested) FAEST pubkey $(x_i, y_1^{(i)})$. This wouldn't be dangerous (as long as public keys properly commit to their degree of nesting), and would actually introduce a novel concept: 'watch only' child keys can sign to authenticate themselves independently of the parent.
 
 I have a couple of questions pertaining to follow-up/alternative research tracks:
 
