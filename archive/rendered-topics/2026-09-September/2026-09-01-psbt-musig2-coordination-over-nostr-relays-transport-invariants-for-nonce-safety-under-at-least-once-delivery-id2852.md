@@ -144,3 +144,52 @@ Thanks for writing these down.
 
 -------------------------
 
+rafaelturon | 2026-11-30 07:07:04 UTC | #10
+
+I read draft.2 and the explainer before answering, so this is against §6.1,
+§6.4, §6.5, §8.3 and A.4 as written.
+
+**Your question.** In v0.1 the two sides cannot disagree about `round`: it is
+the constant 0 for every ceremony type, and `ctr` for ERROR and ABORT, which is
+already an authenticated header field. Deriving it is safe today.
+
+I would still carry it in the header. Your explainer records that a reviewer
+found holes in locally inferred request numbers and that the one-request rule
+closed them. An explicit `round`, under the AAD you already compute, is what
+lets you lift that rule later: receiver step 5 becomes a stateless
+recomputation instead of a guess about which round the sender meant, and a
+disagreement becomes a detected condition. It is a wire change, and the wire is
+cheapest to change now.
+
+Two things I found while checking, both outside Q1 to Q4.
+
+**1. Two resend models.** §6.5 and the explainer's §6.1 say a resend after a
+reconnect is a new envelope with the same `mid` and the next `ctr`. §8.3 and
+§6.8 say the sender keeps the exact encrypted envelope so the resend is
+byte-identical. Under consecutive counters these differ. A message sent at
+`ctr` 5 and dropped by the relay: the byte-identical resend arrives at 5 and is
+accepted; the re-encrypted one arrives at 6 against a stored 4, which is a
+counter gap, and the session ends incomplete. So in v0.1 a re-encrypted resend
+can only deliver a duplicate, never recover a loss. Which one do you intend? I
+would make §8.3 the rule and say that the `mid` path is exercised only by the
+asynchronous profile.
+
+**2. The third invariant does arise, one layer down.** With a deterministic
+nonce, `(K_AB, dir, ctr)` is consume-once state in the same sense as a
+secnonce. The explainer says the triple "physically cannot repeat because the
+counter only goes up", which holds only if the stored state can never be rolled
+back or held twice. For v0.1 that is a small gap: §8.3 lists what a rejoining
+client must have kept but not where, and A.7 already has the right sentence
+(volatile memory only, erased at session end). I would lift it into §8.3.
+
+Where it bites is A.1 and A.4. The pending-session file holds the chain state,
+and a file the user keeps is copyable and restorable by definition. Restoring
+an older copy replays a message key and its nonce on a different plaintext, and
+brings back a one-time prekey that was deleted. This is the "restore from
+backup" case from earlier in this thread, and here the user is told to keep the
+file. I do not have a construction to propose. The requirement, as I see it:
+since rollback of that file cannot be prevented, the profile has to make it
+harmless, not forbidden.
+
+-------------------------
+
