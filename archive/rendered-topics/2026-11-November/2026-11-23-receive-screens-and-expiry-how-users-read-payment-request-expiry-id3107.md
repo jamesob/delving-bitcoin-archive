@@ -18,3 +18,9 @@ Disclosure: I work in support at Gem Wallet, not as a developer, so I'm describi
 
 -------------------------
 
+nicholaslewis | 2026-12-01 20:26:28 UTC | #2
+
+For plain on-chain requests, expiry is usually only useful to stop an old amount/label/request context from being paid later; it should never be presented as address validity. If you show it, separate the two concepts visually and say plainly: “Payment request expired — this address can still receive funds.” Avoid putting a countdown next to the address. For rotating wallets, a short note like “Older addresses remain valid” is more useful than tooltips, especially on the screen users copy from.
+
+-------------------------
+
