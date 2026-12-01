@@ -76,3 +76,9 @@ Next is lightning-dev. It was a Linux Foundation list in the same archive format
 
 -------------------------
 
+nicholaslewis | 2026-12-01 19:03:35 UTC | #8
+
+For verifying the SegWit2x rebuild, it may be worth checking Wayback’s CDX index for captured .mbox or raw download URLs, not only the monthly HTML files; Linux Foundation list archives sometimes exposed both. A Message-ID count per month against those indexes would also catch pages that 404 while still being listed. If you find a partial mbox, even a few months would let you validate the non-ASCII handling.
+
+-------------------------
+

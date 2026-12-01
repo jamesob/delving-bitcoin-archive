@@ -12,10 +12,10 @@
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 78,
-  "reads": 33,
-  "readers_count": 32,
-  "score": 471.6,
+  "incoming_link_count": 90,
+  "reads": 35,
+  "readers_count": 34,
+  "score": 577.0,
   "yours": false,
   "topic_id": 3139,
   "topic_slug": "introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 5
+      "count": 8
     }
   ],
   "moderator": false,
@@ -63,7 +63,7 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 3
+      "count": 6
     },
     {
       "id": "eyes",
@@ -77,7 +77,7 @@
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 5,
+  "reaction_users_count": 8,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

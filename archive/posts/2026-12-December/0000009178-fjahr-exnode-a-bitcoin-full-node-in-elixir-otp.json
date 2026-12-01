@@ -13,9 +13,9 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 8,
-  "readers_count": 7,
-  "score": 11.6,
+  "reads": 15,
+  "readers_count": 14,
+  "score": 28.0,
   "yours": false,
   "topic_id": 3144,
   "topic_slug": "exnode-a-bitcoin-full-node-in-elixir-otp",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "Maybe add a link to the GitHub repo at the top for convenience, I didn't see any :slight_smile:",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Maybe add a link to the GitHub repo at the top for convenience, I didn\u2019t see any :slight_smile:",
   "truncated": true,
   "post_url": "/t/exnode-a-bitcoin-full-node-in-elixir-otp/3144/2",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
