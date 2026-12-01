@@ -1,13 +1,13 @@
 # Stratum Local: A Binary Local Mining Protocol for Home Miners and LANs
 
-mutatrum | 2026-12-01 15:29:16 UTC | #1
+mutatrum | 2026-12-01 15:34:25 UTC | #1
 
 **Stratum Local** is a draft BIP and reference implementation for mining directly against a personal Bitcoin Core node over a trusted LAN (or optional TLS). It provides a compact, zero-allocation Cap'n Proto wire path from constrained local hardware to Bitcoin Core's multiprocess Mining IPC (`interfaces::Mining`), supporting open coinbase payouts and composable intermediaries without putting a network server inside `bitcoind`.
 
 **Links**
 
-* **BIP Specification:** <https://git.mutatrum.com/mutatrum/stratum-local/src/branch/master/spec/bip-stratum-local.md> ([GitHub mirror](https://github.com/mutatrum/stratum-local/blob/master/spec/bip-stratum-local.md))
-* **Wire Test Vectors:** <https://git.mutatrum.com/mutatrum/stratum-local/src/branch/master/spec/bip-stratum-local/test-vectors.md> ([GitHub mirror](https://github.com/mutatrum/stratum-local/blob/master/spec/bip-stratum-local/test-vectors.md))
+* **BIP Specification:** <https://git.mutatrum.com/mutatrum/stratum-local/src/branch/master/spec/bip-stratum-local.md> ([GitHub mirror](https://github.com/mutatrum/stratum-local/blob/43aa386dcc330324804708aca823786a4dfce061/spec/bip-stratum-local.md))
+* **Wire Test Vectors:** <https://git.mutatrum.com/mutatrum/stratum-local/src/branch/master/spec/bip-stratum-local/test-vectors.md> ([GitHub mirror](https://github.com/mutatrum/stratum-local/blob/43aa386dcc330324804708aca823786a4dfce061/spec/bip-stratum-local/test-vectors.md))
 * **Reference Implementation (C++20):** <https://git.mutatrum.com/mutatrum/stratum-local> ([GitHub mirror](https://github.com/mutatrum/stratum-local))
 * **Embedded Client (`ESP-Miner` / Bitaxe):** <https://github.com/mutatrum/ESP-Miner/tree/stratum-local>
 * **Canaan Avalon Client (`canaan_sdk_for_linux`, experimental / untested on hardware):** <https://github.com/mutatrum/canaan_sdk_for_linux/tree/stratum-local>
