@@ -190,3 +190,32 @@ Unfortunately `OP_EQUAL` pops its two input elements, so you could use it to che
 
 -------------------------
 
+sipa | 2026-12-01 23:26:48 UTC | #7
+
+I think we should distinguish here whether we're designing something for a shorter term "risk mitigation" phase, or a longer term "actual PQC migration" phase (see https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/2).
+
+In my view, for the shorter term, we want to minimize changes: in consensus, in wallets, in workflows. The goal shouldn't be to design something with the maximum extensibility or features. The goal should be giving users and wallet developers an option to start adding a PQC branch in their outputs. For that, I don't think the restrictiveness of opcode blacklisting is relevant. For realistic spending policies you don't need duplication, hashing, or equality checking of signatures. So for that phase, my view is:
+* :person_gesturing_no: Chunking – this is silly.
+* :+1: Opcode blacklisting –  simple to analyze, small change, does everything we need. Doesn't deserve a medal as the long-term ideal, but I don't think we should care about that in this phase.
+* :neutral_face: Optimized implementations –  I think these are independently useful if they improve the worst case. Relying on them as a precondition for a consensus change may makes sense if it would introduce one easily-identifiable and analyzable new worst case. But I don't think that's the case here; all sorts of things just become proportionally slower.
+* :rainbow: GSR’s varops budget – This is conceptually the right approach when dealing with increasing variance in resource costs of opcodes, but I don't think it should be in scope for this stage. We need a focused change that adds the ability for PQC branches, not rethink the functionality and costs of Script in general.
+* :unicorn: Isolated sig stack – I really like this as a way of structuring things better and increasing witness discount in the future. It doesn't need to come with functionality restriction if varops opcodes exist that copy from sig stack to normal stack. But I also think it should be out of scope for this phase; without future witness discount (which also seems off the table for this phase) I don't think there is a compelling case for.
+
+For a longer-term migration output type / script type, I think we want things like varops and isolated signatures that are further discounted (even if that further discount is only added post Q-day, as yet a new script leaf version or so).
+
+---
+
+#### Regarding opcode blacklisting
+
+> This begs the question: Which opcodes are blacklisted? How do we decide?
+
+Anything that adds a value over 520 bytes onto the stack (except through `OP_PUSHDATA2` because there it is paid for using witness bytes), I think, including `OP_DUP`. For `OP_ROLL`, `OP_TOALTSTACK`, `OP_FROMALTSTACK` adding a simple `std::move` should suffice to avoid copying in the Bitcoin Core interpreter implementation.
+
+There may be a case for restricting opcodes that are $\mathcal{O}(n)$ in their *input* too (e.g. hashing opcodes, `IFDUP`, ...), but I don't think that's very important as the computation cost is already paid for by witness bytes.
+
+> These can be easily mitigated by representing stack elements as pointers (shameless plug for [my PR](https://github.com/bitcoin/bitcoin/pull/36721)).
+
+I think that's only useful for dealing with `OP_DUP`. The stack already consists of `std::vector`s which store their data in a separately-allocated pointed-to block. Moving vectors is $\mathcal{O}(1)$.
+
+-------------------------
+

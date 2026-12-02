@@ -215,3 +215,13 @@ Woops, sorry, forgot it. Just added the link.
 
 -------------------------
 
+KY-U | 2026-12-01 23:07:42 UTC | #4
+
+Thanks for the write-up, Bruno, been curious to understand the project better since you've announced it.
+
+Two parts of Exnode's design remind me of libbitcoin: the validation pipeline, verifying scripts across multiple blocks in parallel, which are somewhat similar to libbitcoin's Validation and Confirmation Chasers. As well as the crash recovery flow with flush.lock, snapshots, and truncating the append-only files to match.
+
+I find it interesting to see common architectural choices among different node implementations that are otherwise built quite differently.
+
+-------------------------
+
