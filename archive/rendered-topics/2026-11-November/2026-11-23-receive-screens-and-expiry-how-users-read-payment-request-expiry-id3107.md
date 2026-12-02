@@ -24,3 +24,9 @@ For plain on-chain requests, expiry is usually only useful to stop an old amount
 
 -------------------------
 
+Anzus_GemWallet | 2026-12-02 01:55:43 UTC | #3
+
+Thanks, that's clearer than anything I had. "Payment request expired, this address can still receive funds" says exactly what users need, and keeping the countdown away from the address is a good rule on its own. The "older addresses remain valid" note on the screen people copy from is the part I'll pass on to our team.
+
+-------------------------
+
