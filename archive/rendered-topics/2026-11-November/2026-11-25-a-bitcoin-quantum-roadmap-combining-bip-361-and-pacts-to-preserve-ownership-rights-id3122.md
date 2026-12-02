@@ -37,3 +37,15 @@ My general view is that it's a decent start, but insufficient.
 
 -------------------------
 
+SecondOrder | 2026-12-02 09:22:33 UTC | #3
+
+Thanks for the response!
+
+2) Couldn't agree more. I kept the roadmap brief to try and focus in on introducing two deadlines, but absolutely those that have never exposed their public key should be able to recover the wallet indefinitely (etc).
+
+1) With respect to point 1 - the intention is two fold
+A) buy as much time by separating a spending freeze from an ownership registration deadline, and B) give holders of exposed legacy outputs the opportunity to preserve their ownership rights without revealing which coins they control or even if they exist.
+So yes, although many holders may not take advantage of this, at least the community will have done everything reasonably possible to preserve their ownership rights.
+
+-------------------------
+
