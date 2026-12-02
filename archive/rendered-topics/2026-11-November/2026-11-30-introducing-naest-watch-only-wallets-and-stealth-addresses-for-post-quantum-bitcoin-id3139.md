@@ -397,3 +397,25 @@ Regarding runtime, we expect both signing and verification to grow roughly linea
 
 -------------------------
 
+jonasnick | 2026-12-02 10:31:27 UTC | #4
+
+Great writeup, and a helpful contribution to the discussion. Using nesting to get watch-only wallets and stealth addresses is a really nice idea, and I think it is very useful to explore further.
+
+You present NAEST as an alternative "stateless" path for SHRINCS. I think it should be a separate proposal, for two reasons.
+
+First, the stateless path in BIP SHRINCS has advantages of its own, so replacing it with NAEST would not be a strict improvement:
+- The stateless signature in BIP SHRINCS is 5,777 bytes. Your estimates for NAEST are 7,210 bytes (+25%) and 8,570 bytes (+48%), plus a KEM ciphertext per output for stealth addresses (1,088 bytes with ML-KEM-768). Additionally, FAEST-128f appears to be slower to verify than the SHRINCS stateless path and NAEST would be even slower. If a longer verification time were acceptable, the SLH-DSA parameters could also be tuned to result in smaller signatures than 5,777 bytes.
+- The stateless path uses the SLH-DSA algorithms of FIPS 205 unchanged, just with a different parameter set. We benefit from the analysis that happened during standardization and afterwards. And it helps adoption because there are existing implementations.
+- SLH-DSA has security proofs, and there are [draft proofs](https://github.com/SHRINCS/Security-Analysis) of the entire SHRINCS construction. For NAEST this is future work, as you say.
+- I'm biased, but FAEST looks considerably more complex to me. That is hard to quantify. In our experience it takes less than an hour to explain SLH-DSA to an engineer with some cryptography background, including an intuition for why it is secure. Code size is a weak metric for complexity, but an AI-generated comparison of the two reference implementations puts FAEST's verification logic at around five times the code of SPHINCS+.
+
+Second, I don't see how NAEST's watch-only and stealth address techniques can be combined with the SHRINCS stateful path. No one but the signer can compute a fresh public key for the stateful part, and reusing parts of the public key across different outputs defeats the point of watch-only and stealth addresses. Without the stateful path we lose the 548-byte signature optimization that SHRINCS offers.
+
+I'd also like to point out that comparing just the signature sizes across schemes can be misleading, because size can be traded against key generation, signing and verification cost. Just as an example, with SLH-DSA parameters for the same 2^40 signature budget, you can get [4 kB signatures](https://blockstreamresearch.github.io/SPHINCS-Parameters/site/stateless.html#x=1,277.97132677592884,92.85068839729371,5.881553701063502,20&w=20,0.1,0.1,0.1,0.1&ow=1&c=40,5,44,12,256) at much higher signing and verification cost. The comparison gets more complicated once you take into account hardware acceleration (SHA-NI, AES-NI, vector instructions) and the average and worst-case verification time of a block (I am proposing the [verification density](https://github.com/SHRINCS/shrincs-bip/issues/32#issuecomment-7004825021) metric to help with that).
+
+Overall I see NAEST as a proposal on a different, longer timeline than BIP SHRINCS. We have been exploring what we call SHRINCS+, which replaces SLH-DSA in the stateless path with more modern hash-based constructions, and I view NAEST along similar lines. SHRINCS+ so far keeps the same "poor" feature set as other hash-based signatures, but it can get 3.3 kB signatures at about 1.3x the signing and verification cost of the SHRINCS stateless path.
+
+The next steps you outline here and in the blog post all look reasonable. An efficient, featureful and conservative signature scheme would be extremely valuable, including one that defaults to stealth addresses. I'm hoping the cost of those features can be reduced.
+
+-------------------------
+
