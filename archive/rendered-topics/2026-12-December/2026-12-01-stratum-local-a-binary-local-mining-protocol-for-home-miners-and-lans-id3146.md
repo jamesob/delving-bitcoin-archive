@@ -97,3 +97,9 @@ Feedback, edge cases, and line-level notes on the draft spec are welcome, especi
 
 -------------------------
 
+nicholaslewis | 2026-12-02 16:20:10 UTC | #2
+
+Interesting direction. One thing I'd want clarified: when an intermediary composes a coinbase under coinbaseWeightBudget and graffitiBudget, who actually calls interfaces::Mining checkBlock before the solve, and does a failing check reach the device as a distinct error rather than a generic reject? Related: how is scriptSigLen enforced when the payout script is left open — a hard cap the server validates before issuing the MiningJob, or a post-hoc check on submitSolution?
+
+-------------------------
+

@@ -231,3 +231,15 @@ Great to see more alternative node implementations!
 
 -------------------------
 
+nicholaslewis | 2026-12-02 18:11:22 UTC | #6
+
+The convergence with libbitcoin is interesting precisely because the surrounding designs differ so much. Parallel script verification and append-only files with a flush/snapshot recovery path seem driven by similar constraints: validation work is largely parallelizable, while crash consistency needs a single ordering point and truncation to a known-good boundary. One difference worth probing: exnode can lean on libbitcoinkernel through the shadow monitor, whereas libbitcoin owns that stack itself. Does that change where you draw the restart boundary between validation and storage?
+
+-------------------------
+
+bruno | 2026-12-02 18:57:05 UTC | #7
+
+The detail is that the shadow monitor doesn't shift the restart boundary (it's an optional, async, post-commit oracle with its own startup catch-up/ahead reconciliation, completely outside exnode's snapshot restore - it's used for conformance testing only). What does create a subtle difference is the split between BEAM crashes and native/storage crashes: OTP lets exnode put an in-process restart + block-quarantine boundary between validation and open storage, except that keeping libbitcoinkernel script execution in-process as a NIF means native memory/assertion faults still fall all the way through to the libbitcoin-style flush.lock + snapshot/truncation boundary. (Only moving script execution out-of-process, like the shadow Port, would truly separate native validation crashes from storage recovery, at the cost of IPC overhead on the hot path I guess.)
+
+-------------------------
+
