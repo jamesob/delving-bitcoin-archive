@@ -419,3 +419,98 @@ The next steps you outline here and in the blog post all look reasonable. An eff
 
 -------------------------
 
+nazirk | 2026-12-03 20:47:59 UTC | #5
+
+Thank you for the thoughtful and detailed feedback!
+
+
+
+\> You present NAEST as an alternative “stateless” path for SHRINCS. I think it should be a separate proposal, for two reasons.
+
+
+\> Second, I don’t see how NAEST’s watch-only and stealth address techniques can be combined with the SHRINCS stateful path.
+
+
+
+Right, NAEST's advanced functions don't translate to SHRINCS' stateful path. We left a small note in the original writeups about NAEST not working with SHRINCS' hybrid public key format to hint at the incompatibility.
+
+
+
+For us, SHRINCS gives a really useful way to think about PQ Bitcoin in the near term: a compact path for users who can handle state, backed by a safer but larger fallback. We like this framework and want to extend upon it. Specifically, we hope to spark discussion around the possibility of enhancing it with something that has some additional flexibility.
+
+
+
+For now, we haven't researched the implementation-level details of a verifier that supports both a stateful hash-based signature and something NAEST-like. Our initial read is that the SHRINCS-like fallback structure is unsuitable.
+
+
+
+While SHRINCS is particularly intuitive in its composition, we shouldn't let its single-verifier structure be a hard requirement in the conversation (and to be clear, we're not implying you are making that claim). Ultimately we have many options available to us. The reasonable ones should all be explored.
+
+
+
+This research can be looked at as an opportunity to consider decoupling one of SHRINCS' constituent parts from the other. Or perhaps something else entirely. While the original post and blog post reference NAEST as a replacement to SLH-DSA in SHRINCS, that is more a starting point for discussion than a prescriptive proposal.
+
+
+
+All that's to say: if a NAEST descendant was to mature to the point of a specification, it would most certainly warrant its own distinct proposal.
+
+
+
+\> If a longer verification time were acceptable, the SLH-DSA parameters could also be tuned to result in smaller signatures than 5,777 bytes.
+
+\> I’d also like to point out that comparing just the signature sizes across schemes can be misleading, because size can be traded against key generation, signing and verification cost.
+
+
+
+Definitely! FAEST has a parameter spectrum as well which deserves exploration. Base FAEST can go as low as \~3.5 kB (3,498 bytes for pk + sig in FAEST v3) with the FAEST-EM-128s variant, albeit with a hit to verifier speeds.
+
+
+
+As you noted, our NAEST figures are estimates derived from FAEST’s size formula. If deemed worthwhile, we will measure signing and verification, compare parameter choices at comparable security and validation costs, and include the transaction overhead of stealth addresses.
+
+
+
+\> SLH-DSA has security proofs, and there are draft proofs of the entire SHRINCS construction.
+
+
+
+FAEST itself already has security proofs and builds on the established approach of constructing signatures from zero-knowledge proofs of knowledge.
+
+
+
+There is quite a bit of prior work behind this framework. Picnic is one example and made it to NIST’s third round as an alternate candidate, though it used LowMC, whose security NIST felt needed more analysis.
+
+
+
+FAEST uses AES, which gives us a much more extensively studied primitive to build on. The proof machinery has been through peer review too: FAEST and VOLE-in-the-Head were published at CRYPTO 2023, QuickSilver at CCS 2021, and FAEST recently advanced to Round 3 of NIST's additional signatures process.
+
+
+
+NAEST reuses that proof machinery, so while the modified construction needs its own analysis, we won’t be starting from scratch.
+
+
+
+\> I’m biased, but FAEST looks considerably more complex to me.
+
+
+
+This question of complexity is going to come up a lot, so I do want to take a moment to separate concerns for other readers out there. Complexity lives on multiple axes, and it's important not to view it as a single thing.
+
+
+
+Most conversations rest on the underlying mathematical complexity of structured hardness assumptions. There’s a wide gap between “we know of no efficient quantum attack” and “we can prove that no such attack exists.” We can call that unmanaged complexity.
+
+
+
+Then there is the complexity of a VOLEitH-like protocol: the proof system itself, how the protocol fits together, and the implementation details. While there is overhead here, it's something that can be systematically worked down. We can call this managed complexity. This is not to hand-wave protocol or implementation complexity. A subtle bug in a complex verifier or an edge case in a proof system can be just as dangerous as a broken assumption.
+
+
+
+The difference is that managed complexity can be addressed with a good specification, independent implementations, and formal verification. And there's of course a spectrum. I think a fixed-circuit VOLEitH signature sits somewhere in-between SLH-DSA and a general-purpose SNARK verifier.
+
+
+
+So the tradeoff NAEST is trying to explore isn't "simple vs. complex" in the abstract; it's whether taking on more protocol complexity is worth it to regain wallet features. Whether that tradeoff clears Bitcoin's bar is an open question (and perhaps the answer changes on different time horizons).
+
+-------------------------
+
