@@ -29,3 +29,9 @@ Thanks for any pointers, including "this is already solved, see X".
 
 -------------------------
 
+liamjackson | 2026-12-02 21:34:56 UTC | #2
+
+Cumulative work over a linked suffix is the better metric, but don’t choose k by header count alone. Set a work budget (for example, a fixed 2^80-hash floor, optionally scaled by a hardcoded difficulty table) and fetch enough descendants to exceed it; that adapts without trusting claimed height. Report it as a forgery-cost statement, not consensus. A far-future timestamp rejection against the local clock is a cheap sanity check, but a lone header cannot support MTP or retarget checks, so avoid presenting it as chain validation.
+
+-------------------------
+
