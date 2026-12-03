@@ -255,3 +255,9 @@ RocksDB is a direction that several alt-nodes are converging on. My effort (satd
 
 -------------------------
 
+benjaminevans | 2026-12-03 14:34:38 UTC | #13
+
+On the storage/CPU tradeoff: per-record Zstd compression keeps random block reads simple, but individual blocks likely compress only modestly, so much of the win may come from the chainstate/index DB rather than blk\*.dat. It would help to report the compression-ratio distribution and reindex/IBD wall-clock alongside disk savings. For fault injection, the key cases are a torn final record and a valid frame whose decompressed size or hash disagrees with the index; startup should recover by truncating only the last record, not silently skipping interior corruption.
+
+-------------------------
+

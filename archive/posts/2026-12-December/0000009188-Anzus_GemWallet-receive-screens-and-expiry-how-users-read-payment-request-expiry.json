@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "Thanks, that's clearer than anything I had. \"Payment request expired, this address can still receive funds\" says exactly what users need, and keeping the countdown away from the address is a good rule on its own. The \"older addresses remain valid\" note on the screen people copy from is the part I'll pass on to our team.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "Thanks, that\u2019s clearer than anything I had. \u201cPayment request expired, this address can still receive funds\u201d says exactly what users need, and keeping the countdown away from the address is a good rule on its own. The \u201colder addresses remain valid\u201d note on the screen people copy from is the part I\u2019ll&hellip;",
   "truncated": true,
   "post_url": "/t/receive-screens-and-expiry-how-users-read-payment-request-expiry/3107/3",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

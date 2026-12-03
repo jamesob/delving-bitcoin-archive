@@ -30,3 +30,9 @@ Please read and provide feedback. More implementations in other nodes would be w
 
 -------------------------
 
+benjaminevans | 2026-12-03 14:49:33 UTC | #2
+
+One practical concern is that weighting by UTXO value may amplify custodial balances: an exchange or pooled custodian can sign with customer coins and dominate a key even though it is not a node operator making an independent judgment. De-duplication by coin prevents double-counting the same UTXO, but not concentration of many UTXOs under one signer. It may be worth reporting signer diversity or distinguishing self-custodied UTXOs, otherwise NAP could look more like a coin-weighted poll than a survey of economic node operators. The non-binding framing helps, but aggregation should make that limitation explicit.
+
+-------------------------
+
