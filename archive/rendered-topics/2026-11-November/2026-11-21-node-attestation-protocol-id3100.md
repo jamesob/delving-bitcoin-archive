@@ -36,3 +36,11 @@ One practical concern is that weighting by UTXO value may amplify custodial bala
 
 -------------------------
 
+bkeroack | 2026-12-03 17:50:57 UTC | #3
+
+Yes, this is an acknowledged weakness of the proposal. My view is that, because it's impossible to enforce or distinguish attestations backed by custodial coins vs self-custody coins, this is another sovereignty cost of using custodians. Holders should be aware and make this conscious decision (ie, that they cannot attest on their own behalf) if they choose to use custodians. This is another argument in favor of widespread self-custody.
+
+Any attempt to distinguish coin type is likely defeatable: for example, instead of a custodian doing a big attestation backed by 1000 BTC, they make many small attestations instead that make it look more self-custodial. Address-clustering based on known custodian holdings etc have varying levels of accuracy and won't be fully reliable.
+
+-------------------------
+
