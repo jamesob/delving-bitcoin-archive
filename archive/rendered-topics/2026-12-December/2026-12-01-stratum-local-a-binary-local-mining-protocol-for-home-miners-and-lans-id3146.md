@@ -103,3 +103,27 @@ Interesting direction. One thing I'd want clarified: when an intermediary compos
 
 -------------------------
 
+mutatrum | 2026-12-03 00:44:07 UTC | #3
+
+Thank you, good questions. 
+
+On checkblock:
+
+Only the root server calls `checkBlock` as that's the only component that connects to Mining IPC and has the full candidate block. Intermediaries only do simple wire validation (budget or wire violations, etc). 
+
+`checkBlock` is called from 2 places: on startup of the root server, to verify payouts defined in the server. The other call is for each submitted share that has a new payout shape (cached on the hash of all downstream scriptPubKeys, ignoring nValue, own payouts and witness commitment). In the reference implementation this is done in another thread to not stall the share response. If checkBlock fails, any subsequent share of the same shape will get a `consensus-invalid` rejection.
+
+It is possible to do this synchronously, and it is possible a malicious miner will forge a new invalid script on each submit, but it still has to adhere to the vardiff and do real work before it's offered to the node. By default it also only allows standard payments, so there is really little wiggle room to cause stress on the node.
+
+On scriptSigLen enforcement:
+
+`scriptSigLen` is orthogonal to `unallocatedSats > 0`. 
+
+First closed mode (`scriptSigLen != 0`), this is primarily to be able to have an upstream with a fixed coinbase. In the reference implementation this is `sl-sv1-upstream`, to bridge an existing SV1 pool onto a Stratum Local topology, as there is no option to change the length of scriptSig.
+
+Open mode has a budget, this is bounded by 100 (consensus limit) minus BIP-34 height, what the server already allocates and a 16 byte reserve for extranonce rolling, and each intermediary uses at least 1 byte to make each downstream session unique, and can add some graffiti if configured.
+
+As with all budgets in the protocol, these are enforced at each hop when publishing a `MiningJob` and on every `SubmitShare` (rejecting with `"invalid-scriptsig-length"` or `"graffiti-budget-exceeded"`), never left to a post-hoc check on `submitSolution`.
+
+-------------------------
+
