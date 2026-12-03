@@ -103,7 +103,7 @@ Interesting direction. One thing I'd want clarified: when an intermediary compos
 
 -------------------------
 
-mutatrum | 2026-12-03 00:44:07 UTC | #3
+mutatrum | 2026-12-03 00:50:32 UTC | #3
 
 Thank you, good questions. 
 
@@ -121,7 +121,7 @@ On scriptSigLen enforcement:
 
 First closed mode (`scriptSigLen != 0`), this is primarily to be able to have an upstream with a fixed coinbase. In the reference implementation this is `sl-sv1-upstream`, to bridge an existing SV1 pool onto a Stratum Local topology, as there is no option to change the length of scriptSig.
 
-Open mode has a budget, this is bounded by 100 (consensus limit) minus BIP-34 height, what the server already allocates and a 16 byte reserve for extranonce rolling, and each intermediary uses at least 1 byte to make each downstream session unique, and can add some graffiti if configured.
+Open mode has a budget, this is bounded by 100 (consensus limit) minus BIP-34 height, what the server already allocates and a 16 byte reserve for extranonce rolling, and each intermediary uses at least 1 byte to make each downstream session unique, and can add some graffiti if configured. (I noticed the spec and sl-server still have a default of 32 for graffitiBudget, that's not needed and should be raised to allow full use of the scriptSig.)
 
 As with all budgets in the protocol, these are enforced at each hop when publishing a `MiningJob` and on every `SubmitShare` (rejecting with `"invalid-scriptsig-length"` or `"graffiti-budget-exceeded"`), never left to a post-hoc check on `submitSolution`.
 
