@@ -514,3 +514,9 @@ So the tradeoff NAEST is trying to explore isn't "simple vs. complex" in the abs
 
 -------------------------
 
+benjaminevans | 2026-12-04 18:36:28 UTC | #6
+
+One concrete implementation point: commit the nesting depth and NAEST variant in the address/public-key encoding and include them in the Fiat–Shamir transcript, not only inside the proof. Otherwise an intermediate watch-only ciphertext used as a plain FAEST key could verify under a top-level key unless every verifier enforces a canonical depth tag. This also gives wallets a clean way to reject cross-depth address reuse.
+
+-------------------------
+
