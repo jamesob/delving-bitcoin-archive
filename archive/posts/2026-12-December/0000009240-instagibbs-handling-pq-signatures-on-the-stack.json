@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "I largely agree with @sipa on this topic. In the short term we are stuck with the Bitcoin Script we have, which means we need to be very careful to not allow blowups, and that means more or less whitelisting/blacklisting.\n\nOne caveat is that `IFDUP` means that the large read can be repeated many times, causing verification blowup outside the size of the witness bytes (outside of doing more optimization-driven-development).\n\nSticking with emoji driven development:\n\nI propose :handshake:  a couple simple rules that all opcodes in this new environment must abide by :man_police_officer:  :\n\n1. Elements over 520 bytes :pig_face:  only come from the witness.\n2. Any opcode that reads the contents of one removes it from the stack. :writing_hand:\n\n|  | Opcode | Operand over 520 bytes |\n|----|----|----|\n| \u274c | `DUP` `2DUP` `3DUP` `OVER` `2OVER` `TUCK` `PICK` | fail if any element it would copy is over 520 bytes |\n|  |  |  |\n| \u274c | `IFDUP` | fail, whether the operand is true or false |\n| \u2705 | everything else | unchanged |",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "I largely agree with <a class=\"mention\" href=\"/u/sipa\">@sipa</a> on this topic. In the short term we are stuck with the Bitcoin Script we have, which means we need to be very careful to not allow blowups, and that means more or less whitelisting/blacklisting. \nOne caveat is that IFDUP means that the large read can be repeated many times&hellip;",
   "truncated": true,
   "post_url": "/t/handling-pq-signatures-on-the-stack/3128/8",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
