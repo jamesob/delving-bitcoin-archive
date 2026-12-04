@@ -13,9 +13,9 @@
   "reply_to_post_number": 4,
   "quote_count": 0,
   "incoming_link_count": 0,
-  "reads": 8,
-  "readers_count": 7,
-  "score": 1.6,
+  "reads": 12,
+  "readers_count": 11,
+  "score": 17.4,
   "yours": false,
   "topic_id": 3139,
   "topic_slug": "introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "Thank you for the thoughtful and detailed feedback!\n\n\n\n\\> You present NAEST as an alternative \u201cstateless\u201d path for SHRINCS. I think it should be a separate proposal, for two reasons.\n\n\n\\> Second, I don\u2019t see how NAEST\u2019s watch-only and stealth address techniques can be combined with the SHRINCS stateful path.\n\n\n\nRight, NAEST's advanced functions don't translate to SHRINCS' stateful path. We left a small note in the original writeups about NAEST not working with SHRINCS' hybrid public key format to hint at the incompatibility.\n\n\n\nFor us, SHRINCS gives a really useful way to think about PQ Bitcoin in the near term: a compact path for users who can handle state, backed by a safer but larger fallback. We like this framework and want to extend upon it. Specifically, we hope to spark discussion around the possibility of enhancing it with something that has some additional flexibility.\n\n\n\nFor now, we haven't researched the implementation-level details of a verifier that supports both a stateful hash-based signature and something NAEST-like. Our initial read is that the SHRINCS-like fallback structure is unsuitable.\n\n\n\nWhile SHRINCS is particularly intuitive in its composition, we shouldn't let its single-verifier structure be a hard requirement in the conversation (and to be clear, we're not implying you are making that claim). Ultimately we have many options available to us. The reasonable ones should all be explored.\n\n\n\nThis research can be looked at as an opportunity to consider decoupling one of SHRINCS' constituent parts from the other. Or perhaps something else entirely. While the original post and blog post reference NAEST as a replacement to SLH-DSA in SHRINCS, that is more a starting point for discussion than a prescriptive proposal.\n\n\n\nAll that's to say: if a NAEST descendant was to mature to the point of a specification, it would most certainly warrant its own distinct proposal.\n\n\n\n\\> If a longer verification time were acceptable, the SLH-DSA parameters could also be tuned to result in smaller signatures than 5,777 bytes.\n\n\\> I\u2019d also like to point out that comparing just the signature sizes across schemes can be misleading, because size can be traded against key generation, signing and verification cost.\n\n\n\nDefinitely! FAEST has a parameter spectrum as well which deserves exploration. Base FAEST can go as low as \\~3.5 kB (3,498 bytes for pk + sig in FAEST v3) with the FAEST-EM-128s variant, albeit with a hit to verifier speeds.\n\n\n\nAs you noted, our NAEST figures are estimates derived from FAEST\u2019s size formula. If deemed worthwhile, we will measure signing and verification, compare parameter choices at comparable security and validation costs, and include the transaction overhead of stealth addresses.\n\n\n\n\\> SLH-DSA has security proofs, and there are draft proofs of the entire SHRINCS construction.\n\n\n\nFAEST itself already has security proofs and builds on the established approach of constructing signatures from zero-knowledge proofs of knowledge.\n\n\n\nThere is quite a bit of prior work behind this framework. Picnic is one example and made it to NIST\u2019s third round as an alternate candidate, though it used LowMC, whose security NIST felt needed more analysis.\n\n\n\nFAEST uses AES, which gives us a much more extensively studied primitive to build on. The proof machinery has been through peer review too: FAEST and VOLE-in-the-Head were published at CRYPTO 2023, QuickSilver at CCS 2021, and FAEST recently advanced to Round 3 of NIST's additional signatures process.\n\n\n\nNAEST reuses that proof machinery, so while the modified construction needs its own analysis, we won\u2019t be starting from scratch.\n\n\n\n\\> I\u2019m biased, but FAEST looks considerably more complex to me.\n\n\n\nThis question of complexity is going to come up a lot, so I do want to take a moment to separate concerns for other readers out there. Complexity lives on multiple axes, and it's important not to view it as a single thing.\n\n\n\nMost conversations rest on the underlying mathematical complexity of structured hardness assumptions. There\u2019s a wide gap between \u201cwe know of no efficient quantum attack\u201d and \u201cwe can prove that no such attack exists.\u201d We can call that unmanaged complexity.\n\n\n\nThen there is the complexity of a VOLEitH-like protocol: the proof system itself, how the protocol fits together, and the implementation details. While there is overhead here, it's something that can be systematically worked down. We can call this managed complexity. This is not to hand-wave protocol or implementation complexity. A subtle bug in a complex verifier or an edge case in a proof system can be just as dangerous as a broken assumption.\n\n\n\nThe difference is that managed complexity can be addressed with a good specification, independent implementations, and formal verification. And there's of course a spectrum. I think a fixed-circuit VOLEitH signature sits somewhere in-between SLH-DSA and a general-purpose SNARK verifier.\n\n\n\nSo the tradeoff NAEST is trying to explore isn't \"simple vs. complex\" in the abstract; it's whether taking on more protocol complexity is worth it to regain wallet features. Whether that tradeoff clears Bitcoin's bar is an open question (and perhaps the answer changes on different time horizons).",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "Thank you for the thoughtful and detailed feedback! \n&gt; You present NAEST as an alternative \u201cstateless\u201d path for SHRINCS. I think it should be a separate proposal, for two reasons. \n&gt; Second, I don\u2019t see how NAEST\u2019s watch-only and stealth address techniques can be combined with the SHRINCS stateful p&hellip;",
   "truncated": true,
   "post_url": "/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/5",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
