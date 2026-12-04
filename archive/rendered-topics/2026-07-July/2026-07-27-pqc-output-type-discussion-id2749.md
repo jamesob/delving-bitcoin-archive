@@ -1917,9 +1917,43 @@ Could you clarify, what does P2MR incentivize beyond PQC access? The argument at
 
 -------------------------
 
-caratilu | 2026-11-03 20:38:24 UTC | #42
+Zaenus | 2026-12-04 14:56:50 UTC | #43
 
-The P2MR/P2QR distinction is more than an efficiency tradeoff: it determines whether an output can later fall back to ECC. For P2MR, a PQC leaf does not make an output quantum-safe if another committed leaf remains spendable with ECC; disabling ECC later may strand funds whose owners cannot use the PQC path. It may help to state that recovery assumption explicitly in the security table.
+[quote="sipa, post:12, topic:2749"]
+I think aiming for roughly the same signature verificiation as BIP-340 seems like a reasonable rule of thumb.
+
+[/quote]
+
+I measured where the current candidates stand against that, on one machine (i7-13650HX, one pinned performance core, idle). Schnorr is libsecp256k1 v0.8.0. ML-DSA and SLH-DSA are OpenSSL 3.5. Times include parsing the raw public key, as a node would do per input.
+
+| Scheme | x BIP-340 per verification | CPU per byte (pk+sig) vs Schnorr |
+|----|---:|---:|
+| ML-DSA-44 / 65 / 87 | 3.6 / 5.5 / 8.5 | 0.09 – 0.11 |
+| SLH-DSA-SHA2-128s / 128f | 9.7 / 28.4 | 0.12 / 0.16 |
+| SLH-DSA-SHAKE (all sets) | 25 – 107 | 0.17 – 0.38 |
+
+So per signature, none of the NIST schemes meets the rule of thumb. Per byte, all of them are cheaper than Schnorr.
+
+For the hash-based schemes I also timed a single SHA-256 compression on the same core, to convert compression counts into Schnorr-equivalents. One BIP-340 verification is worth:
+
+* about 599 compressions with SHA-NI
+* about 197 with SHA-NI disabled (OpenSSL's assembly)
+* 127 in the SHRINCS spec's figure (libsecp256k1's C SHA-256)
+
+Applied to SHRINCS's published counts:
+
+* Stateful, worst case (509): 0.85x Schnorr with SHA-NI, 2.6x without, 4.0x on the 127 yardstick.
+* Stateless, worst case (2,792): 4.7x / 14.2x / 22x.
+
+Per byte, this agrees with @conduition's estimate above: about 1/19 of Schnorr with SHA-NI versus his \~1/16, and about 1/6 in software versus \~1/4.
+
+So stateful SHRINCS meets the per-signature rule of thumb on hardware with SHA extensions, and stateless doesn't on any yardstick. Which yardstick to use depends on the slowest hardware we expect validators to run.
+
+One more data point: OpenSSL's SLH-DSA runs about 2.65x slower than its compression count predicts, on both 128s and 128f. The overhead is per hash call, so the OpenSSL numbers above are upper bounds for SLH-DSA.
+
+Caveats: this is one machine, single verifications only, and a byte-for-byte comparison rather than weight accounting.
+
+Code, raw data and method are in my repo on GitHub: `Zaenus/btc-safe`, file `docs/research/verification-cost.md` (the harness is in `tools/bench_verify/`).
 
 -------------------------
 

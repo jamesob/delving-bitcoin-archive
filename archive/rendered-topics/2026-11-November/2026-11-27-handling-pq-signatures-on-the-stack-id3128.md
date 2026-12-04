@@ -219,3 +219,25 @@ I think that's only useful for dealing with `OP_DUP`. The stack already consists
 
 -------------------------
 
+instagibbs | 2026-12-04 14:23:19 UTC | #8
+
+I largely agree with @sipa on this topic. In the short term we are stuck with the Bitcoin Script we have, which means we need to be very careful to not allow blowups, and that means more or less whitelisting/blacklisting.
+
+One caveat is that `IFDUP` means that the large read can be repeated many times, causing verification blowup outside the size of the witness bytes (outside of doing more optimization-driven-development).
+
+Sticking with emoji driven development:
+
+I propose :handshake:  a couple simple rules that all opcodes in this new environment must abide by :man_police_officer:  :
+
+1. Elements over 520 bytes :pig_face:  only come from the witness.
+2. Any opcode that reads the contents of one removes it from the stack. :writing_hand:
+
+|  | Opcode | Operand over 520 bytes |
+|----|----|----|
+| ❌ | `DUP` `2DUP` `3DUP` `OVER` `2OVER` `TUCK` `PICK` | fail if any element it would copy is over 520 bytes |
+|  |  |  |
+| ❌ | `IFDUP` | fail, whether the operand is true or false |
+| ✅ | everything else | unchanged |
+
+-------------------------
+

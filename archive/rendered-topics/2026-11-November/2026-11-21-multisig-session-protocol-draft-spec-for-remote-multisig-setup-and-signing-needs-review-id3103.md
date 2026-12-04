@@ -22,3 +22,9 @@ Related: Blind Relay (@scarlin90) covers relay confidentiality without key agree
 
 -------------------------
 
+benjaminevans | 2026-12-04 12:28:13 UTC | #2
+
+On the n-party question: the two-party argument leans on each side committing before seeing the other's open, so nothing the relay controls can influence the string after the reveals. That seems to break once the relay can show different participants different hello sets — a partition/equivocation attack where it runs separate two-party sessions. A group profile probably needs the final SAS to bind a transcript or Merkle root of all hello commitments, not just keys and revealed nonces, plus a rule that a party refuses to open until it holds commitments from every expected participant. Otherwise the per-session bound may not compose.
+
+-------------------------
+

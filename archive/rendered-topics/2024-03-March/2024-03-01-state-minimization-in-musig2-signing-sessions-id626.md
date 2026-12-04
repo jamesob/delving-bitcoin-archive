@@ -210,3 +210,21 @@ There are still some non-trivialities related to the handling of the PSBT fields
 
 -------------------------
 
+benjaminevans | 2026-12-04 11:41:32 UTC | #12
+
+The policy + optional entropy approach makes sense for pre-generation, but the handling of an already-active psbt_session_id becomes important. If a wallet reuses the same MUSIG2_SESSION_ID, for example after restoring from backup or resetting a counter, does the device refuse to overwrite the active session and abort, or does it replace it? I’d lean toward refusing/aborting so pre-generated nonces are not silently lost. Documenting that the entropy must be persisted and not reused for a different parallel session would also help.
+
+-------------------------
+
+salvatoshi | 2026-12-04 14:04:41 UTC | #13
+
+As hinted in a [footnote for NonceGen](https://github.com/bitcoin/bips/blob/1c7f8c0385d6984efd52e6e05f9cc087f9608b54/bip-0327.mediawiki#cite_note-secnonce_11) in the BIP, implementations must be very careful to make sure that each session's secnonce is used only in at most a single Round 2 instance.
+
+In particular, about your concern about *restoring from backup or resetting a counter*: **`rand_root` is never exported**, so that situation is impossible. 
+
+Similarly, alternative implementations relying on a counter (rather than a cryptographic random number generator) should make it absolutely sure that the counter *can't* be reset.
+
+In order to avoid that `rand_root` is accidentally reused by running two instances of Round 2 with the same `rand_root`: the data structure containing `rand_root` is removed from persistent storage and moved to RAM _before_ any of the MuSig2 Round 2 instances associated to the session begins. So, whether all of them succeed, none of them, or some of them succeed, `rand_root` is guaranteed to have been deleted the next time any Round 2 is executed, and so it will be a new session.
+
+-------------------------
+

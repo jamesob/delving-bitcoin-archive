@@ -13,9 +13,9 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 4,
-  "readers_count": 3,
-  "score": 10.8,
+  "reads": 11,
+  "readers_count": 10,
+  "score": 27.2,
   "yours": false,
   "topic_id": 3173,
   "topic_slug": "ownership-continuity-attestations-for-post-quantum-migration-hash-based-no-consensus-changes",
@@ -39,7 +39,12 @@
   "user_title": "",
   "bookmarked": false,
   "raw": "Hello \u2014 first post here. I've been building an open-source research implementation of a pre-migration layer for the post-quantum problem, and I'd like protocol-level feedback before taking it any further toward a BIP-style draft.\n\nThe problem it targets is narrow: if a cryptographically relevant quantum computer arrives, coins behind exposed public keys (early P2PK outputs, reused addresses) are at risk, and any future migration to post-quantum outputs will face a continuity question \u2014 how does a holder demonstrate, in a way others can independently verify, that a post-quantum key was committed to by the same spending authority that controlled the legacy output, before any deadline or freeze debate begins?\n\nWhat the prototype does (no consensus changes, everything off-chain except a 32-byte anchor):\n\n* The holder generates a hash-based PQ key (WOTS+/XMSS, RFC 8391; security reduces to SHA-256 preimage resistance, \\~128-bit post-Grover).\n* They create an attestation: a canonical, domain-separated record binding the legacy scriptPubKey, a salted hiding commitment to the PQ public key, and a pre-committed hash of the *next* PQ key (key succession \u2014 a burned or lost one-time key rotates to a pre-committed successor instead of forcing reuse).\n* The attestation is authorised two ways: an ECDSA signature by the legacy Bitcoin key (signed-message format, verified against the script's HASH160) and a proof of possession by the PQ key. It is valid only if both verify. It proves historical control of both keys at attestation time \u2014 not legal ownership, and not spending rights.\n* Only SHA256(domain || attestation) goes on-chain, in an OP_RETURN. The full record stays off-chain; a standalone verifier checks any bundle against the on-chain anchor.\n* A claims registry applies deterministic conflict rules: takeover is possible only through the pre-committed succession chain or a same-identity refresh; anything else is marked contested and never replaces the standing claim. Claims activate only at a configurable confirmation depth and suspend if depth drops (reorg).\n* State for the stateful XMSS keys lives in an append-only hash-chained journal: a restored old backup is detected and fails closed rather than risking one-time-key reuse.\n\nExplicit non-claims: this does not make any coin post-quantum *spendable* \u2014 Bitcoin consensus recognises no PQ output today, and the tooling labels everything PQ-COMMITTED with pq_spendable: false. It is not a competitor to BIP-360/P2QRH; if a PQ output type is adopted, a continuity record like this is meant to feed into migration to it. It cannot help coins whose keys are already exposed if a CRQC arrives before holders act.\n\nCode, tests (151, including adversarial state/crash/conflict cases) and a design doc are public: https://github.com/yourmememachine/quantum-shield \u2014 it is a research implementation (v0.2), not production software, and the docs say so.\n\nQuestions I'd genuinely value this forum's view on:\n\n1. Is a continuity attestation of this form useful at all in a migration to a PQ output type, or does it create more problems (griefing, false confidence, privacy) than it solves?\n2. Are the conflict rules sound? In particular: succession-chain-only takeover, and same-identity refresh requiring both the same legacy key and the same PQ identity.\n3. Is the two-signature attestation (legacy ECDSA + PQ proof of possession) the right authorisation shape, or is there a cleaner primitive already in the literature I should be using instead?\n\nThanks for any critique \u2014 harsh is fine, I'd rather find the holes here.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Hello \u2014 first post here. I\u2019ve been building an open-source research implementation of a pre-migration layer for the post-quantum problem, and I\u2019d like protocol-level feedback before taking it any further toward a BIP-style draft. \nThe problem it targets is narrow: if a cryptographically relevant qua&hellip;",
   "truncated": true,
   "post_url": "/t/ownership-continuity-attestations-for-post-quantum-migration-hash-based-no-consensus-changes/3173/1",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
