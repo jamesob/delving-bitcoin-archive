@@ -1,0 +1,32 @@
+# Joint statement on post-quantum signature prioritization
+
+sipa | 2026-12-03 21:33:16 UTC | #1
+
+We are making the availability of post-quantum signatures in Bitcoin our top priority.
+
+Work on this has been going on for some time: there are draft BIPs for post-quantum signatures, and upgrade paths have been discussed extensively, giving us a solid foundation from which to advance quickly.
+
+Recent events, including the discoveries referred to by the US government on December 2nd, raise the priority of this work and accelerate its timeline. We are not aware of any concrete attacks, and have no non-public information, but feel the time to act is now.
+
+We intend to draft a set of proposals by the end of January 2027 for transacting safely on Bitcoin without relying solely on elliptic curve cryptography. They will include a post-quantum signature scheme, its integration into Bitcoin Script, and at least one new output type. These proposed changes will be reviewed in public and their adoption will depend on Bitcoin’s users like any other proposal.
+
+We sign as individuals and do not speak for any organizations or projects.
+
+[Antoine Poinsot](https://twitter.com/darosior/status/2128599016791261399) (@AntoineP)\
+Cory Fields (@theuni)\
+Greg Sanders (@instagibbs)\
+Jonas Nick (@jonasnick)\
+[Matt Corallo](https://twitter.com/TheBlueMatt/status/2128598941738709310) (@MattCorallo)\
+[Michael Ford](https://twitter.com/fanquake/status/2128599899331563738) (@fanquake)\
+[Murch](https://twitter.com/murchandamus/status/2128599459823259731) (@Murch)\
+Pieter Wuille (@sipa)\
+Tim Ruffing (@real-or-random)
+
+-------------------------
+
+0xJackYe | 2026-12-03 23:58:16 UTC | #2
+
+We also need to regard the speed of decrypting by AI and the speed of Bitcoin Network escalation, which one will be faster?
+
+-------------------------
+
