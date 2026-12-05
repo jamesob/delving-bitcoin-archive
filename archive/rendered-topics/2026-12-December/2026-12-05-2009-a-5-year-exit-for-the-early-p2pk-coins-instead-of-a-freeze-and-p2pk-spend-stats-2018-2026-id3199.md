@@ -205,3 +205,16 @@ english isn't my first language. an LLM helps me with the math, the queries and 
 
 -------------------------
 
+Phlebas | 2026-12-05 09:40:04 UTC | #2
+
+[quote="shridlock, post:1, topic:3199"]
+a freeze is the worst option for me. a real owner can lose his coins forever, and to unfreeze them he would have to prove he is not a hacker. that kills privacy, and privacy is one of the things bitcoin stands on. letting everything go at once is the other bad option. so no freeze, no ID, and never all of it in one day
+
+[/quote]
+
+Proving that the owner is not a hacker does not kill privacy. Numerous people have proposed solutions for that, including myself. These solutions also preserve the ambiguity around Satoshi’s coins indefinitely. 
+
+https://groups.google.com/g/bitcoin-dev-moderation/c/nedIwLRiFgI/m/1y5blg2eEAAJ
+
+-------------------------
+
