@@ -55,3 +55,18 @@ One distinction worth making in the verification plan is that libbitcoinkernel i
 
 -------------------------
 
+gosunuts | 2026-12-05 05:08:51 UTC | #5
+
+Recent discussions around quantum threats highlight the need for faster experimentation and response in Bitcoin development.
+
+We aim to make bitcoin-rs an independent platform for actively implementing, testing, and evaluating emerging BIPs and experimental protocol proposals, without waiting for their adoption in Bitcoin Core.
+
+If you are working on a BIP or an early-stage protocol proposal, please feel free to open an issue or submit a PR to bitcoin-rs, even if your proposal has not yet received a BIP number.
+
+We are eager to explore and adopt promising proposals and contribute to the broader Bitcoin ecosystem by shortening the feedback loop between research and implementation.
+
+https://github.com/gosuda/bitcoin-rs/issues
+https://github.com/gosuda/bitcoin-rs/pulls
+
+-------------------------
+
