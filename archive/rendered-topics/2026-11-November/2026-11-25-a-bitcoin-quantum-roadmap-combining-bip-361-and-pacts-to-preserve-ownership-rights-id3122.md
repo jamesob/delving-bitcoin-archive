@@ -49,3 +49,15 @@ So yes, although many holders may not take advantage of this, at least the commu
 
 -------------------------
 
+Vincent | 2026-12-05 18:33:23 UTC | #4
+
+Separating the spending freeze from the registration deadline gives people more time. I’m interested in the holder who misses both. Their Taproot output key was public all along. They never registered. They still have the seed.
+
+I had AI test one existing Taproot output on a private chain. A modified Bitcoin Core node accepted the signed payment with a proof linking the seed to that coin and that payment. I then changed the destination and supplied a fresh valid signature. The node rejected the payment with the original proof. Signing again wasn’t enough to redirect the money.
+
+I chose the output in advance. That’s the part I’d like your take on. Once registration closes, how could a node decide which unregistered outputs qualify for recovery this way?
+
+[Here’s what I tested.](https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225)
+
+-------------------------
+

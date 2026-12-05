@@ -48,3 +48,9 @@ One follow-up for anyone building this: is rotating change enough as a first ste
 
 -------------------------
 
+liamjackson | 2026-12-05 17:58:05 UTC | #4
+
+Fresh change by default is the right first step because it is invisible and prevents the whole balance from staying behind a spent key. But a stable receive address is still a real exposure once it has been spent from: later payments to it land on an already-exposed key, and in a single-address wallet that can recreate the same problem. I’d pair default change rotation with a receive-time warning and a one-tap fresh address when the displayed address has been spent from, rather than leaving receive addresses permanently stable. That keeps sharing convenient without silently accepting reuse.
+
+-------------------------
+

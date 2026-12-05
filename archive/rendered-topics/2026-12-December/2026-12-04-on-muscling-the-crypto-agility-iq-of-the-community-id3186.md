@@ -96,3 +96,33 @@ The "here the public list of guys who have access to serious private stuff, who 
 
 -------------------------
 
+Vincent | 2026-12-05 18:34:01 UTC | #2
+
+Antoine, this is my first time in the Philosophy section. It never occurred to me that Bitcoin could run a fire drill. I love this question.
+
+Here’s the drill I’d run. Give a holder exactly the backup their wallet told them to keep. Assume they missed the migration deadline. Now ask them to send their Bitcoin to a destination they choose.
+
+I’d want to know two things. Can they complete the payment? And if someone else can produce a valid signature for the same coin, can that person send it somewhere else?
+
+Record which wallet backups let the holder complete the payment. For each one that fails, write down what the holder needed that their wallet never told them to keep.
+
+That’s what sovereignty means to me here. Someone followed the instructions, kept their backup and missed an announcement. Do they still get to decide where their Bitcoin goes?
+
+-------------------------
+
+liamjackson | 2026-12-05 18:45:46 UTC | #3
+
+One useful distinction for the drill: in Bitcoin today, missing a migration announcement does not, by itself, invalidate old keys or signatures. A new signature scheme added by soft fork leaves existing outputs spendable under old rules unless consensus explicitly deprecates them, which is itself a contentious change. So the second question—can someone else sign the same coin—mostly tests key compromise, not deadline compliance. The drill is still valuable, but it may reveal wallet communication and recovery gaps more than protocol-enforced expiry. It would help to state what the deadline actually enforces in the scenario.
+
+-------------------------
+
+Vincent | 2026-12-05 19:07:54 UTC | #4
+
+Liam, you’re right. I left out what the deadline actually changes. Missing an announcement does nothing to a coin. In my test, the cutoff was a block height. From that height onward, the modified node required two things to spend the Taproot coin I’d selected: a valid signature and a seed proof bound to the exact payment.
+
+I treated someone else being able to sign as a separate assumption. To test what that would let them do, I changed the destination, signed again, and kept the original proof. Stock Bitcoin Core accepted the changed payment. The modified node rejected it.
+
+Your distinction gives me a better drill. Give each holder exactly the backup their wallet told them to keep. Run it once with the new signature scheme available and the old spending rules still in force. Then run it again with an explicit cutoff that requires the extra proof. Who could spend in the first run and lost that ability in the second? What would their wallet have had to tell them to keep?
+
+-------------------------
+

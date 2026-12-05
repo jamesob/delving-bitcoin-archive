@@ -230,3 +230,9 @@ from 2018 to block 978,806 \~58,850 BTC were spent from P2PK, \~3% of these coin
 
 -------------------------
 
+Phlebas | 2026-12-05 16:04:22 UTC | #4
+
+I understand your objection to a freeze. We disagree on that, and there’s no perfect solution. I was replying specifically to your claim that unfreezing coins kills privacy. Your reply leaves that point unanswered.
+
+-------------------------
+

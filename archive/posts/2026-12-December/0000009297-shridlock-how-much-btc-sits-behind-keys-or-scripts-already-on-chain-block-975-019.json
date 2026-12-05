@@ -12,10 +12,10 @@
   "reply_count": 0,
   "reply_to_post_number": 3,
   "quote_count": 0,
-  "incoming_link_count": 0,
-  "reads": 2,
-  "readers_count": 1,
-  "score": 0.4,
+  "incoming_link_count": 1,
+  "reads": 4,
+  "readers_count": 3,
+  "score": 20.8,
   "yours": false,
   "topic_id": 3088,
   "topic_slug": "how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "no, it doesn't, and my line was only part of it. the 103 outputs and 5,100.02 BTC were spends of P2PK outputs that existed at my snapshot on 24 oct, block 972,967. i counted from a list made at that snapshot, so anything created later was not in it. that is the 3 and the 101 you found\n\nhere is the full pass on my node, blocks 975,020 to 978,760. 207 P2PK outputs spent, 5,100.02835268 BTC. 103 of them from the list, 5,100.02005 BTC. 3 created after the snapshot and before 975,020, 17,465 satoshi, in the same three blocks as yours and all spent in block 977,423. 101 created and spent inside the range, 812,803 satoshi. the same as yours to the last satoshi\n\nand the roll forward. your total at 975,019 minus the 106 outputs, 5,100.02022465 BTC, plus 40 P2PK outputs created in the range and still unspent at 978,760, 31,300 satoshi, gives 1,709,518.79\n\none more number from the same pass. 148 P2PK outputs were created between my snapshot and block 978,760, 0.012 BTC in all, the biggest 340,000 satoshi. 44 of them were still unspent at 978,760",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "no, it doesn\u2019t, and my line was only part of it. the 103 outputs and 5,100.02 BTC were spends of P2PK outputs that existed at my snapshot on 24 oct, block 972,967. i counted from a list made at that snapshot, so anything created later was not in it. that is the 3 and the 101 you found \nhere is the f&hellip;",
   "truncated": true,
   "post_url": "/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088/4",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

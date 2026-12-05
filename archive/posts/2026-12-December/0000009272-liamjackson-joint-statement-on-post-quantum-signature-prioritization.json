@@ -12,10 +12,10 @@
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 3,
-  "reads": 20,
-  "readers_count": 19,
-  "score": 18.8,
+  "incoming_link_count": 4,
+  "reads": 29,
+  "readers_count": 28,
+  "score": 25.6,
   "yours": false,
   "topic_id": 3166,
   "topic_slug": "joint-statement-on-post-quantum-signature-prioritization",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "AI isn't really the decryption risk being discussed here; the relevant threat is a quantum computer breaking elliptic-curve signatures. Comparing their speeds is therefore not straightforward: quantum progress is uncertain, while Bitcoin consensus changes usually take years of proposal, review and adoption. That mismatch is exactly why drafting post-quantum proposals early makes sense, even without a known concrete attack. It buys time for public review rather than assuming the network can react overnight.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "AI isn\u2019t really the decryption risk being discussed here; the relevant threat is a quantum computer breaking elliptic-curve signatures. Comparing their speeds is therefore not straightforward: quantum progress is uncertain, while Bitcoin consensus changes usually take years of proposal, review and a&hellip;",
   "truncated": true,
   "post_url": "/t/joint-statement-on-post-quantum-signature-prioritization/3166/3",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

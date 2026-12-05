@@ -1963,3 +1963,25 @@ conduition | 2026-12-05 15:18:00 UTC | #44
 
 -------------------------
 
+yurisvb | 2026-12-05 16:22:02 UTC | #45
+
+Hello colleagues
+
+I'd like to share this draft of idea for post quantum schemes on the blockchain at a low footprint:
+https://github.com/Yuri-SVB/LVBsig/blob/06ff5ecba87a0e694d821e6e8460e1e28b9447dd/docs/white_paper.md
+
+Turns out it has precedent:
+
+https://royalsocietypublishing.org/rsos/article/5/6/180410/94043/Committing-to-quantum-resistance-a-slow-defence
+
+The gist:
+
+1. At block height T0 Payer broadcasts digest of (pre-image || transaction) together with large post quantum slashing of its own UTXO not minable for W>K blocks (the commitment);
+2. Miner accepts to mine it for pending fee;
+3. Somewhere at block height in \[T0+K,T0+W\], payer broadcasts pre-image to digest of step 1. Because at least K blocks have passed, using that pre-image to sign some other transaction is no longer possible. With transaction pre-image buried, miner's fees are paid, and commitment becomes void (nothing left to slash).
+4. If, by T0+W, pre-image doesn't show up, slash commitment becomes minable, and payer gets slashed.
+
+Thank you for your attention and interest!
+
+-------------------------
+
