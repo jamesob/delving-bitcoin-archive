@@ -55,18 +55,31 @@ One distinction worth making in the verification plan is that libbitcoinkernel i
 
 -------------------------
 
-gosunuts | 2026-12-05 05:08:51 UTC | #5
+gosunuts | 2026-12-05 05:15:06 UTC | #5
 
 Recent discussions around quantum threats highlight the need for faster experimentation and response in Bitcoin development.
 
 We aim to make bitcoin-rs an independent platform for actively implementing, testing, and evaluating emerging BIPs and experimental protocol proposals, without waiting for their adoption in Bitcoin Core.
+
+Our initial research priorities include:
+
+* [BIP 360 — Pay-to-Merkle-Root (P2MR)](https://bips.dev/360/)
+
+* [BIP 361 — Post-Quantum Migration and Legacy Signature Sunset](https://bips.dev/361/)
+
+* [BIP 362 — Output Public Key Exposure Classification](https://github.com/bitcoin/bips/pull/2294)
+
+* [BIP 54 — Consensus Cleanup](https://bips.dev/54/)
+
+* [BIP 95 — Testnet5](https://bips.dev/95/)
+
+* [SHRINCS](https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158) and emerging post-quantum signature proposals
 
 If you are working on a BIP or an early-stage protocol proposal, please feel free to open an issue or submit a PR to bitcoin-rs, even if your proposal has not yet received a BIP number.
 
 We are eager to explore and adopt promising proposals and contribute to the broader Bitcoin ecosystem by shortening the feedback loop between research and implementation.
 
 https://github.com/gosuda/bitcoin-rs/issues
-https://github.com/gosuda/bitcoin-rs/pulls
 
 -------------------------
 
