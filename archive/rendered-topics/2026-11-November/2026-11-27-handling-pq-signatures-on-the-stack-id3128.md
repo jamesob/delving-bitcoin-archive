@@ -241,3 +241,24 @@ I propose :handshake:  a couple simple rules that all opcodes in this new enviro
 
 -------------------------
 
+roasbeef | 2026-12-05 03:48:31 UTC | #9
+
+I agree w/ others than chunking certainly isn't the way to go, as it pushes a burden on wallets/signers that should be handled by validating node implementations.
+
+Optimizations at the implementation level (eg: stack element reference counting and other variations) are worth while as they may serve to partially mitigate the increased validation costs that accompany larger signatures and/or future op codes that permit more expressive stack manipulation (cat and friends).
+
+[quote="conduition, post:1, topic:3128"]
+Introduce a new stack specifically for signatures, and have CHECKSIG opcodes pop from that stack and only that stack. 
+[/quote]
+
+
+The isolated stack option seems worthwhile, granted that op codes are added to allow normal Script to interact with this new stack (albeit with restrictions). As otherwise we'd preemptively prevent future schemes that may want to dynamically assemble or interact with a signature on the stack (though that may not exactly be feasible if current signature candidates are based on massive merkle hyper trees (slh-dsa) or lattices). 
+
+---
+
+With all that said, given that if we're adding a new tapscript/output type entirely, we're free to redefine the semantics of stack elements as pertains to signatures and new op codes. 
+
+IIUC @instagibbs's idea would be compatible with the `OP_SIZE` (forcing the XMSS path in SHRINCS) trick that @conduition mentioned (as `OP_SIZE` only reads the length of the stack item and not the item itself).
+
+-------------------------
+

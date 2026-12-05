@@ -44,3 +44,28 @@ If anything in the rules or counts looks wrong, that's useful to hear.
 
 -------------------------
 
+shridlock | 2026-12-05 04:42:19 UTC | #2
+
+i counted the same thing a different way and 3,741 blocks later, at block 978,760. here is how the two line up
+
+| output type | yours, public at 975,019 | mine, spent from at 978,760 | your share | my share |
+|----|---:|---:|---:|---:|
+| P2PKH | 1,162,510.91 | 1,160,338 | 25.8% | 25.9% |
+| P2WPKH | 2,137,831.72 | 2,245,781 | 25.7% | 27.0% |
+| P2SH | 1,177,704.69 | 1,153,754 | 32.0% | 31.6% |
+| P2WSH | 749,474.34 | 798,011 | 44.6% | 45.6% |
+| P2TR | 222,545.28 | 205,975.95 | 100% | 100% |
+| P2PK | 1,714,618.81 | 1,709,518.79 | 100% | 100% |
+| bare multisig | 68.36 | 67.48 | 100% | 100% |
+| all public | 7,164,754.12 | 7,273,447 | 35.6% | 36.1% |
+| other, unspent and not counted | 2,618.15 | 2,618.15 |  |  |
+| all unspent | 20,109,207.36 | 20,120,897.97 |  |  |
+
+three checks came out. P2PK differs by 5,100.02 BTC, and my node saw 5,100.02 BTC of P2PK spends between the two blocks, 103 outputs. all unspent differs by 11,690.61 BTC, and 3,741 blocks of subsidy are 11,690.63. and other is the same to the cent
+
+my rule is narrower than yours. i count a hash address only if that address itself was spent from, public dataset up to 24 oct and my node after that. i don't match keys across output types, so the hash rows are a floor on my side. 0.77M BTC sit on addresses that held nothing on 24 oct, and i only know nobody spent from them since 22 jan
+
+two things moved in those 26 days. P2TR went down by 16,569 BTC. and P2WPKH on spent from addresses went up by \~108,000 BTC, which is a floor too
+
+-------------------------
+

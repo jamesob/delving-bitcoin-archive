@@ -1,0 +1,40 @@
+# After the joint statement: what wallets should tell everyday users about quantum exposure right now
+
+Anzus_GemWallet | 2026-12-05 01:42:08 UTC | #1
+
+Disclosure: I work in support at Gem Wallet (support side, not a developer).
+
+Since the joint statement on post-quantum signature prioritization went up this week, the question has moved from forums into support inboxes: "is my bitcoin safe?" and "should I move it?" I'd like to get the user-facing message right, and I'd rather check it here than improvise.
+
+What I think we can honestly say today:
+
+- The statement says its signers aren't aware of any concrete attacks, and that proposals (a post-quantum signature scheme, its integration into Script and at least one new output type) should be drafted by the end of January 2027 and then reviewed in public. So there is no post-quantum output type to move to yet.
+- Anyone selling a "quantum-safe" wallet, token or migration service right now is selling something that doesn't exist on Bitcoin. We expect scams built on exactly this news.
+- Exposure depends on the output, not the wallet brand. An unspent P2WPKH output keeps its public key behind a hash until it's spent, while a reused address that has already been spent from, and any P2TR output, have the key on-chain (the draft in "Standardizing an exposure classification for existing outputs" calls these EXPOSED_AT_REST).
+
+Where I'm unsure and would value input:
+
+1. Should wallets already suggest moving funds from reused, spent-from addresses to a fresh address, or does that mostly cause panic and fees for little benefit right now?
+2. Is it reasonable for wallets to show an exposure label per address or output, using something like that draft classification, or is that premature before a migration path exists?
+3. For single-address wallets, which is our case (by default Gem uses one native SegWit address per wallet, with change returning to it, so its key is on-chain after the first spend), what would you want to see first: address rotation, a clear warning, or nothing until the new output type is settled?
+
+Happy to bring the answers back to our team
+
+-------------------------
+
+shridlock | 2026-12-05 04:32:39 UTC | #2
+
+some numbers from my node for this, block 978,760
+
+by the two cases you name. 5.36M BTC sit on 8.9M hash addresses that were already spent from, so the key or the script is on chain, and 0.21M BTC sit in Taproot outputs. of the first part 62 addresses hold 2.24M and 624 hold 3.55M. the other 8.9M addresses hold 1.81M BTC together. that is where the everyday users are
+
+and it is not an old habit. of the BTC in P2WPKH outputs made in the last year about half sits on addresses that were already spent from, 1.66M of 3.35M. so the hash doesn't hide the key for half of the fresh native segwit money
+
+for question 3 i'd take rotation first. as you say, after the first spend the key of the one address is on chain, and the whole balance stays behind it. with change to a fresh address the rest of the balance is behind a hidden key again, and it costs the user nothing. without it a label reads exposed for every user after his first spend and he can't fix it inside the wallet
+
+question 1 hangs on the same thing. moving to a fresh address helps a holder until he spends from it. in a one address wallet the next spend puts the rest behind an open key again
+
+how i counted. utxo snapshot from my own node. an address counts as spent from if any input ever spent from it, public dataset up to 24 oct and my node after that. 0.77M BTC sit on addresses that held nothing on 24 oct. i only know nobody spent from them since 22 jan, so i count them as not spent from. the real total is between 5.36M and 6.13M
+
+-------------------------
+

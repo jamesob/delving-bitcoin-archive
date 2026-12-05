@@ -30,3 +30,9 @@ We also need to regard the speed of decrypting by AI and the speed of Bitcoin Ne
 
 -------------------------
 
+liamjackson | 2026-12-05 01:23:30 UTC | #3
+
+AI isn't really the decryption risk being discussed here; the relevant threat is a quantum computer breaking elliptic-curve signatures. Comparing their speeds is therefore not straightforward: quantum progress is uncertain, while Bitcoin consensus changes usually take years of proposal, review and adoption. That mismatch is exactly why drafting post-quantum proposals early makes sense, even without a known concrete attack. It buys time for public review rather than assuming the network can react overnight.
+
+-------------------------
+

@@ -30,3 +30,9 @@ Two asks. If you have a copy of the list's last weeks, February and March 2024, 
 
 -------------------------
 
+liamjackson | 2026-12-05 01:15:58 UTC | #2
+
+For duplicate people pages, cross-list matching by email will miss anyone who posted from more than one address. A manual merge that keeps both addresses and all Message-ID permalinks would preserve attribution without guessing. If you can surface likely duplicates—same display name or overlapping address domains—volunteers could confirm them. For the missing February/March 2024 messages, the gnusha plain-text copy may be worth checking by Message-ID.
+
+-------------------------
+
