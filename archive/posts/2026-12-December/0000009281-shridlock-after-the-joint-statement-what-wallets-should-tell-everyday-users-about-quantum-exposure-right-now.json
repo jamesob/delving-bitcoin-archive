@@ -7,15 +7,15 @@
   "cooked": "<p>some numbers from my node for this, block 978,760</p>\n<p>by the two cases you name. 5.36M BTC sit on 8.9M hash addresses that were already spent from, so the key or the script is on chain, and 0.21M BTC sit in Taproot outputs. of the first part 62 addresses hold 2.24M and 624 hold 3.55M. the other 8.9M addresses hold 1.81M BTC together. that is where the everyday users are</p>\n<p>and it is not an old habit. of the BTC in P2WPKH outputs made in the last year about half sits on addresses that were already spent from, 1.66M of 3.35M. so the hash doesn\u2019t hide the key for half of the fresh native segwit money</p>\n<p>for question 3 i\u2019d take rotation first. as you say, after the first spend the key of the one address is on chain, and the whole balance stays behind it. with change to a fresh address the rest of the balance is behind a hidden key again, and it costs the user nothing. without it a label reads exposed for every user after his first spend and he can\u2019t fix it inside the wallet</p>\n<p>question 1 hangs on the same thing. moving to a fresh address helps a holder until he spends from it. in a one address wallet the next spend puts the rest behind an open key again</p>\n<p>how i counted. utxo snapshot from my own node. an address counts as spent from if any input ever spent from it, public dataset up to 24 oct and my node after that. 0.77M BTC sit on addresses that held nothing on 24 oct. i only know nobody spent from them since 22 jan, so i count them as not spent from. the real total is between 5.36M and 6.13M</p>",
   "post_number": 2,
   "post_type": 1,
-  "posts_count": 2,
+  "posts_count": 3,
   "updated_at": "2026-12-05T04:32:39.811Z",
-  "reply_count": 0,
+  "reply_count": 1,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 3,
-  "readers_count": 2,
-  "score": 5.6,
+  "reads": 9,
+  "readers_count": 8,
+  "score": 26.6,
   "yours": false,
   "topic_id": 3197,
   "topic_slug": "after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "some numbers from my node for this, block 978,760\n\nby the two cases you name. 5.36M BTC sit on 8.9M hash addresses that were already spent from, so the key or the script is on chain, and 0.21M BTC sit in Taproot outputs. of the first part 62 addresses hold 2.24M and 624 hold 3.55M. the other 8.9M addresses hold 1.81M BTC together. that is where the everyday users are\n\nand it is not an old habit. of the BTC in P2WPKH outputs made in the last year about half sits on addresses that were already spent from, 1.66M of 3.35M. so the hash doesn't hide the key for half of the fresh native segwit money\n\nfor question 3 i'd take rotation first. as you say, after the first spend the key of the one address is on chain, and the whole balance stays behind it. with change to a fresh address the rest of the balance is behind a hidden key again, and it costs the user nothing. without it a label reads exposed for every user after his first spend and he can't fix it inside the wallet\n\nquestion 1 hangs on the same thing. moving to a fresh address helps a holder until he spends from it. in a one address wallet the next spend puts the rest behind an open key again\n\nhow i counted. utxo snapshot from my own node. an address counts as spent from if any input ever spent from it, public dataset up to 24 oct and my node after that. 0.77M BTC sit on addresses that held nothing on 24 oct. i only know nobody spent from them since 22 jan, so i count them as not spent from. the real total is between 5.36M and 6.13M",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "some numbers from my node for this, block 978,760 \nby the two cases you name. 5.36M BTC sit on 8.9M hash addresses that were already spent from, so the key or the script is on chain, and 0.21M BTC sit in Taproot outputs. of the first part 62 addresses hold 2.24M and 624 hold 3.55M. the other 8.9M ad&hellip;",
   "truncated": true,
   "post_url": "/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/2",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

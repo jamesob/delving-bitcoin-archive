@@ -38,3 +38,13 @@ how i counted. utxo snapshot from my own node. an address counts as spent from i
 
 -------------------------
 
+Anzus_GemWallet | 2026-12-05 12:09:55 UTC | #3
+
+Thanks, this is really useful, and the methodology note helps a lot. The half-of-last-year's-P2WPKH figure is the one that surprised me most.
+
+Your point on question 3 lands. Moving funds to a fresh address only helps until the next spend if change keeps going back to the same address, so rotation has to come before any label or "move your funds" advice. For context, Gem does have a change-address option, but it's off by default. Your numbers make a clear case for revisiting that default, and I'll take this thread to the team.
+
+One follow-up for anyone building this: is rotating change enough as a first step, with the receive address staying stable for users who share it, or do you see a single reused receive address as the bigger problem?
+
+-------------------------
+

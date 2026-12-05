@@ -218,3 +218,15 @@ https://groups.google.com/g/bitcoin-dev-moderation/c/nedIwLRiFgI/m/1y5blg2eEAAJ
 
 -------------------------
 
+shridlock | 2026-12-05 11:30:22 UTC | #3
+
+your scheme is a freeze. after the fork these coins are frozen, and a coin is unfrozen only if its hash was put on chain before the cutoff. whoever put none there is frozen for good. the first message of your thread calls a permanent freeze "undesirable", and for every coin without that hash your scheme is one
+
+you answered the privacy half of my sentence. the first half is that a real owner can lose his coins forever. in your scheme that is every owner who didn't act before your day, because the proof is made before the freeze or never. you wrote it yourself in january, "I have seen no protocol to prove ownership after a post-quantum freeze for the coins that I’m targeting"
+
+a commitment made before the break is in my post too. rule 3 puts a signed tx on chain, and an owner whose tx is there before anybody can sign for his key is safe. it needs no freeze. for everybody else your scheme adds the freeze. here the owner can still post his tx until somebody else posts one for the coin first, and even then the coin leaves through the line, under the cap. the thief stands in that line too. i wrote that down as the price
+
+from 2018 to block 978,806 \~58,850 BTC were spent from P2PK, \~3% of these coins. 1.7M BTC are still there, and after your fork every one of them is frozen unless its owner moved or committed in time
+
+-------------------------
+

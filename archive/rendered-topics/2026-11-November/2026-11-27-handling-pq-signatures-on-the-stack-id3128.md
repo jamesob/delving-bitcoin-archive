@@ -262,3 +262,9 @@ IIUC @instagibbs's idea would be compatible with the `OP_SIZE` (forcing the XMSS
 
 -------------------------
 
+conduition | 2026-12-05 14:59:16 UTC | #10
+
+I think you've all convinced me, esp given the newfound urgency. I've made an issue to update CHECKSIGMUX: https://github.com/SHRINCS/shrincs-bip/issues/110
+
+-------------------------
+

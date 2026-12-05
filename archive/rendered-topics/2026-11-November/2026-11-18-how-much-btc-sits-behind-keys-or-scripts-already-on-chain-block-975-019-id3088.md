@@ -69,3 +69,23 @@ two things moved in those 26 days. P2TR went down by 16,569 BTC. and P2WPKH on s
 
 -------------------------
 
+duncan0k | 2026-12-05 13:52:29 UTC | #3
+
+Thanks for counting this a different way. I checked the P2PK row by scanning blocks 975,020 to 978,760 on my node, and haven't checked your other rows. Rolling my P2PK total at 975,019 forward through those blocks gives your 978,760 figure to two decimals.
+
+I see 207 P2PK outputs spent in that range, 101 of them created inside it (812,803 sat in all), leaving 106 that were unspent at 975,019. Three of the 106 were created after 24 October: 678 sat in block 973,495, 7,555 sat in block 974,546 and 9,232 sat in block 974,591. One transaction spent all three in block 977,423. That leaves 103 of the 106, same as your count, and both the 106 and the 103 match your spend amount to two decimals. Does your count of P2PK spends include outputs created after 24 October?
+
+-------------------------
+
+shridlock | 2026-12-05 14:51:32 UTC | #4
+
+no, it doesn't, and my line was only part of it. the 103 outputs and 5,100.02 BTC were spends of P2PK outputs that existed at my snapshot on 24 oct, block 972,967. i counted from a list made at that snapshot, so anything created later was not in it. that is the 3 and the 101 you found
+
+here is the full pass on my node, blocks 975,020 to 978,760. 207 P2PK outputs spent, 5,100.02835268 BTC. 103 of them from the list, 5,100.02005 BTC. 3 created after the snapshot and before 975,020, 17,465 satoshi, in the same three blocks as yours and all spent in block 977,423. 101 created and spent inside the range, 812,803 satoshi. the same as yours to the last satoshi
+
+and the roll forward. your total at 975,019 minus the 106 outputs, 5,100.02022465 BTC, plus 40 P2PK outputs created in the range and still unspent at 978,760, 31,300 satoshi, gives 1,709,518.79
+
+one more number from the same pass. 148 P2PK outputs were created between my snapshot and block 978,760, 0.012 BTC in all, the biggest 340,000 satoshi. 44 of them were still unspent at 978,760
+
+-------------------------
+
