@@ -1957,3 +1957,9 @@ Code, raw data and method are in my repo on GitHub: `Zaenus/btc-safe`, file `doc
 
 -------------------------
 
+conduition | 2026-12-05 15:03:47 UTC | #44
+
+@sipa @AntoineP Given the new NSA announcement that ECC security may have been weakened to an unknown degree, can we now find common ground and agree that P2MR is the right option here? Clearly it'd be unreasonable to deploy a weakened cryptosystem as the primary spending path for any new output type. It may be up for debate now whether ECC should be usable at all in the new output type.
+
+-------------------------
+
