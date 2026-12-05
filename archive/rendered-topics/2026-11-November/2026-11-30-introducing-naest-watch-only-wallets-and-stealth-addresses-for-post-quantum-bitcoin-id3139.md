@@ -520,3 +520,9 @@ One concrete implementation point: commit the nesting depth and NAEST variant in
 
 -------------------------
 
+nazirk | 2026-12-04 21:47:35 UTC | #7
+
+Thanks for flagging this! The verifier already fixes the full nested relation, so a plain FAEST signature wouldn’t pass anyway.
+
+-------------------------
+

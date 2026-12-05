@@ -12,10 +12,10 @@
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 733,
-  "reads": 82,
-  "readers_count": 81,
-  "score": 4046.4,
+  "incoming_link_count": 821,
+  "reads": 83,
+  "readers_count": 82,
+  "score": 4491.4,
   "yours": false,
   "topic_id": 3166,
   "topic_slug": "joint-statement-on-post-quantum-signature-prioritization",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 26
+      "count": 27
     }
   ],
   "moderator": false,
@@ -66,18 +66,18 @@
       "count": 22
     },
     {
-      "id": "heart",
+      "id": "rocket",
       "type": "emoji",
-      "count": 2
+      "count": 3
     },
     {
-      "id": "rocket",
+      "id": "heart",
       "type": "emoji",
       "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 26,
+  "reaction_users_count": 27,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
