@@ -36,3 +36,15 @@ AI isn't really the decryption risk being discussed here; the relevant threat is
 
 -------------------------
 
+furihresicherheit | 2026-12-05 23:22:33 UTC | #4
+
+Bruce Schneier, Filippo Valsorda and others hint at P-256 ECC being "broken" - possibly by a classical n^1/3 approach. If that's the case the relevant threat is not an ECC-breaking quantum computer leaving the realms of fiction. PQC also addresses it but becomes much more urgent.
+
+-------------------------
+
+menkaur | 2026-12-05 23:35:14 UTC | #5
+
+I would love to take part in this. Do I just do my own thing and post about it, or is there some sort of coordination?
+
+-------------------------
+

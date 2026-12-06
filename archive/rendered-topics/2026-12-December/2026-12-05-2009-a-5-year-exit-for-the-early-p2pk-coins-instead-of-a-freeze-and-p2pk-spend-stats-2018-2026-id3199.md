@@ -236,3 +236,13 @@ I understand your objection to a freeze. We disagree on that, and there’s no p
 
 -------------------------
 
+shridlock | 2026-12-05 21:13:13 UTC | #5
+
+for an owner who puts his hash on chain before the cutoff your scheme asks for no name and no papers. he shows the preimage. for him my sentence is wrong, it was too wide
+
+i meant the owner who comes after the freeze with no hash on chain. he has the key and nothing else, and after the break a key proves nothing. a freeze can give him only two ends. either some way back that asks who he is, with old files or a court, and that kills privacy. or no way back. your scheme takes the second
+
+so i don't argue about the owner who acted in time. i argue about the one who didn't
+
+-------------------------
+

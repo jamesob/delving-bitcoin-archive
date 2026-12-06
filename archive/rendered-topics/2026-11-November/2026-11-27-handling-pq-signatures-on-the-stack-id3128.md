@@ -268,3 +268,9 @@ I think you've all convinced me, esp given the newfound urgency. I've made an is
 
 -------------------------
 
+conduition | 2026-12-05 23:56:56 UTC | #11
+
+We have moved the CHECKSIGMUX BIP to a new repo to keep it separate from SHRINCS: https://github.com/pqc-workgroup/CHECKSIGMUX
+
+-------------------------
+

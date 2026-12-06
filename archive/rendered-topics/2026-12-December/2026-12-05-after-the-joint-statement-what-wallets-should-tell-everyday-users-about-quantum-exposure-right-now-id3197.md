@@ -54,3 +54,21 @@ Fresh change by default is the right first step because it is invisible and prev
 
 -------------------------
 
+conduition | 2026-12-05 23:28:48 UTC | #5
+
+At this point nobody has any verifiable information because the AI labs and government agencies have decreed it is not in our (their) interest that we know.
+
+All we know for sure is that powerful people are _claiming_ to have a way to weaken ECC, probably by attacking the ECDLP itself (judging by the fact that their announcements target multiple curves, both signatures and encryption). We don't know by how much they have weakened ECC. We don't know what resources are required. We don't know if the attack is theoretical (like the recent Anthropic lattice result which turned out to be a nothing burger) or practically applicable. We don't know if their discoveries require a quantum computer or not. It's possible they are all lying to manipulate the market, but unfortunately given the circumstances and the lack of verifiable information we have to take action assuming the worst case, which would be a classical attack that degrades ECC security significantly.
+
+Since NSA recommended P384 as a temporary migration stepstone, i personally believe it is unlikely that ECC has been trivially broken. More likely they found a more efficient attack that would decrease 256-bit curves' security below 128 bits. Without knowing how much security we have left, we can't say how urgent migration is. 
+
+The best recommendation i have for avg users is to keep your coins on hashed addresses (P2WPKH, P2WSH, P2PKH, or P2SH) in a BIP32 wallet (most wallets do exactly this already). Don't reuse addresses, and don't share or publish your xpubs. If you operate a wallet, make sure your wallet software doesn't send xpubs to any backend servers (addresses are fine). Avoid Taproot if possible. 
+
+As to your specific points, 
+
+1: I strongly recommend it. 
+
+2 and 3. This is mostly up to your team as it depends on your wallet's UX and code architecture. If it were me i would start by ensuring change goes to fresh addresses, and ensure the wallet never shows the same address twice in the receive screen. If a user reuses an address, show a warning to the user about how reusing addresses could be a security risk, and offer some easy one-click way to move those coins to fresh addresses with a low fee.
+
+-------------------------
+
