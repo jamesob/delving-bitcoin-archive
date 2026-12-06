@@ -36,3 +36,11 @@ the last line of your second post is where [my P2PK thread](https://delvingbitco
 
 -------------------------
 
+Vincent | 2026-12-06 05:04:21 UTC | #4
+
+You’re right. If an early wallet only ever gave its owner a private key, requiring our seed proof would freeze that person’s coins. Your queue gives those coins a way to move even when Bitcoin can’t tell the owner’s signature from someone else’s.
+
+Our test applies when the wallet did give its owner a seed. My colleague restored his wallet from its 12 words on our private test chain. He used the seed to prove which payment he wanted to make. Someone with only the spending key could still sign, but couldn’t change who got paid. That’s what gave the holder the final say in our test.
+
+-------------------------
+
