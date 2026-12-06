@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "for an owner who puts his hash on chain before the cutoff your scheme asks for no name and no papers. he shows the preimage. for him my sentence is wrong, it was too wide\n\ni meant the owner who comes after the freeze with no hash on chain. he has the key and nothing else, and after the break a key proves nothing. a freeze can give him only two ends. either some way back that asks who he is, with old files or a court, and that kills privacy. or no way back. your scheme takes the second\n\nso i don't argue about the owner who acted in time. i argue about the one who didn't",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "for an owner who puts his hash on chain before the cutoff your scheme asks for no name and no papers. he shows the preimage. for him my sentence is wrong, it was too wide \ni meant the owner who comes after the freeze with no hash on chain. he has the key and nothing else, and after the break a key p&hellip;",
   "truncated": true,
   "post_url": "/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199/5",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "heart",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
