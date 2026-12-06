@@ -274,3 +274,24 @@ We have moved the CHECKSIGMUX BIP to a new repo to keep it separate from SHRINCS
 
 -------------------------
 
+EthanHeilman | 2026-12-06 20:10:29 UTC | #12
+
+[quote="instagibbs, post:8, topic:3128"]
+`DUP` `2DUP` `3DUP` `OVER` `2OVER` `TUCK` `PICK` fail if any element it would copy is over 520 bytes
+
+[/quote]
+
+Altering `DUP` in this way makes equality comparisons for elements > 520 impossible, but maybe there is a way to solve this with a new opcode:
+
+`INPLACE_EQUALS` compares two elements on the stack, pushes if they are equal, does not pop them. If we increased `PUSH` to allow elements >520 bytes. This would allow you to compare the stack element X to the value Y without needing a `DUP` using the following script:
+
+                              `// Initial stack: [Y]`
+`PUSH X          // Stack: [Y, X]`
+`INPLACE_EQUALS  // Stack: [Y, X, True]`
+
+Since you had to push Y on the stack, you pay vbytes proportional to Y. This solves the problem with `DUP` creating stack large elements without a proportional vbyte cost.
+
+A similar approach would be `DUP_COST Y` that duplicates the current stack element if and only if the stack element has the byte length less than or equal to Y. This also makes the vbytes cost proportional to the `DUP` since Y must live in the spend script.
+
+-------------------------
+
