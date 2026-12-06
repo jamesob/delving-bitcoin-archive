@@ -20,3 +20,13 @@ I chose the output in advance. That leaves a question for protocol design. How c
 
 -------------------------
 
+Vincent | 2026-12-06 00:44:49 UTC | #2
+
+I had AI run a separate local test with two signers and one Taproot coin. I gave the second signer the coin’s signing key, the wallet’s watch-only descriptor and a copy of the proof for the first payment. It signed a payment to a different address. Stock Bitcoin Core accepted it. The modified node rejected it both without a proof and with the first payment’s proof.
+
+Then I gave the second signer the test seed. It made a fresh proof for that same signed payment. This time the modified node accepted it.
+
+If all I have is the imported private key my wallet told me to keep, I can still sign the payment. My rule would lock me out.
+
+-------------------------
+
