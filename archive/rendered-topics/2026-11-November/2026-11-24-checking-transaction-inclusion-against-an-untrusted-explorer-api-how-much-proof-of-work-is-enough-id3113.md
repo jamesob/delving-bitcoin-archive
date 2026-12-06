@@ -35,3 +35,20 @@ Cumulative work over a linked suffix is the better metric, but don’t choose k 
 
 -------------------------
 
+devdavidejesus | 2026-12-06 03:46:21 UTC | #3
+
+```
+Already in place:
+- The `verify` verdict ignores the height and timestamp the API claims.
+- "Strong" is documented as a forgery cost (about 2^77.5 hashes for one header at ≥ 50 T), not consensus validation.
+
+Planned improvements:
+- Replace the single-header threshold with a work budget: walk descendant headers linked to the inclusion block, each meeting its own target, until cumulative work reaches the budget (a 2^80 floor is the inclusion block plus one or two descendants at recent difficulty). The walk is capped; if the cap or the tip comes first, the verdict stays "weak" and reports the work found.
+- Phrase the verdict as "forging this takes about 2^N hashes of expected work".
+- Reject headers timestamped more than two hours ahead of the local clock, as a sanity check only.
+
+Open question: fixed 2^80 floor, or scaled from a difficulty table hardcoded at release time?
+```
+
+-------------------------
+

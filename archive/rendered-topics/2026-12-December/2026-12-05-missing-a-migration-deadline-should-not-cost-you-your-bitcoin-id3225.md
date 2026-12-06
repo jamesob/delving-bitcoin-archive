@@ -30,3 +30,9 @@ If all I have is the imported private key my wallet told me to keep, I can still
 
 -------------------------
 
+shridlock | 2026-12-06 04:05:47 UTC | #3
+
+the last line of your second post is where [my P2PK thread](https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199) starts. when the key is on chain and there is no seed behind it, there is no secret left, and no proof can tell the owner from a thief. the 2009 coins are all like that, they are older than seeds. so the rule can't ask them for a proof, and you don't want a freeze. what is left is time. they leave through a line under a cap
+
+-------------------------
+

@@ -119,3 +119,13 @@ Where would you put P2TR? The census counts all 222,545 BTC in 53,016,095 P2TR o
 
 -------------------------
 
+Vincent | 2026-12-06 01:03:46 UTC | #3
+
+I’d keep Taproot in the exposed column. The output key is there for anyone to see. What I’d mark as unknown is whether the holder can still produce a recovery proof.
+
+A colleague restored a fresh test wallet from its 12 words and spent from its second Taproot receiving address on a modified Bitcoin Core node. He could choose where the money went. The node required a proof tied to that payment. Someone who backed up only an imported private key could have the same kind of output and my rule would lock them out.
+
+Both would show up in the same row of your census. That row tells us how many coins have a visible output key. It can’t tell us how many holders kept what they’d need to recover.
+
+-------------------------
+
