@@ -13,9 +13,9 @@
   "reply_to_post_number": null,
   "quote_count": 1,
   "incoming_link_count": 1,
-  "reads": 5,
-  "readers_count": 4,
-  "score": 6.0,
+  "reads": 11,
+  "readers_count": 10,
+  "score": 22.2,
   "yours": false,
   "topic_id": 3265,
   "topic_slug": "discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"burmese, post:1, topic:3265\"]\n`[Optional: one line on your background, e.g. \"I work in corporate finance/treasury.\"]`\n\n[/quote]\n\nCould you at least have the decency to decide if you want to add a line on your background or not? There is already enough AI spam this weekend!",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Could you at least have the decency to decide if you want to add a line on your background or not? There is already enough AI spam this weekend!",
   "truncated": true,
   "post_url": "/t/discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs/3265/2",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
