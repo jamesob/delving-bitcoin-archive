@@ -7,15 +7,15 @@
   "cooked": "<p>Thanks for following up on this, and for closing the 5.36M vs 6.13M gap. The Bitcoin Cash finding is the part I didn\u2019t expect. From the support side, I\u2019d guess many of those are people who claimed BCH in 2017 by importing their Bitcoin seed or keys into a BCH wallet and never realised that exposed their BTC key too. That\u2019s worth knowing when someone asks \u201cI\u2019ve never spent from this address, am I fine?\u201d</p>",
   "post_number": 2,
   "post_type": 1,
-  "posts_count": 2,
+  "posts_count": 3,
   "updated_at": "2026-12-06T09:24:51.835Z",
-  "reply_count": 0,
+  "reply_count": 1,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 2,
-  "readers_count": 1,
-  "score": 5.4,
+  "reads": 7,
+  "readers_count": 6,
+  "score": 36.2,
   "yours": false,
   "topic_id": 3255,
   "topic_slug": "a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "Thanks for following up on this, and for closing the 5.36M vs 6.13M gap. The Bitcoin Cash finding is the part I didn't expect. From the support side, I'd guess many of those are people who claimed BCH in 2017 by importing their Bitcoin seed or keys into a BCH wallet and never realised that exposed their BTC key too. That's worth knowing when someone asks \"I've never spent from this address, am I fine?\"",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 2
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Thanks for following up on this, and for closing the 5.36M vs 6.13M gap. The Bitcoin Cash finding is the part I didn\u2019t expect. From the support side, I\u2019d guess many of those are people who claimed BCH in 2017 by importing their Bitcoin seed or keys into a BCH wallet and never realised that exposed t&hellip;",
   "truncated": true,
   "post_url": "/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255/2",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 2
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

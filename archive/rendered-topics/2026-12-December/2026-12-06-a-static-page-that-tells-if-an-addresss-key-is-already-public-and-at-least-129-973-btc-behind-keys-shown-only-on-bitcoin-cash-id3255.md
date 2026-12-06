@@ -62,3 +62,19 @@ Thanks for following up on this, and for closing the 5.36M vs 6.13M gap. The Bit
 
 -------------------------
 
+shridlock | 2026-12-06 14:53:55 UTC | #3
+
+i checked your guess against the data. by coins it fits almost all of it, by addresses about six in ten
+
+63,942 of the 103,821 addresses still hold a coin from before the split, so there was Bitcoin Cash on them to take. they hold 123,161 of the 129,973 BTC. 60,040 of them spent on Bitcoin Cash only once up to may 2024, and 38,663 of those did it in 2017. that looks like what you describe, take the fork coins once and leave
+
+most of the BTC is on a few of these. 1,569 addresses hold coins from before and from after the split, 95,155 BTC
+
+the other 39,879 addresses were empty at the split. the same key spent on Bitcoin Cash after it, for 10,078 of them the last time in 2022 or after. one thing stands out. for 69% of them the first bitcoin came in the same year as the key's first spend on Bitcoin Cash, random pairs would give 14%. to me that looks like bitcoin sent to a Bitcoin Cash address by mistake, the old address format is the same, or one seed used for both coins. does support see either of these?
+
+so for support i'd ask more than "did you claim". was this seed or key ever in a wallet that held Bitcoin Cash, and was anything sent from it there
+
+my Bitcoin Cash data ends on 13 may 2024
+
+-------------------------
+
