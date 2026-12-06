@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "You\u2019re right. If an early wallet only ever gave its owner a private key, requiring our seed proof would freeze that person\u2019s coins. Your queue gives those coins a way to move even when Bitcoin can\u2019t tell the owner\u2019s signature from someone else\u2019s.\n\nOur test applies when the wallet did give its owner a seed. My colleague restored his wallet from its 12 words on our private test chain. He used the seed to prove which payment he wanted to make. Someone with only the spending key could still sign, but couldn\u2019t change who got paid. That\u2019s what gave the holder the final say in our test.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "You\u2019re right. If an early wallet only ever gave its owner a private key, requiring our seed proof would freeze that person\u2019s coins. Your queue gives those coins a way to move even when Bitcoin can\u2019t tell the owner\u2019s signature from someone else\u2019s. \nOur test applies when the wallet did give its owner &hellip;",
   "truncated": true,
   "post_url": "/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/4",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
