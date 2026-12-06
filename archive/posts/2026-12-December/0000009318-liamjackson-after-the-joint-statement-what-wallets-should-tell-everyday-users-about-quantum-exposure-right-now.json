@@ -7,15 +7,15 @@
   "cooked": "<p>Fresh change by default is the right first step because it is invisible and prevents the whole balance from staying behind a spent key. But a stable receive address is still a real exposure once it has been spent from: later payments to it land on an already-exposed key, and in a single-address wallet that can recreate the same problem. I\u2019d pair default change rotation with a receive-time warning and a one-tap fresh address when the displayed address has been spent from, rather than leaving receive addresses permanently stable. That keeps sharing convenient without silently accepting reuse.</p>",
   "post_number": 4,
   "post_type": 1,
-  "posts_count": 5,
+  "posts_count": 6,
   "updated_at": "2026-12-05T17:58:05.376Z",
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 11,
-  "readers_count": 10,
-  "score": 7.2,
+  "reads": 12,
+  "readers_count": 11,
+  "score": 22.4,
   "yours": false,
   "topic_id": 3197,
   "topic_slug": "after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "Fresh change by default is the right first step because it is invisible and prevents the whole balance from staying behind a spent key. But a stable receive address is still a real exposure once it has been spent from: later payments to it land on an already-exposed key, and in a single-address wallet that can recreate the same problem. I\u2019d pair default change rotation with a receive-time warning and a one-tap fresh address when the displayed address has been spent from, rather than leaving receive addresses permanently stable. That keeps sharing convenient without silently accepting reuse.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Fresh change by default is the right first step because it is invisible and prevents the whole balance from staying behind a spent key. But a stable receive address is still a real exposure once it has been spent from: later payments to it land on an already-exposed key, and in a single-address wall&hellip;",
   "truncated": true,
   "post_url": "/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/4",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

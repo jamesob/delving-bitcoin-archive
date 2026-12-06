@@ -256,3 +256,9 @@ Would you be willing to run the same test yourself with a fresh test wallet? We 
 
 -------------------------
 
+shridlock | 2026-12-06 06:06:50 UTC | #7
+
+thank you, it is good to read that. and thanks for testing it for real. i think we care about the same person from two sides. you start from the owner who still has his seed, i started from the one who never had one. the seed case is part 3 of my post, and on my side it added up too, i even counted what it costs in block space. what held parts 2 and 3 back was the coins with no seed. send the steps, i'd like to read them. i won't run a patched node on my machines, but i'll check your rule against mine and tell you where the two differ
+
+-------------------------
+

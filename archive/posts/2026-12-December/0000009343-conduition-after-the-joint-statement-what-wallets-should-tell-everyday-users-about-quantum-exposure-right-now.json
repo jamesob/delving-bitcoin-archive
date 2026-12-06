@@ -7,15 +7,15 @@
   "cooked": "<p>At this point nobody has any verifiable information because the AI labs and government agencies have decreed it is not in our (their) interest that we know.</p>\n<p>All we know for sure is that powerful people are <em>claiming</em> to have a way to weaken ECC, probably by attacking the ECDLP itself (judging by the fact that their announcements target multiple curves, both signatures and encryption). We don\u2019t know by how much they have weakened ECC. We don\u2019t know what resources are required. We don\u2019t know if the attack is theoretical (like the recent Anthropic lattice result which turned out to be a nothing burger) or practically applicable. We don\u2019t know if their discoveries require a quantum computer or not. It\u2019s possible they are all lying to manipulate the market, but unfortunately given the circumstances and the lack of verifiable information we have to take action assuming the worst case, which would be a classical attack that degrades ECC security significantly.</p>\n<p>Since NSA recommended P384 as a temporary migration stepstone, i personally believe it is unlikely that ECC has been trivially broken. More likely they found a more efficient attack that would decrease 256-bit curves\u2019 security below 128 bits. Without knowing how much security we have left, we can\u2019t say how urgent migration is.</p>\n<p>The best recommendation i have for avg users is to keep your coins on hashed addresses (P2WPKH, P2WSH, P2PKH, or P2SH) in a BIP32 wallet (most wallets do exactly this already). Don\u2019t reuse addresses, and don\u2019t share or publish your xpubs. If you operate a wallet, make sure your wallet software doesn\u2019t send xpubs to any backend servers (addresses are fine). Avoid Taproot if possible.</p>\n<p>As to your specific points,</p>\n<p>1: I strongly recommend it.</p>\n<p>2 and 3. This is mostly up to your team as it depends on your wallet\u2019s UX and code architecture. If it were me i would start by ensuring change goes to fresh addresses, and ensure the wallet never shows the same address twice in the receive screen. If a user reuses an address, show a warning to the user about how reusing addresses could be a security risk, and offer some easy one-click way to move those coins to fresh addresses with a low fee.</p>",
   "post_number": 5,
   "post_type": 1,
-  "posts_count": 5,
+  "posts_count": 6,
   "updated_at": "2026-12-05T23:28:48.388Z",
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 5,
-  "readers_count": 4,
-  "score": 6.0,
+  "reads": 7,
+  "readers_count": 6,
+  "score": 21.4,
   "yours": false,
   "topic_id": 3197,
   "topic_slug": "after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now",
@@ -39,7 +39,12 @@
   "user_title": "",
   "bookmarked": false,
   "raw": "At this point nobody has any verifiable information because the AI labs and government agencies have decreed it is not in our (their) interest that we know.\n\nAll we know for sure is that powerful people are _claiming_ to have a way to weaken ECC, probably by attacking the ECDLP itself (judging by the fact that their announcements target multiple curves, both signatures and encryption). We don't know by how much they have weakened ECC. We don't know what resources are required. We don't know if the attack is theoretical (like the recent Anthropic lattice result which turned out to be a nothing burger) or practically applicable. We don't know if their discoveries require a quantum computer or not. It's possible they are all lying to manipulate the market, but unfortunately given the circumstances and the lack of verifiable information we have to take action assuming the worst case, which would be a classical attack that degrades ECC security significantly.\n\nSince NSA recommended P384 as a temporary migration stepstone, i personally believe it is unlikely that ECC has been trivially broken. More likely they found a more efficient attack that would decrease 256-bit curves' security below 128 bits. Without knowing how much security we have left, we can't say how urgent migration is. \n\nThe best recommendation i have for avg users is to keep your coins on hashed addresses (P2WPKH, P2WSH, P2PKH, or P2SH) in a BIP32 wallet (most wallets do exactly this already). Don't reuse addresses, and don't share or publish your xpubs. If you operate a wallet, make sure your wallet software doesn't send xpubs to any backend servers (addresses are fine). Avoid Taproot if possible. \n\nAs to your specific points, \n\n1: I strongly recommend it. \n\n2 and 3. This is mostly up to your team as it depends on your wallet's UX and code architecture. If it were me i would start by ensuring change goes to fresh addresses, and ensure the wallet never shows the same address twice in the receive screen. If a user reuses an address, show a warning to the user about how reusing addresses could be a security risk, and offer some easy one-click way to move those coins to fresh addresses with a low fee.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "At this point nobody has any verifiable information because the AI labs and government agencies have decreed it is not in our (their) interest that we know. \nAll we know for sure is that powerful people are claiming to have a way to weaken ECC, probably by attacking the ECDLP itself (judging by the &hellip;",
   "truncated": true,
   "post_url": "/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/5",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

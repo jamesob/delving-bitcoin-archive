@@ -72,3 +72,19 @@ As to your specific points,
 
 -------------------------
 
+Anzus_GemWallet | 2026-12-06 09:19:14 UTC | #6
+
+Thanks both, this is exactly the kind of input I was hoping for.
+
+@conduition, your user advice is a good summary of what support should be telling people this week: hashed addresses, no reuse, no sharing xpubs, avoid Taproot for now. And thanks for the clear answer on question 1.
+
+Putting your two replies together with @shridlock's, the order I'll take back to the team is:
+
+1. Change to a fresh address by default.
+2. Never show the same receive address twice, with a warning if the one being shown has already been spent from (@liamjackson's point).
+3. A one-click, low-fee way to move coins from a reused address to a fresh one.
+
+I can't promise timelines from the support side, but this thread will be the reference when we raise it.
+
+-------------------------
+
