@@ -1,6 +1,6 @@
 # Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff
 
-lu_bish | 2026-12-06 10:39:10 UTC | #1
+hellostranger | 2026-12-06 10:39:10 UTC | #1
 
 First post here. I'm an independent researcher working on post-quantum key custody, and this is a gap I hit while reading BIP-361. Feedback on the mechanism, and especially on the open questions, is very welcome.
 
