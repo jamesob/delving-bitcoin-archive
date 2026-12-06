@@ -246,13 +246,13 @@ so i don't argue about the owner who acted in time. i argue about the one who di
 
 -------------------------
 
-Vincent | 2026-12-06 05:37:28 UTC | #6
+Vincent | 2026-12-06 05:38:38 UTC | #6
 
 You counted how much early bitcoin actually moved and invited others to check your numbers. That deserves applause. You also kept asking about the person who hears too late. We care about that person too.
 
-A colleague and I tested that case with a newer wallet. On our private test chain, he restored a Taproot wallet from its 12 words. Even after the test deadline, he could choose where the coins went. His wallet used those words to prove the payment he chose. Changing the address and signing again with just the spending key failed. [Here’s what we tested.](https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/4)
+A colleague and I tested that case with a newer wallet. On our private test chain, he restored a Taproot wallet from its 12 words. Even after the test deadline, he could choose where the coins went. His wallet used those words to prove the payment he chose. Changing the address and signing again with just the spending key failed.
 
-Would you be willing to run the same test yourself with a fresh test wallet? We can share the steps. You may see something we missed, and we’d like to hear it.
+Would you be willing to run the same test yourself with a fresh test wallet? We can send you the steps. You may see something we missed.
 
 -------------------------
 
