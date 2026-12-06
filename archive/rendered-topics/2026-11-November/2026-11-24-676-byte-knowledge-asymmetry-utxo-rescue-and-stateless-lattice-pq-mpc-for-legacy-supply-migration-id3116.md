@@ -43,3 +43,9 @@ Do you have an estimate of how much Bitcoin is in legacy UTXOs pre-BIP32?  Is th
 
 -------------------------
 
+Vincent | 2026-12-06 00:57:23 UTC | #3
+
+Say I set up a watch-only wallet years ago and gave it my account xpub. If someone later gets the signing key for one of my coins and also has that xpub, what can I still prove under your rule that they can’t? Have you tested that case?
+
+-------------------------
+
