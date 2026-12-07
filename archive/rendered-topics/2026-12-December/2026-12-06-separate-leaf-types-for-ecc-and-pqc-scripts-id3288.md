@@ -116,3 +116,22 @@ Before anyone else suggests it: RSA is supposedly not affected by the new attack
 
 -------------------------
 
+tidwell | 2026-12-07 02:37:27 UTC | #3
+
+[quote="sipa, post:1, topic:3288"]
+1. **ECC world.** A leaf version restricted to pure ECC signatures, which is subject to tripwire and disabling if ECC is broken.
+
+[/quote]
+
+Allow me to try to convince you that this is a bad idea.
+
+We should assume that the tripwire won't be tripped and that a subjective decision will be required. Devs/Core will be expected to act as an oracle to trigger, execute, and coordinate the disabling of ECC. Core already gets enough "crap" as it is; this idea will add unfair criticism and external pressure.
+
+My concern is this will only make people upset by Core not acting fast enough, being too hasty, or being too conservative. Either way, people will paint Core as an authoritative regime, and the propaganda will be thick and unpleasant. This shouldn't be ignored; we've seen many talented people get discouraged by the mob. Since there is foresight to plan for this, it's much better to put this responsibility on the community up front, if possible, with the right tooling and flexibility. I'm by no means saying that putting the onus on wallet developers and services is fair, but it's much better to have that be the schelling point where these UX and security practices get normalized. I think it's possible to thread the needle on "(1) disabling if ECC is broken," but it's not worth the potential issues involved.
+
+Given that constraint, I'm guessing a straight P2MR proposal may provide the flexibility I would consider superior, with the accepted tradeoff being to punt the "UX and security practices" to the user and the service/app/wallet developers.
+
+Regardless of P2MR or your proposed: (1), (2). I'd argue whatever is decided should not need a potential subjective step or second softfork.
+
+-------------------------
+

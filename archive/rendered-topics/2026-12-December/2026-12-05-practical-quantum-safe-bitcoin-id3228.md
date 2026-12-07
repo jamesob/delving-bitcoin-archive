@@ -252,3 +252,18 @@ We'd love feedback from the community.
 
 -------------------------
 
+Kidzo | 2026-12-07 03:26:47 UTC | #2
+
+[quote="benedikt, post:1, topic:3228"]
+SLH-DSA / SHRINCS
+
+[/quote]
+
+Couple of questions:
+
+1. Previously owners used to hold single private key. What do they hold now to prove ownership ? Is it practical to store all secrets / share across devices / recover.
+2. Also by the implementation keys will be single use only so how practical it's going to be to use on mainnet.
+3. From cost POV how much expensive this implementation will be compared to previous one ?
+
+-------------------------
+

@@ -262,3 +262,19 @@ thank you, it is good to read that. and thanks for testing it for real. i think 
 
 -------------------------
 
+shridlock | 2026-12-07 01:27:59 UTC | #8
+
+one more count for this topic
+
+i read Bitcoin Cash with my own node up to 6 dec 2026 and looked at the P2PK coins that were unspent on bitcoin at block 978,760 (4 dec). Bitcoin SV and the other forks are not read
+
+1,087 of them are block rewards of 2011 and 2012. for 23 of these, 1,153.54 BTC, the copy on Bitcoin Cash was spent between 15 jan and 28 jun 2020, and the keys signed nothing else there. so on bitcoin these coins look abandoned, and somebody held their keys in 2020. it may be one person, the spends came in four groups
+
+32,845 are rewards of 2009 and 2010, on as many keys, with 1,642,150 BTC. none was spent on Bitcoin Cash and none of the keys signed there. 21,923 of them are on Sergio Lerner's list, which covers the first 50,000 blocks, so much of this zero may be one miner. and the zero can't tell a lost key from an owner who waits. since that block 211 of these rewards, 10,550 BTC, moved on bitcoin (up to block 979,094), and their keys had not signed on Bitcoin Cash either
+
+so "has not moved" is a bad test for "has no owner". a freeze locks such owners out on a date the rule sets, even if no key is ever broken. under the cap in my first post nothing is taken until somebody else can sign for the key, and an owner who posted his tx before that day only waits in the line
+
+i also fixed a date in the first post. block 978,806 is from 4 dec, so the row is 3-4 dec
+
+-------------------------
+

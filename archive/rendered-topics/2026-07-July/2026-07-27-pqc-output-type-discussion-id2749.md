@@ -2028,3 +2028,33 @@ Guys, i appreciate your enthusiasm but this thread is about output types, not si
 
 -------------------------
 
+shridlock | 2026-12-07 03:43:56 UTC | #48
+
+[quote="conduition, post:38, topic:2749"]
+even with today's usage, we still have roughly 2/3 of the coin supply protected by a hash
+[/quote]
+
+my node gets close to that. at block 978,760, 4 dec, 12.84M of 20.12M BTC (64%) sit on hash addresses that were never spent from. here are the hash address types split by the age of the output
+
+| age of output | BTC on hash addresses | on an address already spent from | share |
+|---|---:|---:|---:|
+| under 1 year | 6.34M | 2.97M | 47% |
+| 1 to 3 years | 5.14M | 1.03M | 20% |
+| over 3 years | 6.73M | 1.36M | 20% |
+
+three quarters of those 12.84M have not moved for more than a year. of the coins that moved in the last year 47% sit on an address that was already spent from
+
+most of the gap between the rows is size. in outputs under 1 BTC the share is 20% under a year and 14% at 1 to 3 years. by the balance of the address it is 17% of the value under 1,000 BTC, 49% at 1,000 and up, 72% at 10,000 and up. 624 addresses of 1,000 BTC or more hold 3.55M of the 5.36M on spent from addresses, and 62 of them hold 2.24M. 22 of those 62, with 1.23M, are exchange and broker wallets by my own labels, the rest i can't name
+
+by output count it is wider. 41% of the hash type outputs under 1 BTC sit on spent from addresses
+
+the flow points the same way. two weeks, blocks 976,881 to 978,896, P2WPKH only. of 10.7M new outputs 42% are change to an address spent in the same tx and 20% go to an address that had spent before. the 20% is a floor, i only see spends inside three weeks. 1,998 addresses with more than 50 spends each make 86% of the txs with that change. the other kind is spread wide, 351,604 addresses with 1 to 5 spends got coins again after they had spent
+
+of the single key addresses spent from in 45,404 blocks, 23 jan to 5 dec (p2pkh, p2wpkh, p2tr, p2pk), 90% were spent from once in that window and made 24% of the inputs. 0.01% of them made 41%
+
+on the footnote in post 40. at the snapshot 72% of the value on addresses of 10,000 BTC and more sat on addresses already spent from. in the 343 blocks since then a net 296,000 BTC left those 62 addresses, 13% of what they held. 248,598 of it is the largest one. its owner, Binance, said on 5 dec that it would move its cold wallets to addresses whose keys were never on chain, and on 6 dec in blocks 979,022 to 979,037 that address was emptied into six P2WPKH addresses that had never been spent from. so one big holder did move, by its own announcement, and most of the others have not yet
+
+how i counted. utxo snapshot from my own node. an address counts as spent from if any input ever spent from it, public dataset up to 24 oct and my node after that
+
+-------------------------
+

@@ -78,3 +78,13 @@ my Bitcoin Cash data ends on 13 may 2024
 
 -------------------------
 
+Anzus_GemWallet | 2026-12-07 02:31:37 UTC | #4
+
+Thanks for checking it, that's a cleaner answer than my guess.
+
+Yes, we see both. Sending to the wrong chain because the legacy formats look identical is one of the most common BCH tickets. I wrote up the address mix-ups we see on BCH Research last month, and it goes both ways. Shared keys are less visible to us, because they depend on the wallet. A wallet that derives Bitcoin Cash on its own coin type (145) gives different keys from the same seed, while one that reuses Bitcoin's path, or a key imported into both, shares them. In Gem they're separate paths, so one seed holding both coins doesn't share keys. Older split-era setups are where I'd expect most of your 40K.
+
+Agreed on the support question. "Did you ever use this seed or key in a Bitcoin Cash wallet, and did you send anything from it there?" is a better question than "did you claim".
+
+-------------------------
+
