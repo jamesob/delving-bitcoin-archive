@@ -2036,3 +2036,19 @@ how i counted. utxo snapshot from my own node. an address counts as spent from i
 
 -------------------------
 
+hellostranger | 2026-12-07 12:40:36 UTC | #49
+
+One point from the wallet side, on whether P2MR is the right call.
+
+@sipa and @conduition you both name off-chain sharing of public keys and xpubs as a major source of exposure, and conduition lists wallet mitigations: don't share xpubs freely, warn on exposed coins, use hashed keys in multisig. Whichever output type is chosen that only works if wallets agree on what "exposed" means per key, not per output. BIP 362 (bitcoin/bips#2294) gives the on-chain half of that. 
+
+I ran an independent classifier against its reference vectors (142 of 145 match, 3 not comparable). Zeeshan Ali Khan's proposal on bitcoindev (19 Oct) covers the off-chain half: wallet-kept disclosure records, with a subtree treated as lost once its xpub leaves the trust boundary.
+
+For P2MR in particular, that matters because its advantage over P2TRv2 lasts only as long as the key is never released. shridlock's node data above suggests most coins still have that property today, and Binance moving its cold wallets to unspent hash-type addresses shows holders will act on a per-key signal when they get one.
+
+@conduition, on your point that a P2MR user mainly needs to know whether Q-day has happened since they were last online: that holds for active users, but not for heirs, dormant holders or anyone with pre-signed timelocked plans. Their pre-signed spends are ECDSA or Schnorr today. If ECC is unusable in the new type, each of those plans has to be rebuilt with a PQ path while the owner is still around to sign it. I've written up one approach for that case here: https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261
+
+I'm happy to help wherever I can. I'm working on wallet tooling and on boundaries for local AI agents.
+
+-------------------------
+

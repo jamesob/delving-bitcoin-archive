@@ -138,3 +138,23 @@ A more humble goal could be to draw a list of all the cryptographic dependencies
 
 -------------------------
 
+gducharme | 2026-12-07 11:55:58 UTC | #6
+
+Regarding point C, I would suggest extending mathematical diversity along a second, orthogonal axis: adversarial institutional diversity.
+
+An actor with a private cryptanalytic advantage may have an incentive to promote a scheme against which it possesses that advantage. We need not assume that any particular standard has been compromised to recognize this as a legitimate threat model.
+
+A composite authorization scheme drawing from independent mathematical families, developed within research ecosystems with competing strategic interests, could reduce exposure to both mathematical breakthroughs and asymmetric institutional knowledge.
+
+For example, combining independently validated Western, Chinese and Russian cryptographic constructions would be worth investigating, provided they also rely on different mathematical assumptions. Institutional origin alone is obviously no guarantee of independence.
+
+More broadly, I think the current situation gives us an opportunity to establish cryptographic agility as a permanent design principle for Bitcoin, rather than treating post-quantum migration as a terminal security objective. We should recognize that the cryptographic threat environment has fundamentally shifted.
+
+I've attempted to formalize these ideas in a short architectural paper:
+
+[Beyond Post-Quantum: Permanent Cryptographic Agility and Adversarial Diversity in Bitcoin](https://geoffreyducharme.substack.com/p/beyond-post-quantum-permanent-cryptographic)
+
+I would be interested in whether institutional independence could become an explicit criterion for evaluating future cryptographic schemes, alongside mathematical security, efficiency and implementation maturity.
+
+-------------------------
+

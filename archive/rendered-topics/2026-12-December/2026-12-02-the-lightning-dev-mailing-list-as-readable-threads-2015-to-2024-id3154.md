@@ -36,3 +36,13 @@ For duplicate people pages, cross-list matching by email will miss anyone who po
 
 -------------------------
 
+LearnBitcoin.com | 2026-12-07 14:34:03 UTC | #3
+
+Thanks, both are good points.
+
+People pages: matching is by address, and where one person wrote from two addresses the pages are joined by hand. Six were joined for this list, eleven more share a name with someone and nothing else, and I left those apart, because a name alone is a guess. A join keeps every message and every Message-ID permalink where it was. If you know two pages are one person, name them here and I'll join them.
+
+The missing messages: that copy is where the headers for 68 of the last 70 came from. It stops at number 004276. The four after it, from February and March 2024, are the two that are missing and the two that have no headers, so for those I'm still looking for anyone who kept the mail.
+
+-------------------------
+

@@ -7,15 +7,15 @@
   "cooked": "<p><a class=\"mention\" href=\"/u/tidwell\">@tidwell</a>\nAre you suggesting that (for new output types) ECC script leaves should not be disabled even if they turn out to be insecure? This puts regular users at risk, such as those who have shared their ECC <em>public</em> key with watch-only wallets, multisig co-signers, or other third parties.</p>\n<p>The tripwire exists so that there is an expectation the script leaf can be disabled at any time such that disabling before the tripwire triggers does not constitute confiscation.</p>",
   "post_number": 4,
   "post_type": 1,
-  "posts_count": 5,
+  "posts_count": 6,
   "updated_at": "2026-12-07T06:33:29.864Z",
   "reply_count": 0,
   "reply_to_post_number": 3,
   "quote_count": 0,
   "incoming_link_count": 5,
-  "reads": 5,
-  "readers_count": 4,
-  "score": 26.0,
+  "reads": 14,
+  "readers_count": 13,
+  "score": 42.8,
   "yours": false,
   "topic_id": 3288,
   "topic_slug": "separate-leaf-types-for-ecc-and-pqc-scripts",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "@tidwell\nAre you suggesting that (for new output types) ECC script leaves should not be disabled even if they turn out to be insecure? This puts regular users at risk, such as those who have shared their ECC *public* key with watch-only wallets, multisig co-signers, or other third parties.\n\nThe tripwire exists so that there is an expectation the script leaf can be disabled at any time such that disabling before the tripwire triggers does not constitute confiscation.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "<a class=\"mention\" href=\"/u/tidwell\">@tidwell</a>\nAre you suggesting that (for new output types) ECC script leaves should not be disabled even if they turn out to be insecure? This puts regular users at risk, such as those who have shared their ECC public key with watch-only wallets, multisig co-signers, or other third parties. \nThe tripwi&hellip;",
   "truncated": true,
   "post_url": "/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/4",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

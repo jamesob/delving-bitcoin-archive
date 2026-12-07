@@ -177,3 +177,31 @@ For hash based signatures I think this assumption is fine, but if we add more fa
 
 -------------------------
 
+gducharme | 2026-12-07 11:59:13 UTC | #6
+
+I particularly like the separation of leaf types and the ability to isolate and disable individual cryptographic schemes.
+
+However, I wonder whether we should generalize hybridization beyond the ECC/PQC distinction, including within the unconditional emergency leaf.
+
+If we consider cryptographic security to be non-terminal, rather than assuming that any particular mathematical construction represents a permanent solution, there seem to be two orthogonal dimensions of diversification worth considering:
+
+* Mathematical diversity: schemes relying on different hardness assumptions.
+
+* Adversarial diversity: schemes originating from independent research ecosystems with competing strategic interests.
+
+The latter addresses the possibility that an actor may possess a private cryptanalytic advantage against a scheme it publicly promotes. No assumption of an existing compromised standard is necessary for this to be a relevant threat model.
+
+Would it make sense for the PQC leaf architecture to accommodate composite signatures across multiple independent PQC families, rather than specifically ECC + PQC?
+
+An additional consideration is that the security of an output is ultimately bounded by its weakest available spending path. A composite authorization policy could lose much of its benefit if its emergency fallback relies on a single compromised primitive.
+
+I appreciate the block-space and implementation costs associated with this approach. However, separating the initial deployment from the architectural capacity to accommodate such constructions later might allow us to preserve simplicity without limiting future options.
+
+I've outlined the broader rationale here:
+
+[Beyond Post-Quantum: Permanent Cryptographic Agility and Adversarial Diversity in Bitcoin](https://geoffreyducharme.substack.com/p/beyond-post-quantum-permanent-cryptographic)
+
+My concern is less about which particular schemes we adopt today than whether the architecture we introduce now can accommodate successive generations of cryptographic assumptions without requiring us to fundamentally redesign it each time.
+
+-------------------------
+

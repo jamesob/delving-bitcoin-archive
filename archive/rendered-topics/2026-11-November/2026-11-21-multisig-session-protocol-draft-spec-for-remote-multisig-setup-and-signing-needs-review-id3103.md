@@ -42,3 +42,43 @@ I'll share the draft specification and reference implementation details here in 
 
 -------------------------
 
+hellostranger | 2026-12-07 11:48:01 UTC | #4
+
+Thanks for this, and for writing review-questions.md so a reviewer can answer yes or no. I read draft.2 and the questions file. Answers by number, then one point on post-quantum.
+
+**Q1. SAS commitment**
+
+1.1 Two parties: yes. Every value the attacker sends toward X is fixed in a MAC'd hello before X reveals r_X, membership freezes at the reveal, and nothing else moves before confirmation. That is the Laur-Pasini shape and I don't see a gap in the draft.2 schedule.
+
+Group profile: of the options in Appendix B item 4, I would put n in the code. A participant list signed by the initiator before the reveals can only be authenticated under K_code, so any code holder can forge it. A count in the code is known to every honest party before anyone joins. Each party waits for exactly n-1 hellos, and the SAS covers all n (pk_i || r_i) in sorted order. A relay that partitions the group, as @benjaminevans describes, then produces a different string in each partition, and one person reading the string on a group call with everyone confirming catches it. Restate the bound as one attacker attempt per session per honest party.
+
+1.2 Removing descriptor_hash: agreed. Its chain code is 32 free bytes chosen after the nonces, and DESCRIPTOR_CONFIRM under authenticated pairwise keys catches divergence.
+
+1.3 Length: with no offline search, the bound is attempts x 31^-k. The risk is users retrying after an abort they put down to a glitch. Seven base-31 characters (about 34.7 bits) still leaves roughly one in a billion over ten retries, and shorter strings get compared more carefully. I'd go to 7 and make a second abort in one code's lifetime say "someone may be on the line", not "try again".
+
+**Q2. Async comparison.** A full first address is fine against substitution. For 2.3 (detecting the silent reader) I'd compare descriptor_hash together with a hash over the prekey bundles each side actually used. That binds the result to the key material without needing one simultaneous set of session keys.
+
+**Q3. Split code + CPace**
+
+3.1 Yes, provided the code disappears from every derivation, not only the join.
+
+3.6 I think the list is missing one item: the pairwise HKDF salt (§5.4) and the A.1 session key (also salted with K_code). Under the PAKE profile, any AEAD ciphertext keyed with K_code that an unauthenticated peer can elicit is an offline verifier. The salt should come from the CPace output, and no AEAD should be sent before CPace key confirmation.
+
+3.2 The rendezvous segment leaks linkage only if reused. Make it generated, single use and long enough that squatting is impractical. Magic Wormhole's public nameplate plus SPAKE2 password is the same split and a useful precedent to cite.
+
+3.3 Pairwise CPace is fine. Note that an insider gets n-1 online guesses per session, which the guess-rate assumption in 3.4 should count.
+
+3.4 Yes, if codes are single use and a failed CPace ends the code. State the assumption as "one guess per pairwise join, code retired on failure".
+
+3.5 Agreed: the SAS stays, because a PAKE cannot help once the code itself has leaked.
+
+**Q4.** I don't think a first bundle can be authenticated by the code without becoming an offline verifier. I'd post it unauthenticated, encrypt nothing sensitive to it until one async CPace round trip completes, and fall back to the A.6 comparison.
+
+One small suggestion outside the questions: writing the §6.6a canonical template as a BIP 388 wallet policy (wsh(sortedmulti(m,@0/**,**@1/)) plus the ordered key list) would match how hardware signers already register multisig, which helps A.7.
+
+**Post-quantum.** §1.3 says it well: recorded sessions carry long-lived xpubs. Under BIP 362, and in Zeeshan Ali Khan's wallet disclosure proposal, an xpub leaving the cosigners discloses every key under it, so a logged relay becomes a list of public keys for wallets that have never spent. A split that works with your design: keep CPace and the SAS classical, since they only have to resist an attacker who is active during the session, and add a hybrid KEM (X25519 plus ML-KEM-768, for example the X-Wing combiner) to the pairwise key for confidentiality. The cost is about a kilobyte per hello and no change to the SAS. When the time comes to move a quorum to post-quantum outputs, MSP looks like the natural ceremony for it. I've written up the heirs side of that cutoff here: https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261
+
+Happy to look at the next draft or the transcript vectors when they're regenerated.
+
+-------------------------
+

@@ -114,3 +114,28 @@ not read: Bitcoin SV, eCash, Bitcoin Gold and the smaller forks. so all of it is
 
 -------------------------
 
+hellostranger | 2026-12-07 12:53:25 UTC | #6
+
+Props for keeping this going. A weekly list, a full Bitcoin Cash node read and an offline script would  be really useful for people.
+
+Two suggestions:
+
+1. Labels. In 3197 the Gem team asked whether wallets should show BIP 362 levels. Your four answers map closely onto them: "key is on chain" and "script is on chain" are keys revealed by a spend, "key is public (Taproot)" is EXPOSED_AT_REST, and "not in the list" is the closest thing to NOT_EXPOSED. If the explain button named the BIP 362 level next to your plain words, wallets that adopt BIP 362 (bitcoin/bips#2294) and your page would tell a user the same thing. The other-chain case is the one BIP 362 doesn't cover, since it reads only bitcoin's chain. Your numbers make a good case for it to say so in its Limitations, next to the off-chain disclosures it already mentions there.
+
+2. The piece fetch. Fetching one of 4,096 pieces by the first three hex digits tells GitHub 12 bits of the address hash, together with the visitor's IP. A one-line note on the page that someone checking many addresses from one IP leaks more than one lookup would make the trade-off more obvious.
+
+3. Comparison. I'm building a per-key census on my own node with a classifier that matches 142 of 145 BIP 362 reference vectors. Once it runs, I'll post per-key and per-output counts at a stated block, so we can compare like for like with your list for the bitcoin-only part.
+
+Louise
+Stranger
+
+-------------------------
+
+Anzus_GemWallet | 2026-12-07 14:02:00 UTC | #7
+
+Thanks for following up on it. 4,591 new addresses since May 2024 is the useful part for support. It means this isn't a 2017 split leftover, it still happens today, most likely through the mistaken sends and shared-key setups you described. That's worth telling users who assume "never spent from" means "never exposed".
+
+@hellostranger, the BIP 362 mapping would help us too. A wallet label and a lookup page using the same level names would make the answer much easier to explain to users.
+
+-------------------------
+

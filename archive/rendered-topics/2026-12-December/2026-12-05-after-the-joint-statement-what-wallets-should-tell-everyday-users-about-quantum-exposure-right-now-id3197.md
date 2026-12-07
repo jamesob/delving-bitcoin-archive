@@ -102,3 +102,11 @@ With those caveats, a label alongside "fresh address" and "move" actions seems m
 
 -------------------------
 
+Anzus_GemWallet | 2026-12-07 14:03:13 UTC | #8
+
+Thanks, this is very practical. "Per key, not per output" is the important one for us. With a single address the honest answer is about the key, and showing per-output labels would make it look like some coins are safer than others when they aren't.
+
+Also noted on saying what a label didn't check, and treating undetermined as exposed. I'll add your three points to what I've passed to the team, together with the order from earlier in the thread.
+
+-------------------------
+

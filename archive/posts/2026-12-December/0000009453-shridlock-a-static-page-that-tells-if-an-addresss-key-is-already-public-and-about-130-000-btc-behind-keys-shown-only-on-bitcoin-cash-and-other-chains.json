@@ -7,15 +7,15 @@
   "cooked": "<p>update, what changed since the first post</p>\n<p>the list is not a snapshot any more. my node has a weekly job that builds a new one, and for now i put it on GitHub by hand. it is at block 979,107 now</p>\n<p>the Bitcoin Cash part no longer stands only on the public dataset that ends in may 2024. i ran a Bitcoin Cash node once, read every block from the split to block 980,570 (6 dec 2026) and removed the node. on the blocks both sources cover, the node names all 10,000,006 script addresses of the dataset and 55,685,060 of its 55,907,646 key addresses. the other 222,586 are keys the node didn\u2019t name: 222,585 in spends of bare multisig in three blocks of 2 feb 2018, and one in pay-to-pubkey spends of 2 aug 2017. in both kinds the key is in the spent output and not in the input. i kept them from the dataset, and all of them are shown on bitcoin\u2019s own chain too. the node names no key address that the dataset doesn\u2019t have, and 563 script addresses of a newer kind that the dataset writes another way</p>\n<p>the first post said 103,821 addresses and 129,973 BTC at block 978,760. i counted again at block 979,074 (6 dec). by then 1,033 BTC of those had moved on bitcoin, net, so the dataset alone gives 103,660 addresses and 128,941 BTC behind keys shown on Bitcoin Cash and never on bitcoin. with the blocks after may 2024 it is 108,251 addresses and 129,583 BTC. <a class=\"mention\" href=\"/u/anzus_gemwallet\">@Anzus_GemWallet</a> my reply to you stopped at may 2024, this is the rest: 4,591 of these addresses are new since then, with 642 BTC. so it still happens</p>\n<p>i count addresses that were inputs of the same Bitcoin Cash transaction as one owner. that way the 108,251 addresses belong to no more than about 71,000 owners. 33 of them hold half of the BTC and 24 hold 1,000 BTC or more each</p>\n<p>four more chains where the same key can sign are read from public datasets: Litecoin, Dogecoin, Dash and Zcash. at the same block they add 3,529 addresses and 130 BTC, so in all it is 111,780 addresses and 129,713 BTC behind keys shown on another chain and never on bitcoin. each chain is read up to its own date, and for a 1\u2026 or short bc1q\u2026 address the page prints those dates with the answer</p>\n<p>the code that builds the list is in the repo of the page, folder list/. the scripts that made its input sets are not there yet, and the sets, about 20 GB, are not uploaded yet. so for now nobody can rebuild the same list without me. what you can check today: the 4,096 pieces add up to all.bin, the SHA-256 of all.bin is the one in the table in the README of the list, and any address you know against your own node</p>\n<p>there is also a script that checks an address with the network off, folder offline_check/. one file, standard python, about 290 lines. read it before you run it</p>\n<p>not read: Bitcoin SV, eCash, Bitcoin Gold and the smaller forks. so all of it is still a lower bound</p>",
   "post_number": 5,
   "post_type": 1,
-  "posts_count": 5,
+  "posts_count": 7,
   "updated_at": "2026-12-07T08:02:12.780Z",
-  "reply_count": 0,
+  "reply_count": 2,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 4,
-  "reads": 2,
-  "readers_count": 1,
-  "score": 20.4,
+  "incoming_link_count": 5,
+  "reads": 8,
+  "readers_count": 7,
+  "score": 51.6,
   "yours": false,
   "topic_id": 3255,
   "topic_slug": "a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "update, what changed since the first post\n\nthe list is not a snapshot any more. my node has a weekly job that builds a new one, and for now i put it on GitHub by hand. it is at block 979,107 now\n\nthe Bitcoin Cash part no longer stands only on the public dataset that ends in may 2024. i ran a Bitcoin Cash node once, read every block from the split to block 980,570 (6 dec 2026) and removed the node. on the blocks both sources cover, the node names all 10,000,006 script addresses of the dataset and 55,685,060 of its 55,907,646 key addresses. the other 222,586 are keys the node didn't name: 222,585 in spends of bare multisig in three blocks of 2 feb 2018, and one in pay-to-pubkey spends of 2 aug 2017. in both kinds the key is in the spent output and not in the input. i kept them from the dataset, and all of them are shown on bitcoin's own chain too. the node names no key address that the dataset doesn't have, and 563 script addresses of a newer kind that the dataset writes another way\n\nthe first post said 103,821 addresses and 129,973 BTC at block 978,760. i counted again at block 979,074 (6 dec). by then 1,033 BTC of those had moved on bitcoin, net, so the dataset alone gives 103,660 addresses and 128,941 BTC behind keys shown on Bitcoin Cash and never on bitcoin. with the blocks after may 2024 it is 108,251 addresses and 129,583 BTC. @Anzus_GemWallet my reply to you stopped at may 2024, this is the rest: 4,591 of these addresses are new since then, with 642 BTC. so it still happens\n\ni count addresses that were inputs of the same Bitcoin Cash transaction as one owner. that way the 108,251 addresses belong to no more than about 71,000 owners. 33 of them hold half of the BTC and 24 hold 1,000 BTC or more each\n\nfour more chains where the same key can sign are read from public datasets: Litecoin, Dogecoin, Dash and Zcash. at the same block they add 3,529 addresses and 130 BTC, so in all it is 111,780 addresses and 129,713 BTC behind keys shown on another chain and never on bitcoin. each chain is read up to its own date, and for a 1\u2026 or short bc1q\u2026 address the page prints those dates with the answer\n\nthe code that builds the list is in the repo of the page, folder list/. the scripts that made its input sets are not there yet, and the sets, about 20 GB, are not uploaded yet. so for now nobody can rebuild the same list without me. what you can check today: the 4,096 pieces add up to all.bin, the SHA-256 of all.bin is the one in the table in the README of the list, and any address you know against your own node\n\nthere is also a script that checks an address with the network off, folder offline_check/. one file, standard python, about 290 lines. read it before you run it\n\nnot read: Bitcoin SV, eCash, Bitcoin Gold and the smaller forks. so all of it is still a lower bound",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "update, what changed since the first post \nthe list is not a snapshot any more. my node has a weekly job that builds a new one, and for now i put it on GitHub by hand. it is at block 979,107 now \nthe Bitcoin Cash part no longer stands only on the public dataset that ends in may 2024. i ran a Bitcoin&hellip;",
   "truncated": true,
   "post_url": "/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255/5",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
