@@ -144,7 +144,7 @@ The tripwire exists so that there is an expectation the script leaf can be disab
 
 -------------------------
 
-sjors | 2026-12-07 10:48:01 UTC | #5
+sjors | 2026-12-07 10:48:17 UTC | #5
 
 [quote="sipa, post:1, topic:3288"]
 This isn’t a concern with SHRINCS I believe, as (like all hash-based schemes) its security can be proven just on the underlying hash function remaining secure. If that weren’t the case (say, for a lattice-based PQC leaf version), I would argue for mandatory hybridization.
@@ -173,7 +173,7 @@ Regarding the "sequential combiner" scheme:
 This remains unforgeable and non-malleable as long as the PQC is not broken, and just unforgeable as long as the ECC is not broken.
 [/quote]
 
-For hash based signatures I think assumption is fine, but if we add more fancy cryptography, it's conceivable the PQC scheme breaks _before_ the ECC one. And if we allow PQC-hybrids, it's not always obvious which is going to break first.
+For hash based signatures I think this assumption is fine, but if we add more fancy cryptography, it's conceivable the PQC scheme breaks _before_ the ECC one. And if we allow PQC-hybrids, it's not always obvious which is going to break first.
 
 -------------------------
 
