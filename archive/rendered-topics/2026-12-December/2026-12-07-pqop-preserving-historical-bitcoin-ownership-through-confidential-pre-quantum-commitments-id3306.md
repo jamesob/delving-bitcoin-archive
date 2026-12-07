@@ -396,3 +396,23 @@ I'd really appreciate your collaboration and the opportunity to involve a wallet
 
 -------------------------
 
+hellostranger | 2026-12-07 10:24:22 UTC | #4
+
+Thanks for writing this up. It is close to something I posted yesterday and I think the two fit together potentially.
+
+PQOP covers the holder who comes back later and proves they controlled the coin before the cutoff. My topic covers a different person acting: an heir or delegate, after a delay the owner can cancel: https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261
+
+Both start with a commitment made before the cutoff that binds post-quantum keys and a policy to one outpoint. Three thoughts from working on the succession side:
+
+1. The "PQ recovery policy" in your M could carry roles. If the committed policy can say "owner key, or heir key after N blocks unless the owner cancels", one commitment format would serve both cases. It would be worth agreeing that format early, before two incompatible ones get registered.
+2. On your question 5 (conflicting registrations): I used "first valid enrolment wins, buried a set depth before the cutoff". With confidential commitments, the earliest completed anchor is the natural tie-break. But a holder who registered twice (for example after rotating a PQ key) needs a rule that does not let an attacker pre-register to block them.
+3. On fairsayan's test case: I'd add one where the holder is gone and the heir acts. The proof has to fail if the heir's key, the delay or the destination changes.
+
+One thing reviewers will raise: US20260330454A1 (James Tagg, priority June 2025) claims pre-cutoff timestamped commitments to PQ keys and policy, checked by upgraded nodes. I cite it in my draft. It is probably worth naming in PQOP's related work too.
+
+If you set up the repo with spec and test vectors, I'm happy to help contribute the role and delay cases.
+
+Louise, Stranger
+
+-------------------------
+
