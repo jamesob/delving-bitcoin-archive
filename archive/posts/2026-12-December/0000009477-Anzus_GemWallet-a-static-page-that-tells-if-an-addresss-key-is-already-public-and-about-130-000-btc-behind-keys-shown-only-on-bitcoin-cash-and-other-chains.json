@@ -7,15 +7,15 @@
   "cooked": "<p>Thanks for following up on it. 4,591 new addresses since May 2024 is the useful part for support. It means this isn\u2019t a 2017 split leftover, it still happens today, most likely through the mistaken sends and shared-key setups you described. That\u2019s worth telling users who assume \u201cnever spent from\u201d means \u201cnever exposed\u201d.</p>\n<p><a class=\"mention\" href=\"/u/hellostranger\">@hellostranger</a>, the BIP 362 mapping would help us too. A wallet label and a lookup page using the same level names would make the answer much easier to explain to users.</p>",
   "post_number": 7,
   "post_type": 1,
-  "posts_count": 7,
+  "posts_count": 8,
   "updated_at": "2026-12-07T14:02:00.946Z",
   "reply_count": 0,
   "reply_to_post_number": 5,
   "quote_count": 0,
   "incoming_link_count": 0,
-  "reads": 5,
-  "readers_count": 4,
-  "score": 1.0,
+  "reads": 10,
+  "readers_count": 9,
+  "score": 16.6,
   "yours": false,
   "topic_id": 3255,
   "topic_slug": "a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "Thanks for following up on it. 4,591 new addresses since May 2024 is the useful part for support. It means this isn't a 2017 split leftover, it still happens today, most likely through the mistaken sends and shared-key setups you described. That's worth telling users who assume \"never spent from\" means \"never exposed\".\n\n@hellostranger, the BIP 362 mapping would help us too. A wallet label and a lookup page using the same level names would make the answer much easier to explain to users.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "Thanks for following up on it. 4,591 new addresses since May 2024 is the useful part for support. It means this isn\u2019t a 2017 split leftover, it still happens today, most likely through the mistaken sends and shared-key setups you described. That\u2019s worth telling users who assume \u201cnever spent from\u201d me&hellip;",
   "truncated": true,
   "post_url": "/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255/7",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

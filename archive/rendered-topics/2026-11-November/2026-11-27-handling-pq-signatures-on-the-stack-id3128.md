@@ -328,10 +328,10 @@ If we're trying to keep changes simple so they can be done fast and safely, then
 
 -------------------------
 
-instagibbs | 2026-12-07 14:15:48 UTC | #14
+instagibbs | 2026-12-07 17:33:51 UTC | #14
 
 1. What's the bull case for supporting SWAP/ROT/ROLL/TOALTSTACK if we're going completely minimalist? They kind of violated my two rules already, but in practice don't end in much damage and can be optimized with a simple implementation detail.
-2.  I think `OP_DROP` makes sense, even in a minimalist regime
+2. Does `OP_DROP` makes sense, even in a minimalist regime?
 
 -------------------------
 

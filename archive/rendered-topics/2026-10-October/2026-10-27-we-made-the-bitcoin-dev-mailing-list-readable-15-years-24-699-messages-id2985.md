@@ -82,3 +82,19 @@ For verifying the SegWit2x rebuild, it may be worth checking Wayback’s CDX ind
 
 -------------------------
 
+LearnBitcoin.com | 2026-12-07 17:46:30 UTC | #9
+
+One more addition, prompted by the last few days on the list.
+
+Fifteen threads were started on bitcoin-dev from December 3 to 6, and all fifteen are about post-quantum work. The archive now has a reader's guide that sorts them by the question each one is trying to answer: which signature and how big, what kind of address, whether to keep an elliptic-curve signature beside the new one, what happens to coins that never move, and who switches the new rules on. It is in plain words for people who do not read the list, with every thread linked and each quote linked to the message it comes from:
+
+https://www.learnbitcoin.com/archive/guides/post-quantum
+
+Three things about it. It is our reading, not the developers'. It covers the list only, so nothing posted here on Delving is in it yet. And it was drafted with an AI model's help, with every quote checked against its message. If it has your thread or your position wrong, tell me here and I'll fix it.
+
+The quantum topic page also lists its newest threads first now, and picks up the ones it used to miss because their subjects never say "quantum" (Tripwire, SHRINCS, PWLR and a few more):
+
+https://www.learnbitcoin.com/archive/topics/quantum
+
+-------------------------
+

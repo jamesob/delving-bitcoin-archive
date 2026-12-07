@@ -1,10 +1,12 @@
 # A static page that tells if an address's key is already public, and about 130,000 BTC behind keys shown only on Bitcoin Cash and other chains
 
-shridlock | 2026-12-07 08:01:30 UTC | #1
+shridlock | 2026-12-07 16:37:50 UTC | #1
 
 in [topic 3197](https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197) the question was what a user can look at today. i made a page that answers one thing for one address, is its key already public
 
 https://shridlock.github.io/is-my-key-public/
+
+![image|583x500](upload://s1ajOi9pDADNPGdR8XvklyiSh71.png)
 
 you type an address and, for a kind of address the page knows, get one of four answers. key is on chain, script is on chain, key is public (Taproot), or not in the list. under the field there is a button for each answer that says what it means. if something there is wrong, show me where
 
@@ -54,7 +56,7 @@ the page asks for an address and nothing else. if you type a seed phrase or a pr
 - 1,405 real addresses of every kind and every answer went through the page and gave the answer i expected
 - the list holds no balances and no names, only 6 bytes of SHA-256 of the address text per address. with 6 bytes an address outside the list reads as listed ~3 times in 100 million. everything in it can be recomputed from the chain
 
-the page is one file. its source and the method are at https://github.com/shridlock/is-my-key-public and the list is in the repository next to it. the code that builds the list is in the first of them too, its input sets are not uploaded yet. my node has a weekly job that builds a new list, and for now i put it on GitHub by hand. MIT, no warranty, and it is not advice
+the page is one file. its source and the method are at https://github.com/shridlock/is-my-key-public and the list is in the repository next to it. the code that builds the list is in the first of them too, and its input sets, 20.3 GB, are files of the release sets-979107 there. my node has a weekly job that builds a new list, and for now i put it on GitHub by hand. MIT, no warranty, and it is not advice
 
 english isn't my first language. an LLM helps me with the code, the queries and the english. the idea and the decisions are mine and i'll answer myself
 
@@ -136,6 +138,30 @@ Anzus_GemWallet | 2026-12-07 14:02:00 UTC | #7
 Thanks for following up on it. 4,591 new addresses since May 2024 is the useful part for support. It means this isn't a 2017 split leftover, it still happens today, most likely through the mistaken sends and shared-key setups you described. That's worth telling users who assume "never spent from" means "never exposed".
 
 @hellostranger, the BIP 362 mapping would help us too. A wallet label and a lookup page using the same level names would make the answer much easier to explain to users.
+
+-------------------------
+
+shridlock | 2026-12-07 19:39:38 UTC | #8
+
+thanks to both of you. @hellostranger all three help, the comparison is the one i want most. @Anzus_GemWallet the part on the labels is for your question too
+
+on the labels, i checked them against the draft at the head of the PR, version 0.8.0. "key is on chain" for a reason on bitcoin's chain and "script is on chain" are EXPOSED_AT_REST by the derived condition, a confirmed transaction revealed the key or the script. "key is public" is EXPOSED_AT_REST by the structural one, as you wrote. "not in the list" is where i read it differently. it is not NOT_EXPOSED, the draft keeps that level for output types whose rules need a post-quantum signature on every spending path and says no deployed type qualifies. it is not EXPOSED_ON_SPEND from my data either. that level needs the derived condition checked against every confirmed transaction, and my list doesn't check all of it, the gaps are below. so by the fail-closed rule it is UNDETERMINED, and EXPOSED_ON_SPEND is the best it could be. the page also says "not in the list" for an address with no coins
+
+so today three of the four explain buttons could name a level honestly, and for "not in the list" that level is UNDETERMINED. "key is on chain" can't, it mixes two reasons, a key shown only on another chain is not EXPOSED_AT_REST in the draft
+
+you're right that the levels don't cover the other chains. the draft names them though, under Out-of-Band Disclosure, as "spends on a fork that shares Bitcoin's UTXO history" and reuse of the key on other protocols. it puts them outside the classification and asks to report them as a separate signal, labelled as not chain-derived. my page doesn't do that. it gives the same "key is on chain" for a key shown on bitcoin and for a key shown only on another chain. what my count adds is a size for it, 111,779 addresses with 129,693 BTC at block 979,107 whose key my list finds on another chain and not on bitcoin's. chains i haven't read would add to it, and the gaps below take some away, 140 of them with 29 BTC had the same key spent on bitcoin from its other address form
+
+here is what i know will make your census and my list differ on the bitcoin part. the list has P2PKH, P2SH, P2WPKH and P2WSH addresses only, no P2PK, no bare multisig, no Taproot. it counts addresses that hold coins at the block, one per scriptPubKey. it doesn't apply the P2SH-P2WPKH rule, so a 3… address never spent from reads "not in the list" even when the key it wraps is published. it matches a key only in the encoding it was published in, not the other five, and it doesn't match 32-byte x-only keys. a script spent as P2WSH doesn't bring in the 3… addresses of the same script. a script spent behind a 3… address, plain or as P2SH-P2WSH, doesn't bring in its P2WSH address, at block 979,107 that leaves out 144 addresses with 2,979 BTC. the public dataset names only the spent address and the keys of P2PK and bare multisig. so where my list has a spend only from the dataset, a key spent from a 1… address doesn't bring in the short bc1q… address of the same key, nor the other way round. that leaves out 6,391 addresses with 552 BTC. and before 2026 a key shown only inside a spent 3… or long bc1q… script is missing. at block 979,107 the list has 8,953,061 addresses with 4,989,525 BTC for a reason on bitcoin's chain: 3,865,678 P2PKH, 1,042,848 P2SH, 3,948,349 P2WPKH and 96,186 P2WSH. if your census can run at that block, these are the numbers to compare. if not, my node is set to build the next list on 13 dec
+
+the two gaps i gave numbers for i can close with the data i have. i changed the builder and ran it on the data of block 979,107, it brings in those 6,535 addresses with 3,531 BTC, and the next list will have them. the others need keys and scripts of old spends that my node doesn't keep
+
+on the 12 bits, the page says it under "Who sees what": several addresses of one wallet checked from one place can single the wallet out, so for more than one address use the whole list
+
+two changes since my post above. the sets of the list for block 979,107 are uploaded now, 20.3 GB, as files of the release sets-979107 in the repo of the page, and the scripts that merged six of them and read Bitcoin Cash from my node are in list/sets/. from the sets, the code in the repo and a snapshot of my node i built that list again in an empty folder and got the same SHA-256. i don't know of anyone else who has run it. what it doesn't show is that the sets are right, it takes them as they are. one of them, prev_btc.bin, the addresses earlier lists held for a reason on bitcoin's chain, holds every address the build listed for that reason, so on that side the rebuild can't disagree. without that file the other sets give all but 2,468 of the 9,064,840 addresses, those are in the list only because earlier lists held them. the scripts that took the exports from the public datasets, the exported files and the scripts and files of the first list are not there, and some scripts in list/sets/ read those files
+
+### update 7 dec 2026, 18:52 UTC
+
+the list is at block 979,179 now, 9,075,386 addresses. the two gaps i gave numbers for are closed in it, and a third of the same kind. a key shown by a spend from the 3… address that wraps it now brings in the 1… and short bc1q… addresses of that key. the other way round is still open, a 3… address that was never spent from is not found by the key it wraps. on this list the rule brings in 7,862 addresses. on the data of block 979,107 it was 7,869 with 3,818 BTC, 144 of them P2WSH with 2,979 BTC and 1,334 with 287 BTC from the third. addresses whose key my list finds only on another chain are now 111,631 with 129,653 BTC. the rule is in list/ of the repository of the page
 
 -------------------------
 

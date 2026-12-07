@@ -205,3 +205,64 @@ My concern is less about which particular schemes we adopt today than whether th
 
 -------------------------
 
+tidwell | 2026-12-07 17:28:24 UTC | #7
+
+[quote="jonasnick, post:4, topic:3288, full:true"]
+@tidwell Are you suggesting that (for new output types) ECC script leaves should not be disabled even if they turn out to be insecure?
+
+[/quote]
+
+Yes. Although a simple "yes" sounds bad.
+
+[quote="jonasnick, post:4, topic:3288"]
+The tripwire exists so that there is an expectation the script leaf can be disabled at any time such that disabling before the tripwire triggers does not constitute confiscation.
+
+[/quote]
+
+Fair. But expectations can be set with other schemes/ideas as well that may not involve the situation I'm raising.
+
+As far as I see it, there's 3 ways to disable ECC with this approach:
+
+1. Tripwire, a proof. (the cleanest approach, but it's unlikely imo).
+2. Miner activation based on some combination of proof, rumors, news, hearsay. Then a BIP9 activation?
+3. Core having substantial proof outside of a tripwire and pushing for an emergency and working with miners to expedite something something faster than a BIP9 activation?
+
+@sipa @jonasnick, is this accurate of the available routes? I'd like to establish that before responding further. My concern is the subjectivity/judgment required for options 2 and 3.
+
+-------------------------
+
+sipa | 2026-12-07 18:25:32 UTC | #8
+
+@tidwell 
+
+This is an inevitable trade-off we make when deciding to continue the use of ECC in the face of rising concerns about its security. Either:
+1. It's up to individual users/wallets what scheme to use.
+2. There is an expected disabling of ECC, encouraging everyone to have an emergency PQC path.
+
+I believe the primary goal of our efforts here should be to take as many coins and users out of the equation of the "freeze or steal" debate as possible, even if it can't be everyone. (1) does not accomplish this: of course almost everyone will stick with ECC due to the efficiency and features it has, leaving us all with the same systemic threats as before.
+
+However, (2) does accomplish that: by establishing that any use of the new output type is expected to come with an emergency branch based on higher-confidence cryptography, the ECC branches can be disabled without perception of confiscation. Note this is all about ECC disabling just within the new output type, not existing old output types.
+
+That inevitably comes with a trade-off that something or someone is given the ability to trigger that disabling. While unfortunate, there is no way around that. Indeed, the possibilities are:
+1. Tripwire, using an on-chain ECDLP proof. This gives trigger power to any cooperative CRQC.
+2. Miner lockdown, using hashrate signalling. This gives trigger power to the majority hashrate.
+3. The Bitcoin ecosystem enacting a new consensus rule that disables outright. This gives trigger power to the "economic majority" (the term is inaccurate, but that's what it's been called before).
+
+Indeed, Tripwire is unlikely to trigger. But to be clear, that is the point. It is not intended as a security mechanism. It is there to codify the expectation of ECC disabling in the consensus rules, so it is clear to everyone that not having a SHRINCS branch in there is risking burning your own coins. Hopefully that makes options (2) and/or (3) less controversial.
+
+As for perception issues around (2) and (3) you highlight, that's certainly a concern, but I think it is inevitable. I want to make it clear that to me, this is probably the most crucial part of any PQC upgrade design. Without it, we're sticking with ECC forever. With expected disabling, it's a temporary assumption (for those that migrate).
+
+I think questions around the technical details, like P2MR or something else, separate leaves or using opcodes, even the existence of Tripwire or not, are all implementation details in this regard. The crucial point is that ECC disabling needs to be a built-in expectation, from day one.
+
+-------------------------
+
+shinobi | 2026-12-07 18:57:52 UTC | #9
+
+This entire contention could be sidestepped by implementing new ECC opcodes that simply alias the exact behavior of the existing ones. The aliased duplicates could be encumbered by a Tripwire, or disabled in a future softfork, leaving the original ECC opcodes untouched. This could push the entire decision of subjection to Tripwire to the application layer, make that exposure entirely opt-in, and resolve any disagreements over this issue. 
+
+Users/applications that wish to have ECC continue functioning regardless of the eventual outcome with security can do so (and I think its foolish given both the lack of any details as to the computational cost of the currently claimed security break, or the economic realities of any future quantum computer, to discount a reality where ECC does break but is perfectly crypto-economically secure below some value threshold), and those who wish to have the security of a global killswitch can use the aliased opcodes. 
+
+Simply by virtue of having to make a choice at all is in my opinion a *very* strong guarantee that regardless of what choice a user makes, it will be an informed one where they are equipped to structure their wallet and their behavior in sharing public key data to keep their funds safe.
+
+-------------------------
+
