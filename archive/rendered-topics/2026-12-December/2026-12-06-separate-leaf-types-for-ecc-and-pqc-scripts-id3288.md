@@ -144,3 +144,36 @@ The tripwire exists so that there is an expectation the script leaf can be disab
 
 -------------------------
 
+sjors | 2026-12-07 10:48:01 UTC | #5
+
+[quote="sipa, post:1, topic:3288"]
+This isn’t a concern with SHRINCS I believe, as (like all hash-based schemes) its security can be proven just on the underlying hash function remaining secure. If that weren’t the case (say, for a lattice-based PQC leaf version), I would argue for mandatory hybridization.
+[/quote]
+
+If the idea is to start with hash-based signatures and then gradually add new schemes in future soft-forks, then by this logic we should design with future mandatory hybridization in mind.
+
+[quote="sipa, post:1, topic:3288"]
+* 1. **ECC-world.** All opcodes are ECC-only.
+* 2. **PQC-world.** All opcodes decide based on the public key (e.g. through a prefix byte in the key) whether they are SHRINCS, or a SHRINCS+ECC hybrid.
+[/quote]
+
+I suppose future post-quantum public key types could disallow the non-hybrid variant?
+
+[quote="sipa, post:1, topic:3288"]
+However, when a signature type is added that brings in new computation assumptions, that should go into a separate leaf type specific to that scheme, with its own dedicated tripwire.
+[/quote]
+
+A tripwire to disable the new scheme? Including its EC-hybridized form?
+
+What about a hybrid consisting of two post-quantum schemes (maybe with an EC cherry)?
+
+Regarding the "sequential combiner" scheme:
+
+[quote="sipa, post:1, topic:3288"]
+This remains unforgeable and non-malleable as long as the PQC is not broken, and just unforgeable as long as the ECC is not broken.
+[/quote]
+
+For hash based signatures I think assumption is fine, but if we add more fancy cryptography, it's conceivable the PQC scheme breaks _before_ the ECC one. And if we allow PQC-hybrids, it's not always obvious which is going to break first.
+
+-------------------------
+

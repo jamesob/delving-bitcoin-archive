@@ -13,8 +13,8 @@
   "reply_to_post_number": 7,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 7,
-  "readers_count": 6,
+  "reads": 9,
+  "readers_count": 8,
   "score": 6.2,
   "yours": false,
   "topic_id": 3166,
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "Your question made me wonder how a holder could prove prior control if someone else could already derive the same private key. There\u2019s a new Delving thread on [confidential pre-quantum commitments (PQOP)](https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306?utm_source=chatgpt.com) that looks at exactly that part of the problem.\n\nThe idea is to let holders commit in advance to a post-quantum recovery key for specific coins, without moving them. If Bitcoin later adopted a recovery rule that recognized those commitments, someone who obtained the old private key afterwards couldn\u2019t use it alone to redirect the coins. That still leaves the emergency trigger and the fate of unregistered coins open, but it seems like one piece we could prepare ahead of time.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "Your question made me wonder how a holder could prove prior control if someone else could already derive the same private key. There\u2019s a new Delving thread on <a href=\"https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306?utm_source=chatgpt.com\">confidential pre-quantum commitments (PQOP)</a> that looks at exactly that part of the problem. \nThe idea is to let holders commit in advance to &hellip;",
   "truncated": true,
   "post_url": "/t/joint-statement-on-post-quantum-signature-prioritization/3166/8",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
