@@ -1,0 +1,106 @@
+# Separate leaf types for ECC and PQC scripts
+
+sipa | 2026-12-06 22:28:52 UTC | #1
+
+<div data-theme-toc="true">
+
+### Introduction
+
+This post is about two seemingly unrelated design questions around post-quantum upgrades:
+1. **Hybridization.** Whether to use pure PQC signatures, *hybrid* ECC+PQC signatures (needing both signatures to be valid), or leave the choice up to the user/wallet.
+2. **ECC disabling.** The exact semantics of how ECC disabling works in post-quantum outputs (triggered by Tripwire, or a separate ECC-disabling softfork) once the time is right should work.
+
+I think these are overlooked details, but they may matter, and they interact enough that it is worth discussing them together. Together, I believe they suggest a different design for selecting between PQC and ECC signatures than has been proposed so far; see Conclusion if you just want to see the result.
+
+### Motivation
+
+Consider the following strawman proposal:
+* A new output type (P2MR or P2TRv2, doesn't matter) is added, whose script tree and leaf version (0xc0) is identical to P2TR today. Its only difference is the introduction of a new opcode `OP_CHECKSHRINCS`(*) that mimics `OP_CHECKSIG`, but takes as input a SHRINCS public key and a SHRINCS signature instead of ECC keys/signatures.
+* Narrow ECC disabling (limited to the new output type), if it comes to pass (through tripwire, miner lockdown, or a separate softfork), would then make all uses of ECC `OP_CHECKSIG` illegal; only `OP_CHECKSHRINCS`-based spending would be allowed anymore.
+
+Now imagine that someone who is perhaps extra paranoid constructs a "manual hybrid" script of the form `<ECC_pubkey> OP_CHECKSIGVERIFY <SHRINCS_pubkey> OP_CHECKSHRINCS`, which implements an "and" policy between ECC and PQC. Sadly, this does not work as intended. Under the semantics above, just executing the `OP_CHECKSIGVERIFY` instantly fails the script after ECC disabling, possibly burning the funds, despite the intent of really being secured by both. It's a user error, but possibly a scenario that will be very undertested.
+
+The outcome here is that such "manual hybridization" just isn't possible with these semantics at all; scripts rely on ECC, on PQC, or on neither, but never on both.
+
+This particular case can be dealt with. If the ECC disabling semantics were instead "run script normally until the end, and then if at least one ECC signature was verified, but no SHRINCS signature was also verified, fail". That would capture this example, but still behave undesirably in more complicated cases. A 2-of-3 policy, where one party is ECC only and the other two manually hybridize should post-ECC-disabling reject the ECC-only signer, but these disabling semantics would still allow it.
+
+There are probably increasingly complex variations of these disabling semantics possible, which cover increasingly complex policies. For example, it would be possible to count the number of signature checks in both types, and require the number of SHRINCS checks to be at least as high as the ECC ones. However, I believe this likely still misses cases, and more importantly is the wrong direction to take. It is adding complexity to consensus rules for the sole purpose of preventing users to shoot themselves in the foot. That is an important goal, but the approach is effectively trying to impose an equivalence between the pre-ECC-disabling and post-ECC-disabling behavior of a script by trying to infer the intent. I don't think that should be the consensus rules' task.
+
+(*) The same applies to a variant where no new signature checking opcode is added, but instead a prefix byte is added to each public key to indicate whether it is BIP340 or SHRINCS.
+
+### Separate script leaf versions
+
+There is a simpler approach that sidesteps this policy-equivalence guessing game: create separate script leaf version for the ECC world and PQC world. The former don't get any PQC signatures at all, and are the only ones affected by ECC disabling. The latter are all PQC, and possibly hybrid (more about that below), but offers no ECC-only functionality.
+
+This doesn't aim for any kind of policy-equivalence, but requires users to write their policies for both worlds separately, making the semantics intuitive and unambiguous. I don't think it's possible to achieve more than that. It comes at the cost of potentially more leaves in the script tree, but also removes PQC keys from the ECC-world scripts, which is a net win (to the extent that using separate leaves for the two wasn't already the optimal approach).
+
+It does leave the question of what the semantics of the PQC leaf version(s) are. We could have:
+1. **No hybrids.** A variant of Tapscript where all public keys and signatures are SHRINCS.
+2. **Mandatory hybrids.** A variant of Tapscript where all public keys and signatures are hybrid ECC+SHRINCS (think: both pubkeys and signatures are a concatenation of ECC and SHRINCS pubkeys and signatures, though we can do slightly better, see below). Signature checking opcodes just treat the concatenations as a single unit and verify both at once.
+3. **Optional hybrids.** A variant of Tapscript where all public keys are *either* a SHRINCS key or a ECC+SHRINCS hybrid key, allowing the user to choose. This could depend on a prefix byte, or be based on the key length.
+
+The last option brings back part of the functionality possible with separate opcodes, in a somewhat restricted, but more intuitive way.
+
+Hybridization also has a weak downside, in that people who feel the ECC signatures will save their from implementation issues with their SHRINCS signature may choose to test or design less carefully. I think this is a second-order effect that doesn't weigh up against the first-order benefit of actually getting additional ECC protection in general, and not a reason not to do it.
+
+### Why hybridize?
+
+To answer this design question, I think we need to investigate what the value of hybridization is. If hybridization isn't useful at all, the simplest option is not supporting it whatsoever, and just have pure-ECC and pure-SHRINCS leaf types.
+
+Traditionally, its goal is strengthening cryptographic assumptions. It constructs a compound signature scheme that remains secure as long as one of the two underlying schemes remains secure. This isn't a concern with SHRINCS I believe, as (like all hash-based schemes) its security can be proven just on the underlying hash function remaining secure. If that weren't the case (say, for a lattice-based PQC leaf version), I would argue for mandatory hybridization.
+
+Another concern is implementation risk. SHRINCS is new, and wallets can mess up. Without the 17-year experience wallet developers have had with ECC-based schemes, it's not unthinkable that something is done incorrectly, inside the cryptographic code, or in the application layer above it. This is especially concerning if stateful signing is considered, as it offers far more ways of making mistakes.
+
+An annoying aspect is that there is probably a negative correlation between those likely to make implementation mistakes, and those choosing to hybridize to protect against those, if the choice is optimal. Still, I believe making hybrids mandatory is too far, in a world that increasingly looks like it may need to move off ECC.
+
+Thus, my view is that they should be optional. The result is a scheme with two leaf types:
+* 1. **ECC-world.** All opcodes are ECC-only.
+* 2. **PQC-world.** All opcodes decide based on the public key (e.g. through a prefix byte in the key) whether they are SHRINCS, or a SHRINCS+ECC hybrid.
+
+The ECC-world leaf type would be encumbered by a tripwire, and subject to future disabling. Thus, every output is expected to carry at least one PQC-world leaf type, as anything else risks being burned through disabling.
+
+### Future signature schemes
+
+If need be, this can be generalized to future signature schemes being added, in a rather clean way.
+
+Any time a new signature type is added with very weak assumptions (like SHRINCS today is), it can be added as an option to the PQC-world leaf type, which remains unencumbered by tripwire / disabling. It can also be added there hybridized with other schemes.
+
+However, when a signature type is added that brings in new computation assumptions, that should go into a separate leaf type specific to that scheme, with its own dedicated tripwire.
+
+So together this boils down to an output type where the leaves are:
+* An **unconditional** leaf type, for emergency purposes, which is unemcumbered, and requires everything to have *at least* a very high confidence signature. Everyone is expected to have at least one such branch in each output.
+* One or more **disableable** leaf types, one exclusively for each signature scheme, subject to that scheme not yet being broken.
+
+In a limited way this gives us cryptographic agility within the new output type, by gating every scheme that might need disabling in the future behind a latch that can be locked if its assumptions break. Through an expectation that everyone have an unconditional emergency leaf in each output, coins aren't lost when that happens.
+
+### Hybridization style
+
+There are a number of different ways of constructing hybrid schemes. The easiest one is just concatenating the public keys, and concatenating the signatures, and checking both.
+
+A recent [paper](https://eprint.iacr.org/2025/1844.pdf) suggested that there exist better options. One issue is **malleability**: when one of the two constituent schemes in a hybrid breaks, then the result is necessarily malleable: an attacker can find the private key, and create a new signature on the same message, while leaving the unbroken one intact.
+
+One scheme, birds-of-prey 2, is particularly applicable to us. It works for ECC signatures, guarantees full non-malleability as long as either constituent scheme is not broken, and saves 32 bytes on top of concatenation. However, it's not a black-box construction, meaning that it requires customizing the BIP340/ECC part of the signature to take the PQC part into account. I don't believe its mild benefits (post-quantum non-malleability) are worth the complexity here.
+
+However, there is a much simpler **"sequential combiner"** scheme, that does remain black-box, and gives malleability protection in one of the two directions:
+1. First sign with the ECC scheme the message `msg`.
+2. Then sign with the PQC scheme the message `msg || ECC_sig`.
+3. Concatenate them.
+
+This remains unforgeable and non-malleable as long as the PQC is not broken, and just unforgeable as long as the ECC is not broken.
+
+### Conclusion
+
+I propose that a future PQC update to Bitcoin uses a new output type, whose script leaves are:
+1. **ECC world.** A leaf version restricted to pure ECC signatures, which is subject to tripwire and disabling if ECC is broken.
+2. **PQC world.** A leaf version which on a per-key basis, through a prefix byte or otherwise in the pubkey, selects between:
+   * pure SHRINCS signatures
+   * sequentually-combined SHRINCS+ECC signatures
+
+Where everyone is expected to have at least one PQC world leaf for emergency purposes.
+
+### Acknowledgments
+
+Thanks to @EthanHeilman for the helpful comments.
+
+-------------------------
+

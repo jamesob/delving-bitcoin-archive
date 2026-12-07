@@ -1985,3 +1985,46 @@ Thank you for your attention and interest!
 
 -------------------------
 
+mansonz | 2026-12-06 22:49:47 UTC | #46
+
+[quote="Zaenus, post:43, topic:2749"]
+Caveats: this is one machine, single verifications only, and a byte-for-byte comparison rather than weight accounting.
+[/quote]
+
+I've been working on the weight side of this, so I ran the same schemes, plus Falcon-512, through a tool I wrote, [pqweight](https://github.com/zachmanson/pqweight) (commit [`e81efbb`](https://github.com/zachmanson/pqweight/commit/e81efbbe80ce6d67a1cd25ebe9a3b82d04228e81)).
+
+The table below shows how many times heavier a simple payment gets when it's signed with each PQ scheme, compared with the same payment as a P2TR key-path spend today. By simple I mean one input and two outputs (the payment plus change). The P2TR payment weighs 616 WU, so a block holding nothing but copies of it would fit about 6,493 of them. For the PQ version of the payment I used the cheapest P2MR spend BIP 360 allows, which is a leaf at depth 1, since a leaf at depth 0 is anyone-can-spend in P2MR.
+
+| Signature scheme | Current weight | 1:6 discount | pqdata area | Payments per block (pqdata area) |
+|---|---:|---:|---:|---:|
+| ML-DSA-44 | 7.02x | 5.72x | 3.09x | 2,100 |
+| ML-DSA-65 | 9.51x | 7.72x | 4.13x | 1,572 |
+| ML-DSA-87 | 12.69x | 10.18x | 5.17x | 1,256 |
+| Falcon-512 | 3.50x | 3.14x | 2.42x | 2,686 |
+| SLH-DSA-128s | 13.76x | 9.51x | 1.01x | 1,272 * |
+| SLH-DSA-128f | 28.75x | 19.50x | 1.01x | 585 * |
+| SHRINCS stateful (UXMSS, 1st signature) | 1.93x | 1.63x | 1.03x | 6,279 |
+| SHRINCS stateless | 10.42x | 7.29x | 1.03x | 1,730 * |
+
+The 1:6 discount is ajtowns' example from [2702/4](https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702/4), where PQ signature bytes count as 2/3 WU instead of 1 WU. I'll note that this isn't related to the 1/6 CPU number in your post. The pqdata area is ajtowns' other example from [2702/6](https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702/6), with about 10 MB per block (I used exactly 10,000,000 bytes) that only PQ signatures can use and that doesn't count toward the 4M WU limit. I'm just using these as reference points.
+
+The last column is how many of each payment would fit in a block that held them and nothing else. With pqdata, each block is limited by both the 10 MB for the signatures and the 4M WU for the rest of the transaction. The rows marked with a * are the ones where the 10 MB runs out first.
+
+For the pqdata column I only counted the weight left in the 4M WU part, since nobody has said yet how the 10 MB area itself would be priced. I also left out the hash of the pqdata that each input would still need to keep in the normal witness (32 bytes in sipa's version), so the 1:6 and pqdata numbers are a bit low.
+
+The SHRINCS stateful row is for the first signature, which is the smallest one at 548 bytes, and each signature after that gets about 16 bytes bigger. All of these are also for one input, so with two inputs it gets worse since each input has its own key and signature (ML-DSA-44 goes from 7.02x to 9.77x under today's weight).
+
+With the pqdata area I only moved the signatures, so the public key still counts as normal witness data, which is why ML-DSA-44 is still about 3x as heavy as P2TR, since its key is 1,312 bytes. The hash-based schemes have 32 or 48 byte keys, so they come out to be about the same as P2TR. sipa suggested something different in [2702/1](https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702/1), which is moving the whole witness of a spend from the new output type to the pqdata area, so the key would move too. In that design, the weight comes out the same for every scheme, and what a spend actually costs depends on how the pqdata area is priced. If PQ signatures end up getting some kind of discount, I think it's worth figuring out early whether keys get it too, since that decides how much a discount actually helps ML-DSA and Falcon.
+
+With SLH-DSA, the keys are only 32 bytes, so with the pqdata area it weighs about the same as the P2TR payment, but each signature is 7,856 bytes (or 17,088 for 128f). Thus, a 10 MB pqdata area only fits 1,272 of these payments per block, compared to 6,493 P2TR payments, meaning that for SLH-DSA the size of the pqdata area limits the throughput more than the weight does.
+
+If you want to check the numbers yourself, the code is at the commit above and `cargo run -p pqweight-cli -- table` prints all of them. I'll also note that this assumes that PQ signatures can be bigger than tapscript's 520-byte limit.
+
+-------------------------
+
+conduition | 2026-12-06 23:57:38 UTC | #47
+
+Guys, i appreciate your enthusiasm but this thread is about output types, not signature scheme benchmarking. Please find the appropriate threads to share your findings or start a new one if you can't.
+
+-------------------------
+

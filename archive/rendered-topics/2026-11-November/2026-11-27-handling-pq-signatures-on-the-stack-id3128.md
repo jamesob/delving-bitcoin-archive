@@ -297,3 +297,34 @@ A similar approach would be `DUP_COST Y` that duplicates the current stack eleme
 
 -------------------------
 
+ajtowns | 2026-12-06 22:35:03 UTC | #13
+
+[quote="instagibbs, post:8, topic:3128"]
+I propose :handshake: a couple simple rules that all opcodes in this new environment must abide by :man_police_officer: :
+
+1. Elements over 520 bytes :pig_face: only come from the witness.
+2. Any opcode that reads the contents of one removes it from the stack. :writing_hand:
+[/quote]
+
+This disallows constructions like `DUP SHA256 <h> EQUALVERIFY NEW_CHECKSIG`, which I think just means that signature schemes have to be converted from "large-pubkey and large-signature" to "hash-of-pubkey and (large-pubkey + large-signature)" with `NEW_CHECKSIG` doing the pubkey-matches-hash as well as signature-is-from-pubkey logic intrinsically.
+
+In this model, I'm not sure that there's much benefit to supporting `big-witness-value SHA256` at all -- you can't do any other operations on the data you hashed, so it's only serving as proof of preimage publication, where that preimage might have some use outside of bitcoin consensus logic (ie inscriptions or perhaps as an input for client-side validation of some sort).
+
+Having OP_SIZE, OP_CHECKSIGNEW (for the sig, not the pubkey/msg) and stack moves being the only opcodes that accept large witness items would be fairly easy to reason about I think, though obviously not very flexible for programming.
+
+[quote="EthanHeilman, post:12, topic:3128"]
+`INPLACE_EQUALS` compares two elements on the stack, pushes if they are equal, does not pop them.
+[/quote]
+
+`INPLACE_EQUALS VERIFY INPLACE_EQUALS VERIFY INPLACE_EQUALS VERIFY ...` would have the same performance concerns as `IFDUP VERIFY IFDUP VERIFY ...` ([ref](https://github.com/bitcoin/bitcoin/pull/36721#pullrequestreview-5894657586)) as far as I can see? If large witness items are restricted to signatures, this would only add the ability to test whether two signatures on the same input are the same, which doesn't seem very valuable; likewise if the pubkey input to `NEW_CHECKSIG` is a hash of the "real" pubkey, it can still be dup'ed and compared as normal.
+
+[quote="ajtowns, post:2, topic:3128"]
+* :person_gesturing_no:Opcode blacklisting – defeats the purpose: if we’re trying to have big signature data on the regular stack to be able to manipulate it in interesting ways, then this approach would blacklist some of those interesting ways
+[/quote]
+
+If we're trying to keep changes simple so they can be done fast and safely, then giving up on "to be able to manipulate it in interesting ways" is the right choice, in my opinion.
+
+(In the "choose-any-two" model, both "fast and safe, but not very interesting" and "interesting and safe, but not very fast" seem good choices to me. Trying to do "fast and interesting" generally doesn't seem to have been very productive however in both the "this one small opcode enables covenants", "adding CAT is just a couple of lines of code").
+
+-------------------------
+

@@ -1,6 +1,6 @@
 # 2009. a 5 year exit for the early P2PK coins instead of a freeze, and P2PK spend stats 2018-2026
 
-shridlock | 2026-12-05 03:42:41 UTC | #1
+shridlock | 2026-12-06 22:46:01 UTC | #1
 
 this is an idea for what to do with the early P2PK coins if old signatures get broken. it is the first of three parts and the most urgent one, and it needs no new signature scheme. i wouldn't post it if something in it didn't add up for me. if it doesn't add up for you, show me where
 
@@ -40,9 +40,9 @@ in february Jameson Lopp wrote in the Hourglass V2 thread that 1 BTC per block "
 | 2024 | 11,725 | 10,200 |
 | 2025 | 2,378 | 500 |
 | 2026, to 2 Dec | 3,801 | 2,900 |
-| 3-5 Dec 2026, to block 978,806 | 6,500 | 6,500 |
+| 3-4 Dec 2026, to block 978,806 | 6,500 | 6,500 |
 
-from 2018 to 2 dec 2026 it is 52,351 BTC, 5,869 BTC a year, 0.11 BTC per block. then from 3 to 5 dec 2026, between blocks 978,573 and 978,806, 130 block rewards of 50 BTC were spent, each from its own key. 125 of them were mined between 15 dec 2009 and 10 jan 2010
+from 2018 to 2 dec 2026 it is 52,351 BTC, 5,869 BTC a year, 0.11 BTC per block. then from 3 to 4 dec 2026, between blocks 978,573 and 978,806, 130 block rewards of 50 BTC were spent, each from its own key. 125 of them were mined between 15 dec 2009 and 10 jan 2010
 
 my node at block 978,760 shows 1,709,518.79 BTC in 44,439 P2PK outputs and 37,517 different keys. duncan0k had 1,714,618.81 BTC at block 975,019 ([topic 3088](https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088)). the difference is 5,100.02 BTC and it matches what P2PK spends moved between those blocks on my node
 

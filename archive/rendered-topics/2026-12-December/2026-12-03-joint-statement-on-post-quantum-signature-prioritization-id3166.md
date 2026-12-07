@@ -48,3 +48,19 @@ I would love to take part in this. Do I just do my own thing and post about it, 
 
 -------------------------
 
+fairsayan | 2026-12-06 22:39:38 UTC | #6
+
+Thanks for making this a priority. I run a small tech business and would be glad to help connect developers with independent reviewers and potential funders. I can put some time into scoping a specific piece of work with the people already working on it, then help find the right reviewers or funding if needed. Is there one piece of work where that kind of help would make a difference? If there’s already a thread or issue for it, I’d appreciate a pointer.
+
+-------------------------
+
+GianIac | 2026-12-06 22:44:37 UTC | #7
+
+Given the recent developments and reports suggesting that P-256 may already have been broken, shouldn't we also consider the possibility that secp256k1 is already vulnerable?
+
+If an entity already possesses a practical attack against ECDLP, a conventional post-quantum migration timeline might be insufficient.
+
+Is there an emergency mitigation strategy for this scenario?
+
+-------------------------
+

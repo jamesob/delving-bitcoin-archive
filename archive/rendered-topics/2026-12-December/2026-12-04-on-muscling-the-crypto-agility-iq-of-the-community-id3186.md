@@ -126,3 +126,15 @@ Your distinction gives me a better drill. Give each holder exactly the backup th
 
 -------------------------
 
+ariard | 2026-12-06 23:24:51 UTC | #5
+
+For the context, the idea of a "fire drill" has been mentioned few times, e.g during the coordinated disclosure of [CVE-2021-31876](https://bitcoinops.org/en/newsletters/2021/05/12/#cve-2021-31876-discrepancy-between-bip125-and-bitcoin-core-implementation). At the time a defect in bitcoin core mempool policy affected in practice Lightning channels, as an adversarial counterparty was able to attach a non-replaceable junk child and increase the chance of stucking the remote party commitment tx in the networks mempools.
+
+The issue was benign and it s\*cks that the code and the BIP differed, but when the issue was reported on the bitcoin core side, there were some discussions of using the situation as an opportunity to train for a "fire drill" across the ecosystem of L2s (lightning channels, dlcs, multi-party wallets, etc).
+
+The idea of a "fire drill" has been circling back and forth, while in that scenario, it would be a days-long simulation of what happen if a severe fix necessitating to fix multiple pieces of softwares in a coordinated fashion, very frankly I don't believe the ecosystem has the social ressources and mind shares to ever do that kind of exercices seriously (if you're serious in this space, you're already too much busy fixing current shit).
+
+A more humble goal could be to draw a list of all the cryptographic dependencies for each wallet, that way it would be easier to identify and go to reach out to affected stuff in case of issues. Of course, that's the kind of list one can generate with a LLM today (but it's coming with some drawbacks, the privacy leak towards the LLM infra, the "trusting trust" issue, other problems). Think about it like a mental map of the ecosystem wallets dependencies.
+
+-------------------------
+
