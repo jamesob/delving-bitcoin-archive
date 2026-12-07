@@ -88,3 +88,17 @@ I can't promise timelines from the support side, but this thread will be the ref
 
 -------------------------
 
+hellostranger | 2026-12-07 10:27:40 UTC | #7
+
+The order you landed on looks right to me. One input on question 2 (exposure labels), from running a classifier against the exposure-classification draft, now BIP-362 (bitcoin/bips PR 2294).
+
+I wrote it from the BIP text alone, then ran the author's 145 reference vectors: 142 match, 0 mismatch, 3 not comparable. The classification is mechanical and well specified, so a per-output label is feasible today. Three things matter for what a wallet tells a user:
+
+1. Show it per key, not only per output. In a single-address wallet like Gem's default, every output shares one key. Once one spend reveals it, they are all exposed together, and the user's question is really "is my key public?"
+2. "Not exposed" is a statement about confirmed chain data only. It does not see keys revealed in the mempool, in stale blocks, on fork chains, or off chain. shridlock's "is my key public" topic counts over 100,000 addresses whose key was shown only on Bitcoin Cash and other forks, so a pre-2017 coin can read "not exposed" on Bitcoin and still be public. conduition's point about xpubs sent to backends is the same problem. A label should say what it did not count.
+3. UNDETERMINED maps to MIGRATE in the current draft, so a wallet should present it as "treat as exposed", not as unknown.
+
+With those caveats, a label alongside "fresh address" and "move" actions seems more useful than silence. It also gives support staff one consistent answer.
+
+-------------------------
+
