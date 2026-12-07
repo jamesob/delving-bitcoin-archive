@@ -28,3 +28,17 @@ On the n-party question: the two-party argument leans on each side committing be
 
 -------------------------
 
+scarlin90 | 2026-12-07 10:14:48 UTC | #3
+
+Thanks for referencing the Blind Relay draft, @onedigitmoney.
+
+The extension from blind PSBT coordination to descriptor setup is very natural. We are already running this exact architectural model in production for Signing Room, coordinating both single-stage and multi-stage, round-based flows (including interactive MuSig2 nonce exchange across arbitrary n-of-m quorums) over an ephemeral blind relay.
+
+Applying this to multisig wallet setup via a "Descriptor Room" reuses \~85% of that same engine to exchange key origins, derivation paths, and extended public keys, producing a canonical output descriptor deterministically for all participants.
+
+The state machine required for multi-party descriptor exchange is actually a simplification of the interactive MuSig2 round coordination we already support. I am working on an open reference implementation for this Descriptor Room extension on top of the blind relay protocol, supporting arbitrary n-of-m quorums across SegWit and Taproot descriptors.
+
+I'll share the draft specification and reference implementation details here in the coming weeks.
+
+-------------------------
+
