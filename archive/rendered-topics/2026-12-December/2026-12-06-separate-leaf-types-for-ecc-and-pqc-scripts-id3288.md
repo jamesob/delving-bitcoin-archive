@@ -135,3 +135,12 @@ Regardless of P2MR or your proposed: (1), (2). I'd argue whatever is decided sho
 
 -------------------------
 
+jonasnick | 2026-12-07 06:33:29 UTC | #4
+
+@tidwell
+Are you suggesting that (for new output types) ECC script leaves should not be disabled even if they turn out to be insecure? This puts regular users at risk, such as those who have shared their ECC *public* key with watch-only wallets, multisig co-signers, or other third parties.
+
+The tripwire exists so that there is an expectation the script leaf can be disabled at any time such that disabling before the tripwire triggers does not constitute confiscation.
+
+-------------------------
+

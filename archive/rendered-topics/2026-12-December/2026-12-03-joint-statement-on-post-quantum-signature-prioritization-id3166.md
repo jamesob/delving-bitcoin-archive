@@ -64,3 +64,11 @@ Is there an emergency mitigation strategy for this scenario?
 
 -------------------------
 
+fairsayan | 2026-12-07 08:53:49 UTC | #8
+
+Your question made me wonder how a holder could prove prior control if someone else could already derive the same private key. There’s a new Delving thread on [confidential pre-quantum commitments (PQOP)](https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306?utm_source=chatgpt.com) that looks at exactly that part of the problem.
+
+The idea is to let holders commit in advance to a post-quantum recovery key for specific coins, without moving them. If Bitcoin later adopted a recovery rule that recognized those commitments, someone who obtained the old private key afterwards couldn’t use it alone to redirect the coins. That still leaves the emergency trigger and the fate of unregistered coins open, but it seems like one piece we could prepare ahead of time.
+
+-------------------------
+
