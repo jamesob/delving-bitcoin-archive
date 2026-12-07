@@ -104,3 +104,15 @@ Thanks to @EthanHeilman for the helpful comments.
 
 -------------------------
 
+conduition | 2026-12-07 00:30:12 UTC | #2
+
+I like it, the rationale is sound and convincing. Sequential combiners seem fine as an additional exension in the PQC world leaf version. If we support the addition of new sig schemes on the PQC world leaf version, this leaves open the door for novel conservative sig schemes like a hypothetical "SHRINCS+" with modern hash-based algorithms, or [NAEST](https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139), etc.
+
+I will of course gesture to the elephant in the room, and note that deploying an ECC scheme in the new output type may be risky depending on the severity of the unpublished attacks, and the fertility of new research directions they unlock.
+
+The current "official guidance" says 384 and 512 bit curves are OK _for now,_ so we could for instance deploy P521 or something of similar size. This guidance could well change suddenly, and certainly will change if CRQCs enter the chat. But in the interest of keeping our options open until the AI labs' attacks are made public, it may be wise to at least _prepare_ a new larger elliptic curve signature scheme to accompany a PQC scheme, so that we _can_ deploy it if we want to, once the dust settles.
+
+Before anyone else suggests it: RSA is supposedly not affected by the new attacks, so in theory we could deploy RSA instead of ECC, to fill the role of a "conservative" classical sig algo with moderately compact sigs. But signing and notably keygen for RSA is incredibly slow, and it lacks rerandomizability so we don't even have the option to do xpubs with it. I would say it's probably not worth it.
+
+-------------------------
+
