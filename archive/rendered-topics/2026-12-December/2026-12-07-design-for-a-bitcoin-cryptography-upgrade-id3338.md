@@ -100,3 +100,17 @@ Canaries to observe progress towards a cryptography break are something else, bu
 
 -------------------------
 
+roasbeef | 2026-12-08 00:08:59 UTC | #4
+
+[quote="AntoineP, post:1, topic:3338"]
+Signatures in the second leaf version (ECC leaves) are P-521. ECC leaves may be disabled in a later soft fork if/when funds secured solely by P-521 are at imminent risk of being stolen, and this expectation is enshrined with a [Tripwire](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=@wuille.net/) to disable that leaf version. Therefore wallets must provide a SHRINCS spending path to prevent funds from becoming unspendable if/when this soft fork is deployed or the Tripwire is tripped.
+[/quote]
+
+Just to clarify, in the context of this proposal, would the second leaf have access to `SHRINCS`? As otherwise a wallet can't have a back up `SHRINCS` spending path if that leaf version doesn't permit access. 
+
+If that's the case, then perhaps the two proposed leaf versions would be better expressed as:
+  1. A leaf version wherein `SHRINCS` is the root cryptographic trust anchor. All signatures must either use the hash based scheme, or a hybrid version. 
+  2. A second more permissive leaf version that gives wallets/users the option of which signature scheme(s) to rely on. By opting into usage of this second leaf version, the wallet/user implicitly accepts that ECC spends may be disabled in the future, and they should plan accordingly.
+
+-------------------------
+
