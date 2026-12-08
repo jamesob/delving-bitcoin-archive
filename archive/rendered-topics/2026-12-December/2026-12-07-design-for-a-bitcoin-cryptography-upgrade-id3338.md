@@ -329,3 +329,15 @@ The proposal did make me realize that a taproot construction is impossible with 
 
 -------------------------
 
+cykros | 2026-12-08 10:24:52 UTC | #22
+
+Possible. Might be. Feeling good.
+
+These are not words that evoke confidence when constructing the rationale to make changes.
+
+Especially when nothing has even come close to suggesting that a hashed secp256k1 key that hasn't been reused is in any way threatened by any of the yet unsubstantiated claims put out by at best dubious sources.
+
+I'm not even opposed to making it a distinct spending option if people really want, but implenting P2MR and SHRINCS as separate upgrades that can be used modularly together seems the careful path forward. Throwing P-521 as another spending path, if there's demand for it, would definitely make me bristle a lot less.
+
+-------------------------
+
