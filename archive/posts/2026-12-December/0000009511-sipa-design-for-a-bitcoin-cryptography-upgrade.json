@@ -7,7 +7,7 @@
   "cooked": "<p>A P-521 NUMS point based Tripwire to disable the P-521 leaf type.</p>\n<p>Tripwire is not intended as a security feature, but to set an unambiguous expectation that EC disabling will happen when the relevant ECC is broken. It isn\u2019t expected to trigger; the disabling should be done by the future ecosystem when they judge the threat to be too severe.</p>\n<p>Canaries to observe progress towards a cryptography break are something else, but they don\u2019t need to live in consensus. Surely a demonstrated break of secp256k1 would immediately affect ecosystem sentiment around ECC in general.</p>",
   "post_number": 3,
   "post_type": 1,
-  "posts_count": 24,
+  "posts_count": 25,
   "updated_at": "2026-12-07T23:42:29.328Z",
   "reply_count": 0,
   "reply_to_post_number": 2,

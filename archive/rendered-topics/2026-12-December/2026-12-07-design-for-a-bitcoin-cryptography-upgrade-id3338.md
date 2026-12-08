@@ -357,3 +357,21 @@ This thread alone suggests there's a group of users who will only migrate if the
 
 -------------------------
 
+darioAnongba | 2026-12-08 10:55:41 UTC | #25
+
+Thank you all for putting this design together!
+
+Personally, I share the concerns raised by @calle, @jamesob, and others. Right now, the entire proposal reads like one giant `what if` statement built on rumors and unverified assumptions:
+
+* The Tripwire and SHRINCS path assume ECC as a whole could soon be invalidated, justifying an embedded consensus mechanism to disable ECC leaves.
+* Adopting P-521 implicitly assumes that 256-bit curves in general have dropped below 128-bit security, and that simply bumping the key size to 521 bits keeps us safe.
+
+Trying to hedge against multiple unconfirmed threat models at once makes the design feel over-engineered.
+
+To me, the simpler and more practical path is: keep secp256k1 (BIP-340 Schnorr) as the ECC leaf inside the new P2MR output, alongside a SHRINCS backup leaf. Because P2MR removes Taproot's exposed key-path, `secp256k1` public keys stay hidden behind a hash until spend, existing wallets and signing infrastructure keep working without friction, and users can actually opt in and upgrade while staying on the curve they trust.
+So basically, just drop the P-521 entirely and make the proposal secp256k1 + SHRINCS.
+
+Also, a bit out of context but relevant, dropping `secp256k1` entirely overlooks something outside pure technicality, `secp256k1` carries real value for a huge part of the Bitcoin community. Satoshi chose it specifically, the reason why he did is lost but dropping it will understandably make many users uncomfortable.
+
+-------------------------
+
