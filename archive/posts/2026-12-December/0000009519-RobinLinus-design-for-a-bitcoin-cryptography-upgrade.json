@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 11
+      "count": 12
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 11
+      "count": 12
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 11,
+  "reaction_users_count": 12,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
