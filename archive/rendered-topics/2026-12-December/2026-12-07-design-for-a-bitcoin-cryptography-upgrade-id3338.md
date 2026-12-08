@@ -123,3 +123,13 @@ Right (on the edit). it's P2MR, you can have as many leaves as you want. The exp
 
 -------------------------
 
+jamesob | 2026-12-08 00:21:26 UTC | #6
+
+A lack of secp256k1 support in this proposed output type is very surprising. It prevents the strictly additive security of locking coins with both a known-good and foward-looking scheme.
+
+If ECC is broken, secp256k1 will become a logical OP_TRUE, so there doesn't seem to be a lot of harm in adding it as an option for those who are wary of migrating wholesale to new schemes.
+
+I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.
+
+-------------------------
+
