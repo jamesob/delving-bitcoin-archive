@@ -13,8 +13,8 @@
   "reply_to_post_number": 20,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 44,
-  "readers_count": 43,
+  "reads": 45,
+  "readers_count": 44,
   "score": 13.6,
   "yours": false,
   "topic_id": 3338,
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "> on disabling secp256k1:\n> this is too close to confiscation.\n\nI'm somewhat confused by this post. Antoine's point is that, if we were to add a solo secp256k1 spending path there is a material risk that it would end up being Tripwire-disabled in the near future (its also, of course, possible that it won't, but based on public information we cannot discount the possibility). I think Antoine would agree with you that such a quick disabling (or theft of all such outputs, if you prefer) would sufficiently risk confiscation that we should *not* offer such an output.\n\nThis says nothing, of course, on the possibility of a SHRINCS+secp256k1 hybrid leaf type.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "on disabling secp256k1:\nthis is too close to confiscation. \n\nI\u2019m somewhat confused by this post. Antoine\u2019s point is that, if we were to add a solo secp256k1 spending path there is a material risk that it would end up being Tripwire-disabled in the near future (its also, of course, possible that it &hellip;",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/30",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
