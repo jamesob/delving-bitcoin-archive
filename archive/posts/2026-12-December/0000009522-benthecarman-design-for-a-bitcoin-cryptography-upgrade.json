@@ -7,7 +7,7 @@
   "cooked": "<p>Is there a reason to not do something like secp512k1? I understand it\u2019s not a standard curve but there does not seem much will in the community to activate a NIST curve even if the seeds are known. Using something closer to what bitcoin relies on today would make the transition much easier imo.</p>\n<p>Also the trip wire seems \u201covercooked\u201d for this? Disabling ECC for just this doesn\u2019t really change much for how much bitcoin can be stolen and regardless, wallets should be using both key forms so they can react. This only really seems to benefit multi party protocols where if ECC breaks you don\u2019t have to trust your counter party to steal with the hidden leaf that has vulnerable keys.</p>\n<p>I would rather see something like secp512k1 and no trip wire unless there are strong arguments against.</p>\n<p>Overall I do like the design and using leaf versions for this.</p>",
   "post_number": 9,
   "post_type": 1,
-  "posts_count": 23,
+  "posts_count": 24,
   "updated_at": "2026-12-08T01:20:51.976Z",
   "reply_count": 1,
   "reply_to_post_number": null,

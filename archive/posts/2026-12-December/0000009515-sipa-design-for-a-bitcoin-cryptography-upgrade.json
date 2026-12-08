@@ -7,7 +7,7 @@
   "cooked": "<p>Right (on the edit). it\u2019s P2MR, you can have as many leaves as you want. The expectation would be that you have 0 or more ECC leaves, and (at least) 1 PQC leaf as an emergency backup in case the ECC leaves need to be disabled.</p>",
   "post_number": 5,
   "post_type": 1,
-  "posts_count": 23,
+  "posts_count": 24,
   "updated_at": "2026-12-08T00:15:36.378Z",
   "reply_count": 0,
   "reply_to_post_number": 4,

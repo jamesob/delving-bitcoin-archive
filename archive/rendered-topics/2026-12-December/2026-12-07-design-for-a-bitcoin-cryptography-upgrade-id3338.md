@@ -349,3 +349,11 @@ Having insurance against some possible quantum risk in the future is great, but 
 
 -------------------------
 
+joostjager | 2026-12-08 10:43:37 UTC | #24
+
+>I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.
+
+This thread alone suggests there's a group of users who will only migrate if they can keep secp256k1 alongside SHRINCS. Wouldn't leaving that path out mean more coins stay unprotected, working against the goal of taking as many coins as possible out of the steal-or-freeze question?
+
+-------------------------
+
