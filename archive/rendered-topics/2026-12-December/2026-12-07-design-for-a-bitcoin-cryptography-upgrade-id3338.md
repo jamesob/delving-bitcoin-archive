@@ -491,3 +491,21 @@ Just want to voice succinct agreement with calle on retaining secp256k1 Schnorr 
 
 -------------------------
 
+reardencode | 2026-12-08 15:43:40 UTC | #37
+
+Thank you all for your work and delivering this concrete proposal. I think that as written it will not see adoption in the ecosystem and will therefore fail to deliver on its promise.
+
+The Tripwire mechanism is particularly hard for me to swallow. It gives a well-resourced attacker (or a future soft-fork coalition) the ability to permanently disable spending paths that may remain perfectly suitable for smaller holders, imposing unnecessary costs on those users forever more. This will cause users (myself included) to hesitate to migrate to the new output type, knowing that forces outside our control can suddenly multiply the weight-cost of spending their outputs.
+
+Additionally, using the P521 NIST curve as the transitional ECC path feels like a poor fit for bitcoin. It's slower to compute in software and cannot reuse the optimizations and intuitions that we've all developed around bitcoin's Koblitz curve. Even if it is framed as temporary, temporary cryptographic choices have an unfortunate habit of becoming permanent once the ecosystem builds around them. We should assume any curve we introduce into a new output type will still be in use decades from now.
+
+A Koblitz curve of 512 or 384-bits would be a better fit. They preserve the GLV endomorphism and special-prime arithmetic we already have highly optimized implementations of, so the performance and implementation complexity relative to today’s secp256k1 is smaller than moving to a general-prime NIST curve. 504-bit or 376-bit Koblitz curves are also worth considering if we want field elements and scalars to fit cleanly in 64 or 48 bytes with a flags byte.
+
+Speaking of that flags byte, if some form of future disabling is considered essential, it must be possible for participants to opt out of that disabling at the key or leaf level. A flags byte (or equivalent) that lets a user mark a key as “do not disable” would at least preserve user choice rather than making disablement mandatory.
+
+Dropping secp256k1 entirely from the new output type is likely to slow migration substantially. This is especially problematic to me at this specific moment as we have no evidence of any actual weakening of secp256k1's security assumptions, only vagueposts. If secp256k1 was already known broken for practical bitcoin UTXO sizes it'd at least be worth considering omitting (although I'd still probably include it). Existing wallets, hardware, and custodial systems already speak it fluently; forcing everyone onto a new curve at the same time they adopt a new output type and a new hash-based signature scheme multiplies the coordination cost. Keeping an opt-in secp256k1 leaf would let users migrate incrementally while still enabling a SHRINCS backup.
+
+Finally, it may be worth exploring whether SHRINCS and the new curve should also be added as optional opcodes or key types inside existing tapscript 0xc0. Decoupling the signing-infrastructure migration from the output-script migration could reduce the migration time for some users materially.
+
+-------------------------
+
