@@ -485,3 +485,9 @@ Few things I am inclined to reframe here:
 
 -------------------------
 
+shinobi | 2026-12-08 15:34:43 UTC | #36
+
+Just want to voice succinct agreement with calle on retaining secp256k1 Schnorr signatures without a kill switch. I personally wouldn't have an issue with a tripwire existing in abstract as long as it was opt-in in a way where users who wished to retain ECC/256k1 could if they chose to, but being mandatory is something that would be a deal-breaker for me in terms of using personally.
+
+-------------------------
+
