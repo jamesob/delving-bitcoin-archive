@@ -416,3 +416,9 @@ Louise, Stranger
 
 -------------------------
 
+cryptoquick | 2026-12-08 08:07:55 UTC | #5
+
+I haven't read this yet but the husband, looking over my shoulder, pointed out that PQOP almost reads like the word POOP, which is not a great name, sadly... Pre-Quantum Commitments are also taken (PQC, widely known more as Post-Quantum Cryptography). Maybe just pick a single 2-3 syllable word for this, like, idk... Geneva commitments, a reference to how King James took out all the annotations. I think that's a reference Satoshi would have liked.
+
+-------------------------
+

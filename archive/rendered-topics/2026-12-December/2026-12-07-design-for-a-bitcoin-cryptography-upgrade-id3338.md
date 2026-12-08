@@ -283,3 +283,49 @@ In this case if SHA256 breaks both the UTXO set and the chain are compromised wh
 
 -------------------------
 
+roasbeef | 2026-12-08 06:04:29 UTC | #19
+
+[quote="Chris_Stewart_5, post:14, topic:3338"]
+If so, is it possible to just hash the SHRINCS key to get us back to the segwit format?
+[/quote]
+[quote="Chris_Stewart_5, post:14, topic:3338"]
+If I understand the design correctly, there seems to be a key path similar to tapscript’s with a SHRINCS key rather than a secp256k1 key.
+[/quote]
+
+So in this case P2MR is basically Taproot, but without the exposed public key on chain. If you hash the key then force a reveal of that, the overhead is the same as if you just had a single-spend key in a leaf "high" up in the tree. Your key path is just another leaf in the tapscript tree that you craft now. You can still only reveal that and no other leafs.
+
+-------------------------
+
+calle | 2026-12-08 09:25:50 UTC | #20
+
+on disabling secp256k1:
+
+[quote="AntoineP, post:1, topic:3338"]
+The secp256k1 spending path could then need to be disabled shortly after its introduction, creating confusion, increasing the risk of errors, and complicating the ECC disabling process.
+
+[/quote]
+
+NACK. this is too close to confiscation. old outputs won't be confiscated / frozen, so I presume the idea here is to prevent from new outputs to use secp256k1 which I think is not the protocol's decision to make but the user's.
+
+I suggest that this proposal should tone down its position on disabling anything. the idea of disabling anything would be more pallatable as a hypothetical to inform the design, but not as a plan.
+
+right now, everything is still a rumor. that doesn't mean, we shouldn't upgrade to a bigger curve or add PQ sigs.
+
+-------------------------
+
+sjors | 2026-12-08 09:19:59 UTC | #21
+
+[quote="jamesob, post:6, topic:3338"]
+I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.
+[/quote]
+
+I tend to agree. It would make it much easier to migrate e.g. existing MuSig2 integrations over. As long as they can sign script paths, they'll work. It's likely also easier to implement SHRINCS + secp256k1 than to implement this new curve. 
+
+Additionally, it would let us still have a secp256k1-specific tripwire, which is a useful signal for anyone still on that curve.
+
+Going even further, it might be better to add the larger EC curve later. A question to ask is whether, if there's a serious problem with secp256k1, doubling the key size buys people a lot.
+
+The proposal did make me realize that a taproot construction is impossible with curves larger than 40 bytes. That itself might be an argument for abandoning it in favor of a P2MR construction, as this proposal does.
+
+-------------------------
+
