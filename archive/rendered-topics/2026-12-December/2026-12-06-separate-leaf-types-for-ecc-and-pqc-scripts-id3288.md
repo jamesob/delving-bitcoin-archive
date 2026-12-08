@@ -337,3 +337,19 @@ Oh, and as an olive branch, I would be open to changing P2MR to use SegWit v3, i
 
 -------------------------
 
+ajtowns | 2026-12-08 10:09:58 UTC | #13
+
+[quote="sipa, post:1, topic:3288"]
+* 2. **PQC-world.** All opcodes decide based on the public key (e.g. through a prefix byte in the key) whether they are SHRINCS, or a SHRINCS+ECC hybrid.
+[/quote]
+
+This would not support schemes like "k/n ECC + 1/n PQ" which would remain secure against both an external attacker that breaks ECC (they can't solve 1/n PQ), and against a sub-k group of signers who don't gain access to an ECC break even after though such a thing is available.
+
+Ref: https://x.com/phyrooo/status/2129880042876375105
+
+You could support that behaviour with a similar design, something like:
+ * leaf version E: no post-quantum opcodes, subject to global tripwire disablement
+ * leaf version Q: "CHECKSIG" opcodes that support both ECC and PQ, and can be used arbitrarily. ECC operations are still validated after tripwire fires, but should be assumed to not provide much security. scripts that do not require a PQ checksig are allowed by consensus, though could perhaps be disabled via standardness, and should not be supported by a wallet (ie, scripts without OP_CHECKSIG_PQ should be automatically converted to leaf version E, eg).
+
+-------------------------
+
