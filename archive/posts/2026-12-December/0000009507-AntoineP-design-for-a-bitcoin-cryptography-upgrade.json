@@ -12,9 +12,9 @@
   "reply_count": 1,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 2492,
-  "reads": 94,
-  "readers_count": 93,
+  "incoming_link_count": 2497,
+  "reads": 95,
+  "readers_count": 94,
   "score": 12548.2,
   "yours": false,
   "topic_id": 3338,
@@ -43,7 +43,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 25
+      "count": 26
     }
   ],
   "moderator": false,
@@ -64,7 +64,7 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 17
+      "count": 18
     },
     {
       "id": "eyes",
@@ -83,7 +83,7 @@
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 25,
+  "reaction_users_count": 26,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
