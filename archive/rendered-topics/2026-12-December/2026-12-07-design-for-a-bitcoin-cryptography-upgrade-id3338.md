@@ -133,3 +133,15 @@ I would recommend adding secp256k1 as an option, otherwise I think many will be 
 
 -------------------------
 
+roasbeef | 2026-12-08 00:47:05 UTC | #7
+
+P-521 is a prime order curve (like secp256k1) so IIUC the existing scheme we know and love like BIP-32, Musig2, etc -- should be able to be ported over. However AFAICT, the fact that the order of the curve is 521-bits makes things a bit awkward (no standard hash function for outputs that wide). 
+
+For example, BIP-340 uses (tagged) SHA2 to derive the secret nonce (`k'`) for the schnorr signature. An updated version of BIP-340 would then need to use a larger hash function to retain the same level of security. However, even if SHA-512 is used there, the top 9 bits of the derived nonces would be zero. [PuTTY had a recent CVE where biased nonce generation allowed an attacker to recover a secret key after roughly 60 P-521 ECDSA signatures](https://nvd.nist.gov/vuln/detail/cve-2024-31497). We should take care to avoid such biases that may leak a secret key across signatures. 
+
+Similarly, BIP-32 uses HMAC-SHA512 to split a secret value into a 256-bit key and chaincode. BIP-32 ported to P-521 would then demand a larger hash function output to maintain similar levels of security. 
+
+May be jumping ahead a bit, but have y'all started to work through some of the details here caused by the slightly awkward order size of P-521? Perhaps it's as simple as inserting SHAKE256 (reducing as needed) where applicable to obtain arbitrary output lengths for our uses?
+
+-------------------------
+
