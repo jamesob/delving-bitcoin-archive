@@ -187,3 +187,32 @@ my numbers at 979,107 by address kind are in that post too. thanks for offering 
 
 -------------------------
 
+LearnBitcoin.com | 2026-12-08 17:02:14 UTC | #11
+
+You asked in your first post whether anyone had a count to compare with. Here is one.
+
+We run ChainQuery, which keeps its own list of addresses whose key or script a spend has revealed, built from our own walk of the chain. I compared it with your list address by address: our UTXO snapshot at block 978,978 against your list for block 979,179, read through its published fingerprints.
+
+Of 52,005,813 funded P2PKH, P2SH, P2WPKH and P2WSH addresses:
+
+* 8,864,921 addresses with 5,262,279 BTC are in both lists.
+* 61,435 addresses with 90,982 BTC differ only because of the 201 blocks between the two snapshots. 
+* 155,995 addresses with 130,640 BTC are in your list and not in ours, and were never spent from on Bitcoin. Those are your keys shown on other chains and your other-address-forms rule. 
+* 3,283 addresses with 3,036 BTC are spent-from P2SH and P2WSH addresses that we leave out on purpose, because we count a revealed script only if it holds a public key and a CHECKSIG.
+
+So where the two lists look at the same thing, they agree, and the gap is in our list: about 130,600 BTC exposed on other chains. ChainQuery's exposure report now says so and points to your work.
+
+-------------------------
+
+shridlock | 2026-12-08 19:42:36 UTC | #12
+
+thanks, this is the comparison i asked for, and address by address is more than i hoped for. i read the report too, thanks for pointing to the list
+
+my split of your third line. 111,631 addresses on the list for block 979,179 have a key that my list finds only on another chain. they hold 129,653 BTC at my block and 129,503 at yours, one of them got 150 BTC in between. so of your 130,640 BTC about 129,500 is other chains, and by my list the rest, about 1,100 BTC, is on bitcoin itself: addresses never spent from whose key or script is on bitcoin's chain anyway, in an output script or in a spend from another address
+
+one thing on the fourth line. two P2WSH addresses in my list hold 2,976 BTC between them and were never spent from. each script is a 2-of-3 multisig, a spend from the 3… address of the same script showed it in aug 2019. your third line has no room for them, so i think they are in your fourth. if they are, most of its 3,036 BTC is not on spent-from addresses and not a script without a key, it is a multisig behind another address form. can you look?
+
+for the rest of that line, yes. my list doesn't look inside a script, if a spend showed it the address is in
+
+-------------------------
+

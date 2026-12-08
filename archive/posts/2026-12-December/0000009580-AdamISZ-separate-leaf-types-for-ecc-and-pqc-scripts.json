@@ -7,15 +7,15 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"sipa\" data-post=\"8\" data-topic=\"3288\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/sipa/48/1100_2.png\" class=\"avatar\"> sipa:</div>\n<blockquote>\n<p>I believe the primary goal of our efforts here should be to take as many coins and users out of the equation of the \u201cfreeze or steal\u201d debate as possible, even if it can\u2019t be everyone.</p>\n</blockquote>\n</aside>\n<p>I understand why you say that, but I don\u2019t believe that should be our primary goal. Our primary goal should be to preserve the ability of users to hold, and use, bitcoin without the risk of external actors taking it, against their will; that includes disabling it. The goal of getting coins into not-immediately-stealable outputs by incentivizing moving them is for sure a good goal, but to whatever extent it clashes with the former, it has to be sacrificed, in that case.</p>\n<aside class=\"quote no-group\" data-username=\"sipa\" data-post=\"8\" data-topic=\"3288\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/sipa/48/1100_2.png\" class=\"avatar\"> sipa:</div>\n<blockquote>\n<p>As for perception issues around (2) and (3) you highlight, that\u2019s certainly a concern, but I think it is inevitable. I want to make it clear that to me, this is probably the most crucial part of any PQC upgrade design. Without it, we\u2019re sticking with ECC forever. With expected disabling, it\u2019s a temporary assumption (for those that migrate).</p>\n<p>I think questions around the technical details, like P2MR or something else, separate leaves or using opcodes, even the existence of Tripwire or not, are all implementation details in this regard. The crucial point is that ECC disabling needs to be a built-in expectation, from day one.</p>\n</blockquote>\n</aside>\n<blockquote>\n<p>Without it, we\u2019re sticking with ECC forever.</p>\n</blockquote>\n<p>I disagree. And in particular, it makes me think that, paradoxically, tripwire-<em>only</em> might be the best choice, even though I\u2019m in the (huge) camp of people that want to point out that an adversary won\u2019t trigger it. The problem is <em>discretion</em> (as <a class=\"mention\" href=\"/u/tidwell\">@tidwell</a> argued above I think) and a tripwire, weak as it is, does not have that issue. You said \u201cThis gives trigger power to any cooperative CRQC.\u201d but I think that\u2019s just semantics. The philosophy of bitcoin has always been \u201creplace trust with cryptographic verification\u201d and this aligns with that philosophy; it\u2019s mathematical/computational fact, it\u2019s objective.</p>\n<p>Yes I know nobody wants the disabling to require an attack already to be possible, but it does have that advantage. I am going to weakly call back to my 192 bit canary suggestion from earlier, even though I conceded at the time that it isn\u2019t worth it, I might change my mind!</p>\n<p>Also, in a way, it\u2019s a funny thing to say: if we were <em>literally</em> sticking with ECC forever it could only be because it\u2019s impossible to break <img src=\"https://delvingbitcoin.org/images/emoji/twitter/slight_smile.png?v=15\" title=\":slight_smile:\" class=\"emoji\" alt=\":slight_smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
   "post_number": 14,
   "post_type": 1,
-  "posts_count": 15,
+  "posts_count": 17,
   "updated_at": "2026-12-08T11:08:46.946Z",
   "reply_count": 0,
   "reply_to_post_number": 8,
   "quote_count": 1,
   "incoming_link_count": 4,
-  "reads": 24,
-  "readers_count": 23,
-  "score": 24.8,
+  "reads": 35,
+  "readers_count": 34,
+  "score": 57.0,
   "yours": false,
   "topic_id": 3288,
   "topic_slug": "separate-leaf-types-for-ecc-and-pqc-scripts",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"sipa, post:8, topic:3288\"]\nI believe the primary goal of our efforts here should be to take as many coins and users out of the equation of the \u201cfreeze or steal\u201d debate as possible, even if it can\u2019t be everyone.\n[/quote]\n\nI understand why you say that, but I don't believe that should be our primary goal. Our primary goal should be to preserve the ability of users to hold, and use, bitcoin without the risk of external actors taking it, against their will; that includes disabling it. The goal of getting coins into not-immediately-stealable outputs by incentivizing moving them is for sure a good goal, but to whatever extent it clashes with the former, it has to be sacrificed, in that case.\n\n[quote=\"sipa, post:8, topic:3288\"]\nAs for perception issues around (2) and (3) you highlight, that\u2019s certainly a concern, but I think it is inevitable. I want to make it clear that to me, this is probably the most crucial part of any PQC upgrade design. Without it, we\u2019re sticking with ECC forever. With expected disabling, it\u2019s a temporary assumption (for those that migrate).\n\nI think questions around the technical details, like P2MR or something else, separate leaves or using opcodes, even the existence of Tripwire or not, are all implementation details in this regard. The crucial point is that ECC disabling needs to be a built-in expectation, from day one.\n[/quote]\n\n> Without it, we\u2019re sticking with ECC forever.\n\nI disagree. And in particular, it makes me think that, paradoxically, tripwire-*only* might be the best choice, even though I'm in the (huge) camp of people that want to point out that an adversary won't trigger it. The problem is *discretion* (as @tidwell argued above I think) and a tripwire, weak as it is, does not have that issue. You said \"This gives trigger power to any cooperative CRQC.\" but I think that's just semantics. The philosophy of bitcoin has always been \"replace trust with cryptographic verification\" and this aligns with that philosophy; it's mathematical/computational fact, it's objective.\n\n Yes I know nobody wants the disabling to require an attack already to be possible, but it does have that advantage. I am going to weakly call back to my 192 bit canary suggestion from earlier, even though I conceded at the time that it isn't worth it, I might change my mind!\n\nAlso, in a way, it's a funny thing to say: if we were *literally* sticking with ECC forever it could only be because it's impossible to break :)",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 2
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,20 @@
   "excerpt": "I understand why you say that, but I don\u2019t believe that should be our primary goal. Our primary goal should be to preserve the ability of users to hold, and use, bitcoin without the risk of external actors taking it, against their will; that includes disabling it. The goal of getting coins into not&hellip;",
   "truncated": true,
   "post_url": "/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/14",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    },
+    {
+      "id": "clap",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

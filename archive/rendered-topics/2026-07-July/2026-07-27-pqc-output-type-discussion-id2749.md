@@ -2052,3 +2052,25 @@ I'm happy to help wherever I can. I'm working on wallet tooling and on boundarie
 
 -------------------------
 
+AntoineP | 2026-12-08 17:19:30 UTC | #50
+
+Hey @conduition. TL;DR: yes. Longer form below.
+
+The idea of a risk mitigation output type (whether P2TRv2 or P2MR) combining a less convenient but conservatively secure spending path with a secp256k1 path that may later be disabled is particularly compelling when such disabling is a distant and uncertain prospect.
+
+That's because the whole point of a migration strategy should be to upgrade *Bitcoin's* security assumptions. Providing an option to users to move their coins to safety is an important mean to that end, but mistaking it for the end itself misses the forest for the trees: it leaves the broader issue of confidence in the system unaddressed.
+
+However, by design, and i would argue it's the entire value proposition of Bitcoin, users do not have to take periodic action to maintain the security of their coins. And many take advantage of that property today. Therefore just disabling EC for existing outputs would ruin the very confidence in the system you are trying to salvage, and any migration requiring action from existing coin holders can be expected to take considerable time and must begin well before the threat materializes.
+
+So, to mitigate the risks of the emergence of a CRQC, P2TRv2/P2MR with a narrow EC disabling was appropriate (read: the least bad option). People would opt in to the eventual disabling semantics, the threat was still uncertain, and presumably distant (and if it wasn't we were cooked anyways).
+
+However, in light of a possible classical weakening of secp256k1, a scenario we must now account for, it would be reckless to base the transition on 256-bit elliptic curves (whether through P2TRv2 or P2MR). Rushing a narrowly scoped EC disabling would create chaos without achieving its intended purpose: in some of the scenarios we must prepare for, there would be no realistic prospect of widespread adoption of the new output type before disabling became necessary. It would also send an extremely confusing message to users.
+
+Therefore, in light of recent claims, i think a migration output type needs to:
+1. Cover full migration against a possible short-term breakthrough;
+2. Still permit a transition to a fully conservative yet inconvenient cryptosystem.
+
+That is what we proposed in https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338.
+
+-------------------------
+

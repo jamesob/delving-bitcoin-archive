@@ -509,3 +509,376 @@ Finally, it may be worth exploring whether SHRINCS and the new curve should also
 
 -------------------------
 
+ZmnSCPxj | 2026-12-08 16:01:57 UTC | #38
+
+[quote="Polyomino, post:18, topic:3338"]
+Why is this desirable? Would it be better to segregate the blast radius of a SHA256 break from a signature break? In this case if SHA256 breaks both the UTXO set and the chain are compromised whereas if their security comes from different assumptions, then one can be used as the basis to carry forward, be it PoW change or a signature algo update.
+[/quote]
+
+The significant security dependence on SHA256 is ***NOT*** the PoW, the significant security dependency is on the Merkle tree that commits to transactions.  If SHA256 is broken, ***HISTORICAL TRANSACTIONS CANNOT BE TRUSTED***, new nodes cannot be safely spun up (because they can be fed a different history from genesis with the same hashes as the block header hash), we would need to re-hash the entire history from genesis with a different algorithm and fix the non-SHA256-hash of historical blocks as "true" by fiat --- a bunch of node operators gather and say "this is the historical data that was in my node, this is the hash of it in BLAKE3 / SHA3 / MD5" and we would write those down as part of consensus and upgrade to code that includes those hardcoded hashes of the entire history.
+
+Proof-of-work is the least security dependency on SHA256 that Bitcoin has.  Merkle trees and txids are far worse breaks as the entire history is effectively rewriteable in a SHA256 break, meaning Bitcoin disappears completely as a technology.
+
+-------------------------
+
+ZmnSCPxj | 2026-12-08 16:26:59 UTC | #39
+
+[quote="roasbeef, post:7, topic:3338"]
+May be jumping ahead a bit, but have y’all started to work through some of the details here caused by the slightly awkward order size of P-521? Perhaps it’s as simple as inserting SHAKE256 (reducing as needed) where applicable to obtain arbitrary output lengths for our uses?
+[/quote]
+
+I believe this should be secure; essentially you would be doing SHAKE256 x3 and then truncating the 768-bit output to 512 bits, right?
+
+Not sure if relevant, the Keccak authors are [proposing a new usage of the Keccak construction with Merkle-tree-like constructions](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf) (? as I understand it. I am not a real cryptographer) on the input data, which allows for potential SIMD parallelism.  Of course, we are likely going to be hashing tiny transactions (just a few blocks of Keccak input, like, 4? 5?) so not sure how much of a benefit that would be.
+
+-------------------------
+
+ismaelsadeeq | 2026-12-08 17:25:59 UTC | #40
+
+[quote="AntoineP, post:1, topic:3338"]
+P-521 is the largest standardized prime-field elliptic curve. Using a standardized curve reduces migration friction, which is critical to its success. [Recent discoveries](https://www.anthropic.com/research/ecdsa-curve-origins) revealed the origins of the curve’s parameters, making it exceedingly unlikely they were chosen with intentional weaknesses.
+[/quote]
+
+We haven’t seen the concrete details of the exact `secp256k1` weakness yet, But I agree the threat should be taken seriously because I doubt this organization will put there reputation at risk by lying.
+
+Rather than adding another elliptic curve and baking a classical-only path + tripwire into the new output type, why not kill two birds with one stone and wholeheartedly migrate to PQ? It’s sad to lose the nice properties of single elliptic curves sig, but trying to preserve standalone ECC elegance inside a PQ upgrade is what pulls in most of this convo.
+
+P2MR with pure SHRINCS and/or a `secp256k1` + SHRINCS hybrid (e.g. using a Bird-of-Prey-2 combiner for additive security), and then using additional leaf versions for future schemes (e.g. an isogeny scheme) once they mature may be better?
+![p2mr_hybrid_proposal|690x484](upload://jTlSFm5AnZtOciRaLllvMd47f1z.png)
+borrowing from your image.
+
+-------------------------
+
+AdamISZ | 2026-12-08 17:10:17 UTC | #41
+
+[quote="ismaelsadeeq, post:40, topic:3338"]
+We haven’t seen the concrete details of the exact `secp256k1` weakness yet, But I agree the threat seriously should be taken seriously because I doubt this organization will put there reputation at risk by lying.
+[/quote]
+
+The threat model isn't, for me, mostly, connected with entities lying (though sure, that's possible). It's other things: balancing what you gain by keeping a secp256k1 which isn't broken [1] vs what you gain by using another primitive, if it is; and secondarily, as you mention we don't know what weakness is being referred to and therefore have no concept of how serious it is *in Bitcoin's context* - see e.g. harvest-now-decrypt-later, DH vs DLP etc. etc.
+
+"Take it seriously" therefore I think should mean hedge, rather than "assume it is genuinely broken" - which argues for including it in the tree that's constructed to allow people to hedge. Unless we get new information about a concrete attack, or a proof of its existence, in which case you stop using it [2].
+
+[1] in which we have to weigh the fact that secp256k1+sha256 has survived a trillion dollar bounty; and these are bearer assets unlike other primitives defending things which are not bearer assets of anything like that magnitude.
+
+[2] To make explicit something in my head (others may have already covered this): if there's a secp256k1 leaf, what you don't want is current-standard usage with shared xpubs, since if there's a break the adversary gets all keys. If instead you never expose xpubs (hardened derivation or independent keys), and never reuse keys then if you ever need to stop using secp256k1, you just stop. The hash protects your future key usages.
+
+-------------------------
+
+conduition | 2026-12-08 17:44:49 UTC | #42
+
+Overall i agree with the spirit of the proposal. Though it seems like others in this thread disagree largely on two points:
+
+- Tripwire
+- Adding a new elliptic curve but not secp256k1
+
+I would like to make a few inline comments.
+
+
+
+[quote="jamesob, post:6, topic:3338"]
+I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.
+[/quote]
+
+[quote="cmd, post:11, topic:3338"]
+There’s no proof secp256k1 has been compromised. Why exclude it? Why replace it with a completely different type of curve? One that may have the same undisclosed vulnerabilities of P-256?
+[/quote]
+
+[quote="rijndael, post:16, topic:3338"]
+I’m also a +1 on “this should support secp256k1”. I would like to be able to add a post-quantum hedge without needing to also buy into a new curve.
+[/quote]
+
+[quote="joostjager, post:24, topic:3338"]
+This thread alone suggests there’s a group of users who will only migrate if they can keep secp256k1 alongside SHRINCS. Wouldn’t leaving that path out mean more coins stay unprotected, working against the goal of taking as many coins as possible out of the steal-or-freeze question?
+[/quote]
+
+[quote="darioAnongba, post:25, topic:3338"]
+Also, a bit out of context but relevant, dropping `secp256k1` entirely overlooks something outside pure technicality, `secp256k1` carries real value for a huge part of the Bitcoin community. Satoshi chose it specifically, the reason why he did is lost but dropping it will understandably make many users uncomfortable.
+[/quote]
+
+[quote="reardencode, post:37, topic:3338"]
+Dropping secp256k1 entirely from the new output type is likely to slow migration substantially. This is especially problematic to me at this specific moment as we have no evidence of any actual weakening of secp256k1’s security assumptions, only vagueposts. If secp256k1 was already known broken for practical bitcoin UTXO sizes it’d at least be worth considering omitting (although I’d still probably include it). Existing wallets, hardware, and custodial systems already speak it fluently; forcing everyone onto a new curve at the same time they adopt a new output type and a new hash-based signature scheme multiplies the coordination cost. Keeping an opt-in secp256k1 leaf would let users migrate incrementally while still enabling a SHRINCS backup.
+[/quote]
+
+Redeploying secp256k1 is not a responsible way to react to a potential break in secp256k1. I'm not saying that has happened yet - we just don't have enough information today. But if it _has_ happened, (and i believe that is the incident which the @AntoineP's proposed plan is meant to prepare for), we need to start work on a migration path _now,_ so that we have something ready when the attacks are eventually made public as they surely will (if they exist). 
+
+I empathize with the comfort and familiarity and warm fuzzies we all feel with our favorite curve and its well-vetted crypto library. But consider how you would feel if, tomorrow, anthropic publishes a $2^{64}$ work attack on 256-bit ECC. I bet you'd change your tune. If that happens we need to _already have a migration path deployed._ We can't afford to be impassive here. Feelings be damned - this plan is designed to provide a safe migration destination in case secp256k1 is broken, so by definition it can't include secp256k1.
+
+We were **enormously lucky** that we are being given advance warning of an attack, even if that attack turns out to be a mirage. 
+
+[quote="benthecarman, post:9, topic:3338"]
+Also the trip wire seems “overcooked” for this? Disabling ECC for just this doesn’t really change much for how much bitcoin can be stolen and regardless, wallets should be using both key forms so they can react.
+[/quote]
+
+[quote="cmd, post:11, topic:3338"]
+Also, who is going to pay to break a NUMS key when it doesn’t hold any money to begin with?
+[/quote]
+
+Tripwire is not meant to prevent theft - it is meant as a 'sword of damocles' which provably threatens anyone who might think they could rely solely on ECC for spending. The idea is to demonstrate conclusively that the pure ECC spending path _will_ be disabled eventually, so you better damn well have a PQ leaf available for when that happens.
+
+Without Tripwire, any future EC disabling softfork could be labeled as confiscatory, so if you can agree that we may someday need to disable ECC in the new output type, you should also want tripwire on it to make that practically possible in future consensus debates. 
+
+[quote="cmd, post:11, topic:3338"]
+I don’t think we need tripwires or a hybrid construction of signature schemes. If someone really wants this, they can write it as a spending script.
+[/quote]
+
+
+See https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/ to understand why this would be a bad idea. TLDR: if hybrid scripts were possible, disabling EC would be confiscatory.
+
+[quote="Specter1, post:12, topic:3338"]
+Questions: what is the rationale for disallowing secp256k1 in hybrid leaves? Is there a failure mode where SHRINCS + P-521 is meaningfully safer (for example a joint failure of SHRINCS and 256-bit curves)? Would the authors consider a third leaf type, SHRINCS + secp256k1, next to the existing two? The tripwire semantics would not change, since the hybrid leaf is not the one that gets disabled.
+[/quote]
+
+If secp256k1 is indeed broken classically (unproven so far but claimed), then it would add no meaningful security in a hybrid construction. Deploying a secp256k1+SHRINCS hybrid _after_ a severe secp256k1 break is proven would be security theatre and would add unnecessary complexity. A larger and still well-studied curve is a more appropriate response, but again we need more information before we can decide to deploy anything.
+
+The failure mode covered by P521 + SHRINCS would primarily be to handle state reuse or other implementation failure in SHRINCS, in a world where 256-bit curves are broken classically (as is claimed by NSA). 
+
+[quote="Jane, post:13, topic:3338"]
+Suppose secp256k1 is vulnerable to attack: then simply provide an opt-in upgrade path for users to migrate to a PQ solution. If they want their coins secured they will upgrade, if not then they choose to be willfully at risk of losing their sats.
+[/quote]
+
+[quote="ismaelsadeeq, post:40, topic:3338"]
+Rather than adding another elliptic curve and baking a classical-only path + tripwire into the new output type, why not kill two birds with one stone and wholeheartedly migrate to PQ? It’s sad to lose the nice properties of single elliptic curves sig, but trying to preserve standalone ECC elegance inside a PQ upgrade is what pulls in most of this convo.
+[/quote]
+
+I would be in favor of such a design, but it sounds like many would prefer to have their favorite curve (secp256k1) even if it is proven vulnerable. P521 seems like a decent compromise to me (same basic prime-order structure, cofactor 1, transparent parameters, etc).
+
+[quote="Chris_Stewart_5, post:14, topic:3338"]
+My understanding of why we aren’t preserving the taproot tweaking structure in [BIP341](https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0341.mediawiki#constructing-and-spending-taproot-outputs). SHRINCS seems to support [tweaking](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md#tweakable-hash-functions).
+[/quote]
+
+The kind of "tweaking" you are thinking of is called _rerandomization,_ and it is not possible with a hash-based signature scheme. Tweakable hash functions are an abstraction used for proving security - not relevant here. 
+
+[quote="rijndael, post:16, topic:3338"]
+how much independent cryptanalysis has SHRINCS seen so far? the SPHINCS family has had a decade+ of scrutiny, and along the way people found attacks that called into question the claimed security of some earlier parameter sets. SHRINCS is built from well-understood *parts*, but there’s some novelty in how they fit together.
+[/quote]
+
+If you would like to help review, the security proof is here: https://github.com/SHRINCS/Security-Analysis
+
+I'm sure @MikKud would appreciate the additional eyes :slight_smile: we are also considering working on a formal proof in the random oracle model but haven't gotten around to that yet. If you doubt the security of the 'homebrewed' parts - the stateful FXMSS part, mostly - you can always just stick to the stateless path, which is stock SLH-DSA with a few parameters tweaked. 
+
+[quote="rijndael, post:16, topic:3338"]
+on the HSM point, is there a shipping HSM that can sign for the stateless path today? SHRINCS uses a parameter set outside the ones in FIPS 205. if the API lets you pick a parameter set from an enum, what do you pass it? i buy that vendors can reuse a lot of their implementation, but “allowing post-quantum HSMs to sign Bitcoin transactions” reads to me like that works today.
+[/quote]
+
+This is correct: HSMs and other implementations of SLH-DSA would need to support a custom parameter set to sign stateless SHRINCS. We were planning to do some research and contact hardware vendors to determine how plausible this would be, but then the NSA announcement happened :melting_face: 
+
+[quote="Polyomino, post:18, topic:3338"]
+Why is this desirable? Would it be better to segregate the blast radius of a SHA256 break from a signature break? In this case if SHA256 breaks both the UTXO set and the chain are compromised whereas if their security comes from different assumptions, then one can be used as the basis to carry forward, be it PoW change or a signature algo update.
+[/quote]
+
+At the time, the primary reasoning was that output types themselves depend on SHA256 security already. Case in point: P2TR and P2MR both use a merkle tree over SHA256 script leaf nodes. If SHA256 collision resistance - or worse, preimage-resistance - were broken, then all security for these output types is gone. We didn't want to also couple SHRINCS to some new SHA3-based output type, which was, at the time, non-existent. 
+
+There are other reasons for choosing SHA2 as well: Better and easier hardware acceleration means we get an order of magnitude speedup for signing and verification compared to SHA3 in software. 
+
+[quote="reardencode, post:37, topic:3338"]
+The Tripwire mechanism is particularly hard for me to swallow. It gives a well-resourced attacker (or a future soft-fork coalition) the ability to permanently disable spending paths that may remain perfectly suitable for smaller holders, imposing unnecessary costs on those users forever more.
+[/quote]
+
+A future soft-fork coalition can always confiscate funds from anyone, at any time. If the rest of the network is against you, they can burn any coin. Not relevant IMO.
+
+As for a "well-resourced attacker", it is possible to make tripwire harder to activate, by rotating the target every N blocks and requiring the adversary to break the most recent one. The [Tripwire draft i dropped on the mailing list](https://groups.google.com/g/bitcoindev/c/o0fF8tYMU8c) gives a rationale section for why i felt this is not necessary, but it could be rewritten to take this approach instead. If anyone can provably break a NUMS point with only one block of warning, I'd hope we can all agree secp256k1 is dead in the water. Ideally we'd disable secp256k1 well before that happens.
+
+[quote="reardencode, post:37, topic:3338"]
+Finally, it may be worth exploring whether SHRINCS and the new curve should also be added as optional opcodes or key types inside existing tapscript 0xc0. Decoupling the signing-infrastructure migration from the output-script migration could reduce the migration time for some users materially.
+[/quote]
+
+We thought about this approach, but decided this was a bad idea as it would muddy the waters if someday the community decides to freeze/throttle 0xC0 as well. Better to keep all novel crypto on a completely new leaf version.
+
+-------------------------
+
+shinobi | 2026-12-08 17:51:28 UTC | #43
+
+[quote="AdamISZ, post:41, topic:3338"]
+\[2\] To make explicit something in my head (others may have already covered this): if there’s a secp256k1 leaf, what you don’t want is current-standard usage with shared xpubs, since if there’s a break the adversary gets all keys. If instead you never expose xpubs (hardened derivation or independent keys), and never reuse keys then if you ever need to stop using secp256k1, you just stop. The hash protects your future key usages.
+
+[/quote]
+
+Default Electrum protocol already works by design sharing only scripthashes with the Electrum server. So unless you are doing something inherently is interactive and necessitates sharing public keys, the entire wallet backend changes required to adapt to that threat model can be seamless and entirely invisible to the user.
+
+The only change in threat model I could see being argued for is malicious software, but that is only meaningfully a change in the case of a watch-only wallet, with any hot wallet that means private keys are accessible and you're already burned.
+
+-------------------------
+
+shinobi | 2026-12-08 17:50:47 UTC | #44
+
+[quote="conduition, post:42, topic:3338"]
+I empathize with the comfort and familiarity and warm fuzzies we all feel with our favorite curve and its well-vetted crypto library. But consider how you would feel if, tomorrow, anthropic publishes a $2^{64}$ 264 work attack on 256-bit ECC. I bet you’d change your tune. If that happens we need to *already have a migration path deployed.* We can’t afford to be impassive here. Feelings be damned - this plan is designed to provide a safe migration destination in case secp256k1 is broken, so by definition it can’t include secp256k1.
+
+[/quote]
+
+In the face of uncertainly, the conservative move is to include what could very well be perfectly fine. If it is found to be more severely broken later, the issue is addressable purely at the application layer by ceasing the use of a vulnerable ECC spendpath, and migrating to wallets constructed at the application layer to no longer include such script paths. 
+
+Nothing about the functionality forces users to include such an exposure vector in their own wallets, or precludes users from migrating to wallets that do not include them (with a safe escape hatch to use for such migration). 
+
+[quote="conduition, post:42, topic:3338"]
+Tripwire is not meant to prevent theft - it is meant as a ‘sword of damocles’ which provably threatens anyone who might think they could rely solely on ECC for spending. The idea is to demonstrate conclusively that the pure ECC spending path *will* be disabled eventually, so you better damn well have a PQ leaf available for when that happens.
+
+Without Tripwire, any future EC disabling softfork could be labeled as confiscatory, so if you can agree that we may someday need to disable ECC in the new output type, you should also want tripwire on it to make that practically possible in future consensus debates.
+
+[/quote]
+
+This can be solved entirely at the application layer by user choice in wallet construction, and the simple virtue of even migrating to and using this new output type demonstrates some degree of awareness and understanding of the fact that new vulnerabilities to the overall security model exists. Software that facilitates that, like it has to for Bitcoin use in general, can ensure that any gaps in that understanding are filled in and users decisions are made from an informed position. 
+
+To go even a step further, if your scripts being subjected to a tripwire (or any deactivation mechanism) is gated behind an opt-in mechanism where users have the option to not use that mechanism, and retain ECC functionality regardless of what happens, then the entire contention and confiscatory debate around the tripwire is entirely resolved. 
+
+Users who constructed wallets with opcodes or script leaf versions that explicitly opted into tripwire, with the option existing to to use an opcode/script leaf verison that did not opt into tripwire, made a conscious and specific decision to do so. Users who did not make that choice are not affected in any way.
+
+-------------------------
+
+reardencode | 2026-12-08 17:52:41 UTC | #45
+
+@conduition your post seems to treat "broken" as a binary when that has essentially never been how a cryptographic primitive breaks. Instead they break progressively which means that there simply cannot ever be a binary "is broken" point at which we "should" disable it. Instead it will remain strong enough for some purposes (small vtxos in ark, for example) but not for others (large utxos in cold storage, for example) and the ever changing morass of hardware and software and market conditions will shift what it's viable in ways we cannot foresee. Given our lack of a crystal ball, the only path forward is to provide bitcoin participants with suitable primitives for a variety of possible futures and then let them each choose their own threat model-based security configuration.
+
+Let's actually do something productive with the activation energy provided by these vagueposters and move forward with a less controversial proposal that isn't predicated on assumptions about the future that we cannot defend.
+1) p2mr
+2) shrincs
+3) secp256k1
+4) a > 300-bit Koblitz or brainpool curve
+
+-------------------------
+
+AdamISZ | 2026-12-08 17:59:41 UTC | #46
+
+[quote="conduition, post:42, topic:3338"]
+Redeploying secp256k1 is not a responsible way to react to a potential break in secp256k1.
+[/quote]
+
+Disagree with this premise. It would only make sense if there was nothing unique about this curve. But there is, to repeat myself:
+
+[quote="AdamISZ, post:41, topic:3338"]
+\[1\] in which we have to weigh the fact that secp256k1+sha256 has survived a trillion dollar bounty; and these are bearer assets unlike other primitives defending things which are not bearer assets of anything like that magnitude.
+[/quote]
+
+combined with the keyword in your description **potential** - it does in fact make sense to consider redeploying secp256k1 in response to a potential break of secp256k1.
+
+-------------------------
+
+darioAnongba | 2026-12-08 18:06:48 UTC | #47
+
+[quote]
+this plan is designed to provide a safe migration destination in case secp256k1 is broken, so by definition it can't include secp256k1.
+
+[/quote]
+
+I don't think that follows. Even if secp256k1 were broken tomorrow, a P2MR output containing a secp256k1 leaf alongside a SHRINCS leaf is *still* a safe migration destination, because the SHRINCS fallback is already committed in the Merkle root. If a real break is ever published, users simply stop spending via secp256k1 and exit through SHRINCS.
+
+IMO the proposal feels like it is mixing two different premises:
+
+* If the premise is a long-term post-quantum upgrade, then maximizing voluntary migration into a P2MR + SHRINCS output today is what matters and dropping secp256k1 creates unnecessary friction over unverified rumors.
+* If the premise is that secp256k1 is already broken (with current computers), then adding P-521 and a Tripwire still only hedges an unproved assumption (that 256-bit curves are broken, P-521 is unaffected, and quantum isn't the threat). Under that premise, skipping a new ECC curve and Tripwire altogether and going straight to pure SHRINCS would be far cleaner.
+
+-------------------------
+
+Razor | 2026-12-08 18:27:12 UTC | #48
+
+This comment is referring to the P-521 vs secp256k1 issue.
+
+It's also possible that in the next year, Anthropic breaks P-521 before secp256k1, which would render the work towards P-521 null.
+
+[quote="AntoineP, post:1, topic:3338"]
+This rationale no longer holds in a scenario where secp256k1 security is weakened through classical cryptanalysis, which this proposal aims to address. The secp256k1 spending path could then need to be disabled shortly after its introduction, creating confusion, increasing the risk of errors, and complicating the ECC disabling process.
+
+[/quote]
+
+[quote="conduition, post:42, topic:3338"]
+If secp256k1 is indeed broken classically (unproven so far but claimed), then it would add no meaningful security in a hybrid construction. Deploying a secp256k1+SHRINCS hybrid *after* a severe secp256k1 break is proven would be security theatre and would add unnecessary complexity. A larger and still well-studied curve is a more appropriate response, but again we need more information before we can decide to deploy anything.
+
+[/quote]
+
+The underlying idea here is that secp256k1 is assumed to be less secure than P-521. If we believe this, this proposal makes sense. But I think that the proposal should explicitly mention this, leaving no room for ambiguity. Then, the debate will shift towards whether that premise is true or not.
+
+-------------------------
+
+Specter1 | 2026-12-08 18:44:47 UTC | #49
+
+> Redeploying secp256k1 is not a responsible way to react to a potential break in secp256k1. I’m not saying that has happened yet - we just don’t have enough information today. But if it *has* happened, (and i believe that is the incident which the @AntoineP’s proposed plan is meant to prepare for), we need to start work on a migration path *now,* so that we have something ready when the attacks are eventually made public as they surely will (if they exist).
+
+I agree the migration destination should be ready before anything is public, but I don't think that conflicts with keeping secp256k1. Any P2MR tree that includes a SHRINCS leaf is already a safe destination, even if it also has a secp256k1 leaf: if a break is published, users stop spending through secp256k1 and exit through SHRINCS, as long as they move before an attacker does, with no further soft fork. And since every such tree has a PQC leaf, disabling the secp256k1 leaf later wouldn't be confiscatory.
+
+Until there is evidence, secp256k1 remains the most battle-tested curve we have. Wallets could keep it out of the defaults: SHRINCS + P-521 for larger amounts and P-521 for everyday spending would be the standard setup, with secp256k1 available as an advanced setting, either standalone or combined with SHRINCS for those who want a PQ hedge without adopting a new curve. Anyone using it would have to opt in deliberately, knowing the risk, so if something goes wrong it's a choice they made, not one the protocol made for them. Keeping it costs nothing if unused, while adding it back later would take another soft fork. And giving people that choice lowers the odds of a divisive debate, which matters for a soft fork that needs broad agreement.
+
+-------------------------
+
+zkchesterton | 2026-12-08 18:44:57 UTC | #50
+
+I'm not sure whether this is meant to be deferred to a separate proposal, but my biggest question after reading is what the plan is regarding blockspace capacity, given both the larger hash-based signatures and the practicalities of a mass migration to the new output type.
+
+**Steady-state throughput.** Under today's witness discount, a 1-in-2-out spend from the new output type costs roughly:
+
+| Spend | \~vB | vs P2TR key path |
+|----|----|----|
+| P2TR key path | 154 | 1× |
+| SHRINCS stateful (548 B) | \~290 | \~1.9× |
+| SHRINCS stateless (5,777 B) | \~1,600 | \~10× |
+
+Without usage data it's hard to know the stateful/stateless split, but the effective cost scales linearly with it: even 10% stateless spends puts the average at \~2.8×. Curious how you're thinking about this.
+
+**Migration.** With \~170M UTXOs at \~80–134 vB each, moving everything takes roughly 3–5 months of *completely full* blocks at the current weight limit. With normal traffic competing for space, it's probably closer to 6–10 months. Considering we are all updating our priors on the rate at which attacks are able to be discovered and improved this seems a worrying amount of time to allow for SOTA to achieve in-flight attacks on migrating coins. This is my primary concern and something I have seen the least amount of discussion about.
+
+-------------------------
+
+ZmnSCPxj | 2026-12-08 19:02:30 UTC | #51
+
+Gi
+[quote="zkchesterton, post:50, topic:3338"]
+my biggest question after reading is what the plan is regarding blockspace capacity, given both the larger hash-based signatures and the practicalities of a mass migration to the new output type.
+[/quote]
+
+Now that you have brought this up, this seems to be a bigger problem than what exact set of crypto primitives to include / not include. With-secp256k1 / without-secp256k1 seems like a bikeshed issue in comparison.
+
+I believe the post-SegWit paradigm is that the weight factor should be proportional to the overall cost of running the node. This is the justification for the witness discount: a transaction output is more expensive as each one needs to be stored, for an unknown amount of time, in the UTXO database, whereas a witness is something that will actively allow us to remove an entry in the UTXO database.  UTXO database is much more expensive than full archival: full archival indexes 1-Mb ~ 4-Mb blocks per block hash, while UTXO database indexes <64 byte transaction outputs per txo entry.
+
+Given this, I want to know: how CPU-heavy is a (optimized by sipa-level engineer) SHRINCS signature validation compared to `libsecp256k1`?  If SHRINCS signature validation is much lighter, we can justify giving it a bigger witness discount.  Note that other factors remain at play: network and long-term archival nodes still need the raw number of bytes.
+
+This implies additional dev work to repeat the SegWit trick of changing the wire protocol AGAIN to hide a new witness block from non-upgraded peers.
+
+-----------
+
+Other than the above, I think ***THE MOST IMPORTANT PART IS THAT WE NEED TO KEEP BITCOIN UNIFIED***.  The biggest L possible here is that Antrophic is just throwing shade at ECC to justify continued investment, only for us to overreact by shattering Bitcoin into multiple little incompatible Bitcoins with different sets of cryptographic primitives because we cannot agree on how to fix a nonthingburger.
+
+I think the biggest problem is that deletionists and inclusionists cannot ever agree, and the deletionists will win by default because less is easier to implement.
+
+-------------------------
+
+hoppsann | 2026-12-08 19:16:26 UTC | #52
+
+A question about the new output type's own hash, apart from the secp256k1 debate. I'm a developer, not a cryptographer, and have used AI in an attempt not to miss the blatantly obvious.
+
+[quote="conduition, post:42, topic:3338"]
+If SHA256 collision resistance - or worse, preimage-resistance - were broken, then all security for these output types is gone. We didn't want to also couple SHRINCS to some new SHA3-based output type, which was, at the time, non-existent.
+
+[/quote]
+
+Now a new output type is being designed. Could its Merkle tree, every hash from leaf to root, combine two unrelated hash families at the same size, e.g. SHA-256 xor SHA3-256, or `H(SHA-256(x) || SHA3-256(x))`, as a hedge in case SHA-256 (or SHA-3) is broken?
+
+Why the tree matters most: its root is the one piece of cryptography fixed when a coin is created. After a break, history could be re-hashed from a chosen height: painful, as #38 describes, but nodes hold the data. A sighash or signature scheme can be replaced by a fork. But for coins on an address never spent from, nodes hold only the root: with feasible SHA-256 preimages anyone could present a matching script, and no fork could tell the owner apart. If the root holds, scripts and keys stay hidden, and a fork has something to rescue with.
+
+This is not SHA-3 inside the signature ([shrincs-bip #18](https://github.com/SHRINCS/shrincs-bip/issues/18)): SHRINCS keeps SHA-256 and its hardware speed. The tree adds a handful of hash calls per spend and no extra bytes. Core already carries SHA3-256 (for Tor addresses), and #7 floats SHAKE256 for P-521.
+
+The same reasoning is behind the design's own curve choices: "Once relied upon, it is very hard to remove security assumptions from Bitcoin."
+
+Using a combined hash looks nearly free and very unlikely to be worse than SHA-256 alone.
+
+-------------------------
+
+EthanHeilman | 2026-12-08 19:33:33 UTC | #53
+
+[quote="zkchesterton, post:50, topic:3338"]
+**Migration.** With \~170M UTXOs at \~80–134 vB each, moving everything takes roughly 3–5 months of *completely full* blocks at the current weight limit. With normal traffic competing for space, it’s probably closer to 6–10 months.
+
+[/quote]
+
+Thanks for this analysis. An important caveat is that not every UTXOs has meaningful amounts of Bitcoin. If we exclude these values, as many of them are likely to be small enough to not cover the high fees.
+
+\~90% of UTXOs contain less than 0.01 BTC ([Bitcoin UTXO Values Are Heavy-Tailed
+but Not Power-Law Distributed](https://arxiv.org/html/2609.35395v1), 2025)
+
+"49.1% of all UTXOs contain less than 1000 satoshis" ([mempool research, archived 2026](https://web.archive.org/web/20260613034052/https://research.mempool.space/utxo-set-report/))
+
+So it should have at least half as long as your estimate, since it is unlikely people are moving 1000 satoshi UTXOs and even if they do want to move them, it is unlikely an attacker will steal them in the next 6 months. 
+
+There are also all the lost and unspendable UTXOs. Using your numbers for vBytes, it is on the order of one to two months. Unclear how that works with other traffic patterns.
+
+-------------------------
+

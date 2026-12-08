@@ -7,15 +7,15 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"sipa\" data-post=\"1\" data-topic=\"3288\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/sipa/48/1100_2.png\" class=\"avatar\"> sipa:</div>\n<blockquote>\n<ul>\n<li>\n<ol start=\"2\">\n<li><strong>PQC-world.</strong> All opcodes decide based on the public key (e.g. through a prefix byte in the key) whether they are SHRINCS, or a SHRINCS+ECC hybrid.</li>\n</ol>\n</li>\n</ul>\n</blockquote>\n</aside>\n<p>This would not support schemes like \u201ck/n ECC + 1/n PQ\u201d which would remain secure against both an external attacker that breaks ECC (they can\u2019t solve 1/n PQ), and against a sub-k group of signers who don\u2019t gain access to an ECC break even after though such a thing is available.</p>\n<p>Ref: <a href=\"https://x.com/phyrooo/status/2129880042876375105\" class=\"inline-onebox\">phyrooo on X: \"Here's a fun trick with ECC+PQC hybrid outputs. Have the ECC key be a multisig 3/5 and PQC be a hash-based key known to all the signers. Tx signs sighash with both. Until ECC is broken, you have PQC security with ECC multisig. Multisig becomes 1/5 after a participant can attack.\" / X</a></p>\n<p>You could support that behaviour with a similar design, something like:</p>\n<ul>\n<li>leaf version E: no post-quantum opcodes, subject to global tripwire disablement</li>\n<li>leaf version Q: \u201cCHECKSIG\u201d opcodes that support both ECC and PQ, and can be used arbitrarily. ECC operations are still validated after tripwire fires, but should be assumed to not provide much security. scripts that do not require a PQ checksig are allowed by consensus, though could perhaps be disabled via standardness, and should not be supported by a wallet (ie, scripts without OP_CHECKSIG_PQ should be automatically converted to leaf version E, eg).</li>\n</ul>",
   "post_number": 13,
   "post_type": 1,
-  "posts_count": 15,
+  "posts_count": 17,
   "updated_at": "2026-12-08T10:09:58.126Z",
   "reply_count": 1,
   "reply_to_post_number": null,
   "quote_count": 1,
   "incoming_link_count": 1,
-  "reads": 26,
-  "readers_count": 25,
-  "score": 30.2,
+  "reads": 35,
+  "readers_count": 34,
+  "score": 47.0,
   "yours": false,
   "topic_id": 3288,
   "topic_slug": "separate-leaf-types-for-ecc-and-pqc-scripts",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": true,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

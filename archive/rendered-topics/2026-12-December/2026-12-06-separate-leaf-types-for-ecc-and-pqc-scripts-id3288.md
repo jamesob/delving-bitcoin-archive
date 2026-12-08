@@ -453,3 +453,36 @@ I note that my toy scheme would work with those consensus restrictions.
 
 -------------------------
 
+niftynei | 2026-12-08 17:03:49 UTC | #16
+
+[quote="sipa, post:1, topic:3288"]
+Where everyone is expected to have at least one PQC world leaf for emergency purposes.
+
+[/quote]
+
+this is difficult to enforce succinctly with a merkle root address type. 
+
+I'd argue that including the ECC-only tripwire is unnecessary. If the PQC scheme is found to be broken before the ECC scheme, will we have a tripwire provided for the PQC side of things? Why include the ECC tripwire then? If someone chose to use this address type and isn't using the hybrid PQC-ECC scheme, I think it's fine if they experience a sudden loss (note that this is unlikely, due to hashing inherent in P2MR, it is more likely they get sniped in the mempool.)
+
+It would be worse, imo, for someone to discover that they:
+
+1) Migrated to the new address type, using a faulty implementation of the new scheme, which did not include any PQC leaves
+2) The tripwire got tripped
+3) Discovers much later that their funds are effectively burned
+
+The odds of user recovery are higher with a weakened or broken cryptography scheme than a completely disabled one.
+
+(fwiw, updating the ECC curve to a higher bit-count one makes another point I wanted to make (why include the ECC-only pathway at all) much more difficult, since it's not an apples-to-apples comparison of using P2PKH. it seems very reasonable for transactoors to want to use a higher security bit ECC, while avoiding using PQC.  But is that really a choice we should allow people to make, if they're taking the pains to transfer their funds to a 'safer' address type at all? What class of user is switching to a 'higher-security' address type, and only opting into the ECC version of that? One on a budget?)
+
+-------------------------
+
+AdamISZ | 2026-12-08 17:22:29 UTC | #17
+
+[quote="niftynei, post:16, topic:3288"]
+If the PQC scheme is found to be broken before the ECC scheme, will we have a tripwire provided for the PQC side of things? Why include the ECC tripwire then?
+[/quote]
+
+It's a good point to raise. My immediate reaction was "but random self-reducibility" and my clanker agreed with me :) Basic idea is if you trip a wire or kill a canary for a group like a prime order ECC group, you've demonstrated an ability which is guaranteed(? i think) to generalize. Not so simple with breaking a cryptographic hash's assumption. I think saying more about what's happening on that side (hash) is above my pay grade, I only know that it's more complicated.
+
+-------------------------
+
