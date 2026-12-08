@@ -7,7 +7,7 @@
   "cooked": "<p><a class=\"mention\" href=\"/u/conduition\">@conduition</a> your post seems to treat \u201cbroken\u201d as a binary when that has essentially never been how a cryptographic primitive breaks. Instead they break progressively which means that there simply cannot ever be a binary \u201cis broken\u201d point at which we \u201cshould\u201d disable it. Instead it will remain strong enough for some purposes (small vtxos in ark, for example) but not for others (large utxos in cold storage, for example) and the ever changing morass of hardware and software and market conditions will shift what it\u2019s viable in ways we cannot foresee. Given our lack of a crystal ball, the only path forward is to provide bitcoin participants with suitable primitives for a variety of possible futures and then let them each choose their own threat model-based security configuration.</p>\n<p>Let\u2019s actually do something productive with the activation energy provided by these vagueposters and move forward with a less controversial proposal that isn\u2019t predicated on assumptions about the future that we cannot defend.</p>\n<ol>\n<li>p2mr</li>\n<li>shrincs</li>\n<li>secp256k1</li>\n<li>a &gt; 300-bit Koblitz or brainpool curve</li>\n</ol>",
   "post_number": 45,
   "post_type": 1,
-  "posts_count": 54,
+  "posts_count": 55,
   "updated_at": "2026-12-08T17:52:41.124Z",
   "reply_count": 0,
   "reply_to_post_number": null,

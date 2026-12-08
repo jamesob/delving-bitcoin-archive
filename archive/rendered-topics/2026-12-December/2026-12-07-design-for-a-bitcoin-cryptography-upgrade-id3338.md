@@ -900,3 +900,18 @@ Edit: anyway... a chained SHA-2(SHA-3(x)) should be fine instead of an XOR of th
 
 -------------------------
 
+hoppsann | 2026-12-08 20:42:47 UTC | #55
+
+[quote="ZmnSCPxj, post:54, topic:3338"]
+a chained SHA-2(SHA-3(x)) should be fine instead of an XOR of their outputs. The big bug-a-boo is that the Merkle tree root in the block header hash is a SHA-2 hash.
+
+[/quote]
+
+Thanks, and agreed on both: the header's tree is the bigger dependency, and I'm not claiming SHA-2 is in trouble. This is only meant as a hedge.
+
+What makes the output's tree different is repair. If it ever came to it, history can be re-anchored as you describe in #38, because every node holds the data. For coins on an address never spent from, only the owner holds the scripts, so nobody else can re-hash that tree afterwards, and after a preimage break nothing is left to tell the owner from a thief. It is the one hash that has to be right when the coin is created, and it is being designed right now.
+
+On chaining: it covers preimages, which is the case above. A collision in the inner function carries straight through, though, so against collisions a chain is only as strong as its inner hash ([Giechaskiel, Cremers and Rasmussen, 2016](https://eprint.iacr.org/2016/167), section 4.2.1, for Bitcoin's own nested hashes). Side by side covers collisions as well: for XOR, [Hoch and Shamir, 2008](https://eprint.iacr.org/2008/075) show no generic attack below 2^(n/2) even when both compression functions are weak, and the known shortcut (Leurent and Wang, 2015) needs messages of about 2^55 blocks.
+
+-------------------------
+

@@ -7,7 +7,7 @@
   "cooked": "<p>Thank you for everyone\u2019s work on this proposal!</p>\n<aside class=\"quote no-group\" data-username=\"AntoineP\" data-post=\"1\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/antoinep/48/483_2.png\" class=\"avatar\"> AntoineP:</div>\n<blockquote>\n<p><strong>Why no secp256k1?</strong></p>\n<p>Several of us previously advocated a post-quantum migration output type that retained a secp256k1 spending path, to be disabled if and when the CRQC threat materialized.</p>\n<p>The rationale was to ease migration by allowing users to preserve their existing ECC-based workflows with a static SHRINCS key as backup. Disabling ECC-only spending paths within the new output type was considered a distant and uncertain prospect. This approach also rested on the premise of widespread adoption of the migration output type.</p>\n</blockquote>\n</aside>\n<p>Few things I am inclined to reframe here:</p>\n<ul>\n<li>rationale for keeping secp256k1 is less about ease of migration and more about additive security with a curve we know and trust</li>\n<li>disabling ECC-only spending paths within the new output type <strong>IS STILL</strong> considered a distant and uncertain prospect</li>\n<li>widespread adoption is something this entire proposal requires to minimize damage in the event of PQC and not including secp256k1 will only hurt adoption</li>\n</ul>",
   "post_number": 35,
   "post_type": 1,
-  "posts_count": 54,
+  "posts_count": 55,
   "updated_at": "2026-12-08T15:33:55.975Z",
   "reply_count": 0,
   "reply_to_post_number": null,

@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\">\n<blockquote>\n<p>this plan is designed to provide a safe migration destination in case secp256k1 is broken, so by definition it can\u2019t include secp256k1.</p>\n</blockquote>\n</aside>\n<p>I don\u2019t think that follows. Even if secp256k1 were broken tomorrow, a P2MR output containing a secp256k1 leaf alongside a SHRINCS leaf is <em>still</em> a safe migration destination, because the SHRINCS fallback is already committed in the Merkle root. If a real break is ever published, users simply stop spending via secp256k1 and exit through SHRINCS.</p>\n<p>IMO the proposal feels like it is mixing two different premises:</p>\n<ul>\n<li>If the premise is a long-term post-quantum upgrade, then maximizing voluntary migration into a P2MR + SHRINCS output today is what matters and dropping secp256k1 creates unnecessary friction over unverified rumors.</li>\n<li>If the premise is that secp256k1 is already broken (with current computers), then adding P-521 and a Tripwire still only hedges an unproved assumption (that 256-bit curves are broken, P-521 is unaffected, and quantum isn\u2019t the threat). Under that premise, skipping a new ECC curve and Tripwire altogether and going straight to pure SHRINCS would be far cleaner.</li>\n</ul>",
   "post_number": 47,
   "post_type": 1,
-  "posts_count": 54,
+  "posts_count": 55,
   "updated_at": "2026-12-08T18:06:48.154Z",
   "reply_count": 0,
   "reply_to_post_number": 42,
