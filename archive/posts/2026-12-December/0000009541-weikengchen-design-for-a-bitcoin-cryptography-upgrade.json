@@ -7,7 +7,7 @@
   "cooked": "<p>I feel that for multiple devices holding the same key, the best approach to avoid nonce reuse for FXMSS seems to be simply creating a P2MR with multiple PQC leaves where each device uses one exact PQC leaf and does not allow more than one device to share a leaf.</p>\n<p>I think this is covered by the current design, but it can be a recommended way of using it.</p>",
   "post_number": 15,
   "post_type": 1,
-  "posts_count": 33,
+  "posts_count": 34,
   "updated_at": "2026-12-08T03:42:46.753Z",
   "reply_count": 0,
   "reply_to_post_number": null,

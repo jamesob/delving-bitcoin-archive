@@ -455,3 +455,13 @@ How is this better than P2MR with OP_CAT enabled in its leaves? We won't have in
 
 -------------------------
 
+weikengchen | 2026-12-08 15:15:49 UTC | #34
+
+From the post so far, I think the question is whether to add secp256k1 as an option. I feel that this has a lot to do with the Anthropic result---if secp256k1 would be impacted similarly (aka only 80 bits security), then maybe keeping it longer isn't worthy. But if the secret result is another galactic algorithm that seems theoretical, then maybe we would draw another conclusion. 
+
+Note that this proposal can also be simplified into:
+- P2MR, aka Taproot without the key path, pure Merkle tree
+- an opcode for "OP_IS_SECP256K1_BROKEN" and "OP_IS_P521_BROKEN"
+
+-------------------------
+

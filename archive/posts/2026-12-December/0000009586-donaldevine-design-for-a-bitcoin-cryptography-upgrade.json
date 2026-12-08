@@ -7,7 +7,7 @@
   "cooked": "<p>I support the overall direction - it deals with the current worries (which I think are a bit overblown, to be honest), but it also looks like something that will hold up long term.</p>\n<p>I agree with skipping lattice-based schemes - they are still fairly new - and locking in parameters for them on a rushed timeline feels like taking on a new risk to solve an old one. Hash-based signatures are bigger, but they\u2019re well understood.</p>\n<p>I also think going with P-521 over secp256k1 is the right call. If secp256k1 really is getting weaker, the worst thing you could do is ship a secp256k1 path and then have to turn it off soon after activation. That would be a real headache for users and wallet devs alike.</p>",
   "post_number": 28,
   "post_type": 1,
-  "posts_count": 33,
+  "posts_count": 34,
   "updated_at": "2026-12-08T12:08:28.374Z",
   "reply_count": 0,
   "reply_to_post_number": null,
