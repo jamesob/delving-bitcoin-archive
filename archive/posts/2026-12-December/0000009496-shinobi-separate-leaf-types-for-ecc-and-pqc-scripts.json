@@ -7,15 +7,15 @@
   "cooked": "<p>This entire contention could be sidestepped by implementing new ECC opcodes that simply alias the exact behavior of the existing ones. The aliased duplicates could be encumbered by a Tripwire, or disabled in a future softfork, leaving the original ECC opcodes untouched. This could push the entire decision of subjection to Tripwire to the application layer, make that exposure entirely opt-in, and resolve any disagreements over this issue.</p>\n<p>Users/applications that wish to have ECC continue functioning regardless of the eventual outcome with security can do so (and I think its foolish given both the lack of any details as to the computational cost of the currently claimed security break, or the economic realities of any future quantum computer, to discount a reality where ECC does break but is perfectly crypto-economically secure below some value threshold), and those who wish to have the security of a global killswitch can use the aliased opcodes.</p>\n<p>Simply by virtue of having to make a choice at all is in my opinion a <em>very</em> strong guarantee that regardless of what choice a user makes, it will be an informed one where they are equipped to structure their wallet and their behavior in sharing public key data to keep their funds safe.</p>",
   "post_number": 9,
   "post_type": 1,
-  "posts_count": 9,
+  "posts_count": 11,
   "updated_at": "2026-12-07T18:57:52.999Z",
   "reply_count": 0,
   "reply_to_post_number": 7,
   "quote_count": 0,
-  "incoming_link_count": 1,
-  "reads": 16,
-  "readers_count": 15,
-  "score": 8.2,
+  "incoming_link_count": 2,
+  "reads": 33,
+  "readers_count": 32,
+  "score": 46.4,
   "yours": false,
   "topic_id": 3288,
   "topic_slug": "separate-leaf-types-for-ecc-and-pqc-scripts",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "This entire contention could be sidestepped by implementing new ECC opcodes that simply alias the exact behavior of the existing ones. The aliased duplicates could be encumbered by a Tripwire, or disabled in a future softfork, leaving the original ECC opcodes untouched. This could push the entire decision of subjection to Tripwire to the application layer, make that exposure entirely opt-in, and resolve any disagreements over this issue. \n\nUsers/applications that wish to have ECC continue functioning regardless of the eventual outcome with security can do so (and I think its foolish given both the lack of any details as to the computational cost of the currently claimed security break, or the economic realities of any future quantum computer, to discount a reality where ECC does break but is perfectly crypto-economically secure below some value threshold), and those who wish to have the security of a global killswitch can use the aliased opcodes. \n\nSimply by virtue of having to make a choice at all is in my opinion a *very* strong guarantee that regardless of what choice a user makes, it will be an informed one where they are equipped to structure their wallet and their behavior in sharing public key data to keep their funds safe.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 2
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "This entire contention could be sidestepped by implementing new ECC opcodes that simply alias the exact behavior of the existing ones. The aliased duplicates could be encumbered by a Tripwire, or disabled in a future softfork, leaving the original ECC opcodes untouched. This could push the entire de&hellip;",
   "truncated": true,
   "post_url": "/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/9",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 2
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

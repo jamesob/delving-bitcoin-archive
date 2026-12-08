@@ -266,3 +266,45 @@ Simply by virtue of having to make a choice at all is in my opinion a *very* str
 
 -------------------------
 
+Jonny1000 | 2026-12-07 23:24:31 UTC | #10
+
+[quote="sipa, post:1, topic:3288"]
+The ECC-world leaf type would be encumbered by a tripwire, and subject to future disabling. Thus, every output is expected to carry at least one PQC-world leaf type, as anything else risks being burned through disabling.
+
+[/quote]
+
+This is not perfect. But I agree with this. I think this is the least bad option compared to all the other options.
+
+There are essentially two reasonable choices here:
+
+1. **Never disable the ECC leaf**
+   Upgraded users and new wallets should be encouraged to always have a PQ path ready for when ECC breaks. Therefore wallets and users should stop using the ECC path before it becomes too vulnerable and avoid having their coins stolen this way. The downside is that some users will inevitably continue to use the ECC path when it's too late and then lose funds.
+
+2. **The ECC leaf should be disabled at an appropriate point**
+   This freeze should be considered as far less controversial than a general vulnerable coin freeze softfork for old output types, because this only applies to users who upgraded to be “quantum safe”. These users should therefore hopefully always have a PQ path ready. And it was made clear at the time this upgrade was done that the plan was always to disable ECC here, if the risk of a break becomes elevated or a tripwire goes off. The downside is that some users may fail to have a PQ path when the ECC path is disabled and this would result in the destruction of coins. There may be data and estimates around, about the number of coins that may be destroyed.
+
+Perhaps option 2 is better. Because option 1 is more novel. It seems likley that some users will continue to broadcast vulnerable transactions, despite having an PQ path, because they didn't know what to do.
+
+-------------------------
+
+Razor | 2026-12-07 23:50:19 UTC | #11
+
+[quote="sipa, post:1, topic:3288"]
+Still, I believe making hybrids mandatory is too far, in a world that increasingly looks like it may need to move off ECC.
+
+[/quote]
+
+If we use something like SHRINCS, I agree that a hybrid should not be mandatory.
+
+However, if you use a signature scheme based on a different assumption, such as ML-DSA, you could introduce mandatory hybrid option and and a PQ-only option alongside the ECC-only option by using three worlds:
+
+1. ECC-only with a tripwire
+2. Hybrid (ECC + ML-DSA) - mandatory
+3. PQ-only with a tripwire
+
+This has one important advantage: users cannot rely solely on PQ cryptography.
+
+Consider the opposite scenario, where ML-DSA is broken by a classical attack before ECC is broken. In a two-world case, users who chose to use PQ-only scripts would then be at risk of having their coins stolen. In a three-world case, however, a tripwire could disable the PQ-only path, requiring users to switch to one of the two remaining paths, both of which rely on ECC.
+
+-------------------------
+
