@@ -7,7 +7,7 @@
   "cooked": "<p>A lack of secp256k1 support in this proposed output type is very surprising. It prevents the strictly additive security of locking coins with both a known-good and foward-looking scheme.</p>\n<p>If ECC is broken, secp256k1 will become a logical OP_TRUE, so there doesn\u2019t seem to be a lot of harm in adding it as an option for those who are wary of migrating wholesale to new schemes.</p>\n<p>I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.</p>",
   "post_number": 6,
   "post_type": 1,
-  "posts_count": 6,
+  "posts_count": 7,
   "updated_at": "2026-12-08T00:21:26.675Z",
   "reply_count": 0,
   "reply_to_post_number": null,
