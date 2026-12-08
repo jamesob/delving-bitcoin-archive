@@ -145,3 +145,141 @@ May be jumping ahead a bit, but have y'all started to work through some of the d
 
 -------------------------
 
+RobinLinus | 2026-12-08 01:05:55 UTC | #8
+
+Before rushing into a consensus change, let's demand a zero-knowledge proof from Anthropic demonstrating that they've actually broken secp256k1 (see [this paper](https://eprint.iacr.org/2024/267)).
+
+If they can't provide one, perhaps we should be more concerned about what's driving the rush in the first place.
+
+More generally, we should set a strong precedent here: claims of cryptographic emergencies that are not accompanied by independently verifiable evidence should be treated as potential attacks on Bitcoin's social layer.
+
+-------------------------
+
+benthecarman | 2026-12-08 01:20:51 UTC | #9
+
+Is there a reason to not do something like secp512k1? I understand it's not a standard curve but there does not seem much will in the community to activate a NIST curve even if the seeds are known. Using something closer to what bitcoin relies on today would make the transition much easier imo.
+
+Also the trip wire seems "overcooked" for this? Disabling ECC for just this doesn't really change much for how much bitcoin can be stolen and regardless, wallets should be using both key forms so they can react. This only really seems to benefit multi party protocols where if ECC breaks you don't have to trust your counter party to steal with the hidden leaf that has vulnerable keys.
+
+I would rather see something like secp512k1 and no trip wire unless there are strong arguments against.
+
+Overall I do like the design and using leaf versions for this.
+
+-------------------------
+
+roasbeef | 2026-12-08 01:30:41 UTC | #10
+
+[quote="benthecarman, post:9, topic:3338"]
+Is there a reason to not do something like secp512k1? I understand it’s not a standard curve but there does not seem much will in the community to activate a NIST curve even if the seeds are known. Using something closer to what bitcoin relies on today would make the transition much easier imo.
+[/quote]
+
+One reason not to is that w/ P-521 Bitcoin would align with the broader internet. There're already smart cards, HSMs, etc -- that can sign/verify P-521. There're also many many RFC like [RFC 9380](https://www.rfc-editor.org/info/rfc9380/) we'd be able to draw from. For example, you'd be able to sign transactions with your Yubikey....kinda cool. 
+
+As mentioned above in my reply, certain aspects of P-521 can make cryptographic protocol design slightly more awkward. They certainly don't appear to be insurmountable however. 
+
+Either way, [I have a candidate here (just calling it Finney-512 now, as it isn't by Certicom/SECG)](https://github.com/Roasbeef/finneycurves/blob/41a059df945280752bc9578a394bfcdfa5e3d534/docs/wiki/curves/secp512k1-candidate.md).
+
+From my PoV, the fact that the entire ecosystem would be able to use existing HSMs for the classical portion is a _yuge_ win. If we did a custom 512-bit curve we'd lose out on that. Making the transition far more difficult for exchanges, custodians, etc, etc.
+
+-------------------------
+
+cmd | 2026-12-08 01:50:40 UTC | #11
+
+This design seems over-engineered. There's so many assumptions and opinions being made here.
+
+There's no proof secp256k1 has been compromised. Why exclude it? Why replace it with a completely different type of curve? One that may have the same undisclosed vulnerabilities of P-256?
+
+Why is the simple spending path forced into this complex hybrid construction? Most outputs don't hold enough funds worth attacking, even if secp256k1 is compromised. This design assumes ECC will disintegrate into nothing, therefore we need an elaborate tripwire scheme to switch atomically. Where does this assumption come from?
+
+Also, who is going to pay to break a NUMS key when it doesn't hold any money to begin with?
+
+It would be nice to fix taproot, so I am definitely for P2MR. Having SHRINCS as a signature type would also be nice. I don't think we need tripwires or a hybrid construction of signature schemes. If someone really wants this, they can write it as a spending script.
+
+-------------------------
+
+Specter1 | 2026-12-08 02:16:15 UTC | #12
+
+Thanks for the design post. I'd like to ask about excluding secp256k1 from the new leaf versions, at least for the hybrid case.
+
+1\. if a hybrid leaf requires both signatures, it is unforgeable as long as either scheme holds (as discussed in the earlier thread on combiners). A classical weakening of 256-bit curves is the motivation for P-521, but it only hurts a standalone ECC leaf. A SHRINCS + secp256k1 leaf would not be weaker for that reason.
+
+2. Code risk: libsecp256k1 is already in consensus, heavily audited, and supported by existing hardware. P-521 verification would be new consensus code, new libraries and new firmware, on top of SHRINCS itself
+3. User choice: some users will not lock coins under a purely new scheme and want the long-tested one alongside it. Disallowing that makes migration harder, not easier.
+
+Questions: what is the rationale for disallowing secp256k1 in hybrid leaves? Is there a failure mode where SHRINCS + P-521 is meaningfully safer (for example a joint failure of SHRINCS and 256-bit curves)? Would the authors consider a third leaf type, SHRINCS + secp256k1, next to the existing two? The tripwire semantics would not change, since the hybrid leaf is not the one that gets disabled.
+
+More generally, even for the standalone ECC leaf, I'd like to understand the case for P-521 over secp256k1 with the same tripwire. If it is insurance against a classical attack on 256-bit curves, how likely do the authors consider that scenario, and is it worth new consensus code, new hardware support and the loss of key aggregation?
+
+Concretely, one option that keeps the number of leaf versions unchanged: (1) P-521 alone for cheap spending, (2) SHRINCS alone, (3) SHRINCS + secp256k1 as the hybrid, so users who want it can pair the long-tested scheme with the forward-looking one.
+
+Thank you
+
+-------------------------
+
+Jane | 2026-12-08 02:03:09 UTC | #13
+
+Suppose secp256k1 is vulnerable to attack: then simply provide an opt-in upgrade path for users to migrate to a PQ solution. If they want their coins secured they will upgrade, if not then they choose to be willfully at risk of losing their sats.
+
+It's really that simple, all this convoluted nonsense stinks of malicious intent otherwise.
+
+-------------------------
+
+Chris_Stewart_5 | 2026-12-08 03:25:59 UTC | #14
+
+## Tapscript
+
+My understanding of why we aren't preserving the taproot tweaking structure in [BIP341](https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0341.mediawiki#constructing-and-spending-taproot-outputs). SHRINCS seems to support [tweaking](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md#tweakable-hash-functions). My first thought was we can just keep the tapscript tree structure and just switch out the parts using ECC in place of the tweaking that SHRINCS supports. However SHRINCS keys are [48 bytes in size](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md#shrincs-keys) .
+
+> The design of Segwit forbids non-segwit outputs from having witness data and witness programs are limited to 40 bytes.
+
+If so, is it possible to just hash the SHRINCS key to get us back to the segwit format?
+
+## Key path
+
+If I understand the design correctly, there seems to be a key path similar to tapscript's with a SHRINCS key rather than a secp256k1 key. It may be wise to force this to be a stateless key to KISS. If users care about signature size and fee efficiency let them do it in the internal merkle tree.
+
+Also, thanks for putting this together!
+
+-------------------------
+
+weikengchen | 2026-12-08 03:42:46 UTC | #15
+
+I feel that for multiple devices holding the same key, the best approach to avoid nonce reuse for FXMSS seems to be simply creating a P2MR with multiple PQC leaves where each device uses one exact PQC leaf and does not allow more than one device to share a leaf. 
+
+I think this is covered by the current design, but it can be a recommended way of using it.
+
+-------------------------
+
+rijndael | 2026-12-08 03:47:01 UTC | #16
+
+how much independent cryptanalysis has SHRINCS seen so far? the SPHINCS family has had a decade+ of scrutiny, and along the way people found attacks that called into question the claimed security of some earlier parameter sets. SHRINCS is built from well-understood *parts*, but there’s some novelty in how they fit together.
+
+on the HSM point, is there a shipping HSM that can sign for the stateless path today? SHRINCS uses a parameter set outside the ones in FIPS 205. if the API lets you pick a parameter set from an enum, what do you pass it? i buy that vendors can reuse a lot of their implementation, but “allowing post-quantum HSMs to sign Bitcoin transactions” reads to me like that works today.
+
+i get the appeal of the smaller signatures. the part i’m trying to get a feel for is whether we understand this particular construction well enough yet to make it *the thing* for PQC in bitcoin.
+
+I'm also a +1 on "this should support secp256k1". I would like to be able to add a post-quantum hedge without needing to also buy into a new curve. Also "switching ecc curves means that we can support yubi-keys" sounds like we're trying to smuggle functionality into a must-pass appropriations bill. If we want to move to a different curve for ECC to get broader hardware compatibility, I think we should have that discussion (and frankly I'm for it!). But I really think this proposal should be as close as possible to "we are adding an opt-in way to check PQC signatures and **nothing else**" to get to rapid and wide-spread consensus
+
+Thank you all for putting this proposal together!
+
+-------------------------
+
+weikengchen | 2026-12-08 03:50:38 UTC | #17
+
+I am pro P-521 because I have a good feeling that it is time to promote a newer curve because:
+
+(1) I think it is very possible that secp256k1 security is impacted, but needing to wait for the paper...
+
+(2) P-521 might be a curve that can be used for more than 100 years...
+
+-------------------------
+
+Polyomino | 2026-12-08 04:04:59 UTC | #18
+
+> SHRINCS is hash-based: it is designed so that its security rests only on SHA256, which Bitcoin already depends on in fundamental ways
+
+Why is this desirable? Would it be better to segregate the blast radius of a SHA256 break from a signature break?
+In this case if SHA256 breaks both the UTXO set and the chain are compromised whereas if their security comes from different assumptions, then one can be used as the basis to carry forward, be it PoW change or a signature algo update.
+
+-------------------------
+

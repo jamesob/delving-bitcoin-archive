@@ -335,3 +335,22 @@ instagibbs | 2026-12-07 17:33:51 UTC | #14
 
 -------------------------
 
+roasbeef | 2026-12-08 01:34:53 UTC | #15
+
+[quote="instagibbs, post:14, topic:3128"]
+1. What’s the bull case for supporting SWAP/ROT/ROLL/TOALTSTACK if we’re going completely minimalist?
+[/quote]
+
+LayerTree uses `TOALTSTACK` pretty extensively https://github.com/search?q=repo%3Alightninglabs%2Flayertree+toaltstack&type=code ;) . 
+
+Same w/ `OP_DROP`. We should be careful to not overly nerf Bitcoin Script just to enable larger signatures. 
+
+---
+
+Elsewhere in the p2p network, BIP 431 will need an update as it states:
+> 5\. A TRUC transaction that has an unconfirmed TRUC ancestor cannot have a sigop-adjusted virtual size larger than 1000 vB. <sup>\[[13](https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0431.mediawiki#cite_note-13)\]</sup>
+
+What's our path for such an update? Does this mean we also need to roll out a version 4 transaction? If that's on the table, perhaps it expands our design space here w.r.t larger sigs.
+
+-------------------------
+

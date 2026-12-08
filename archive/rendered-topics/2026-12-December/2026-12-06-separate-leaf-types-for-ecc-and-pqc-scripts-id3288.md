@@ -308,3 +308,32 @@ Consider the opposite scenario, where ML-DSA is broken by a classical attack bef
 
 -------------------------
 
+cryptoquick | 2026-12-08 03:06:15 UTC | #12
+
+Some concerns.
+
+You haven't walked back P2TRv2 yet, and it isn't a serious proposal for three reasons:
+
+1. It requires two soft forks to protect things, not just one.
+2. The second soft fork must have uncanny timing or else CRQCs just start sweeping Taproot outputs before the activation date.
+3. It saddles everyone with a vestigial extra 32 bytes key from the on-chain commitment that must be revealed when spent, and there's no path to getting rid of that without a third fork, which .
+
+As for P-521, that's a NIST curve, also known as secp521r1, so that's a no-go. Not what Satoshi would have wanted.
+
+I recommended K-521 for QuBit. That was never specified by the SECG, but we can infer the parameters from K-256 and P-521, just using a higher bit order Koblitz point.
+
+You also don't know if they'll even have Schnorr signatures, just a naive ECDSA?
+
+Not including K-256 (aka secp256k1) in the proposal is an unfortunate oversight.
+
+About the Tripwire, there's no monetary incentive to trip that, so it just expects CRQCs to trip it out of the goodness of their hearts. The Canary approach used by QuBit involves the community to fund the canary however they might wish, including a wallet tip. It accumulates but also rotates every 2016 blk DA. Additionally, having it as a separate soft fork, also suffers from the uncanny timing problem, and prevent it from being used to activate changes, such as Canary Activation, as proposed in my QuBit draft.
+
+Also, Pieter, you have previously said you want to freeze Satoshi's coins. And the point about freezing is only about P-521, lol, which is not something anyone is using right now. So when you say no freezing P-521, that's... A hilarious choice of words people aren't reading closely.
+
+Also, some suggestions, in a similar vein to the petty ones you gave for P2MR:
+Lizard people love to talk about hybridization. Hybrid cryptography also is often used to refer to hybrid symmetric+asymmetric constructions, such as EtM+AEAD. To help with that, there is RFC 9794, and the term you're looking for is multi-algorithm.
+
+Oh, and as an olive branch, I would be open to changing P2MR to use SegWit v3, if you would like to use SegWit v2. If there are other changes, we can discuss them in another thread on Delving, or in a GH PR.
+
+-------------------------
+
