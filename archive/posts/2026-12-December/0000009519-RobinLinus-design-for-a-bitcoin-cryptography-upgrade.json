@@ -7,15 +7,15 @@
   "cooked": "<p>Before rushing into a consensus change, let\u2019s demand a zero-knowledge proof from Anthropic demonstrating that they\u2019ve actually broken secp256k1 (see <a href=\"https://eprint.iacr.org/2024/267\" rel=\"noopener nofollow ugc\">this paper</a>).</p>\n<p>If they can\u2019t provide one, perhaps we should be more concerned about what\u2019s driving the rush in the first place.</p>\n<p>More generally, we should set a strong precedent here: claims of cryptographic emergencies that are not accompanied by independently verifiable evidence should be treated as potential attacks on Bitcoin\u2019s social layer.</p>",
   "post_number": 8,
   "post_type": 1,
-  "posts_count": 25,
+  "posts_count": 33,
   "updated_at": "2026-12-08T01:05:55.438Z",
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 13,
-  "reads": 93,
-  "readers_count": 92,
-  "score": 278.4,
+  "incoming_link_count": 16,
+  "reads": 113,
+  "readers_count": 112,
+  "score": 357.4,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 13
+      "count": 17
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 13
+      "count": 17
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 13,
+  "reaction_users_count": 17,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

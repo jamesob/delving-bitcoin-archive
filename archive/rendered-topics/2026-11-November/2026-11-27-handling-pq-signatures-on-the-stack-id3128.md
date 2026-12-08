@@ -354,3 +354,37 @@ What's our path for such an update? Does this mean we also need to roll out a ve
 
 -------------------------
 
+ajtowns | 2026-12-08 11:03:13 UTC | #16
+
+[quote="instagibbs, post:14, topic:3128"]
+1. What’s the bull case for supporting SWAP/ROT/ROLL/TOALTSTACK if we’re going completely minimalist? They kind of violated my two rules already, but in practice don’t end in much damage and can be optimized with a simple implementation detail.
+[/quote]
+
+"CHECKSIGADD" is equivalent to "ROT SWAP CHECKSIG ADD" which suggests ROT/SWAP are liable to be useful. For example if you have a weighted multisig you could implement:
+
+```
+    <P1> CHECKSIG DUP DUP ADD ADD  # x3
+    SWAP <P2> CHECKSIG DUP DUP ADD ADD ADD # x3
+    SWAP <P3> CHECKSIG DUP ADD  ADD # x2
+    SWAP <P4> CHECKSIG DUP ADD ADD # x2
+    SWAP <P5> CHECKSIG ADD # x1
+    4 GREATERTHANOREQUAL
+```
+
+for (P1 and P2), ((P1 or P2) and (P3 or P4 or P5), or (P3 and P4). You could replace "SWAP" with a "TOALT / FROMALT" that don't touch the signature items here though.
+
+In the "only-use-once" world, I guess `OP_DROP` could make sense to provide a way to artificially increase the size of your transaction (and hence its weight for sigop budget purposes) by padding with witness bytes. In that case having non-zero bytes in the large dropped witness value could be perhaps considered a standardness violation. Don't see a point otherwise, in an only-use-once world.
+
+-------------------------
+
+instagibbs | 2026-12-08 13:44:40 UTC | #17
+
+[quote="roasbeef, post:15, topic:3128"]
+What’s our path for such an update? Does this mean we also need to roll out a version 4 transaction? If that’s on the table, perhaps it expands our design space here w.r.t larger sigs.
+
+[/quote]
+
+Going to have to rethink how much we care about incremental feerate pinning in this regime of larger signatures... in another thread
+
+-------------------------
+

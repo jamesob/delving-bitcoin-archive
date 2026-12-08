@@ -1,17 +1,17 @@
 # Post-quantum succession for outputs that cannot migrate: heirs, delegates and the BIP-361 cutoff
 
-hellostranger | 2026-12-06 10:39:10 UTC | #1
+hellostranger | 2026-12-08 13:24:28 UTC | #1
 
-First post here. I'm an independent researcher working on post-quantum key custody, and this is a gap I hit while reading BIP-361. Feedback on the mechanism, and especially on the open questions, is very welcome.
+First post here. I'm an independent researcher working on post-quantum key custody, and this is a gap I hit while reading BIP-361. Feedback on the mechanism, and especially on the open questions, is very welcome
 
 ```
 BIP: ?
 Layer: Consensus (soft fork)
-Title: Post-quantum succession for enrolled legacy outputs
-Author: Louise Bishop (Stranger)
-Status: Draft (pre-BIP, for discussion)
-Type: Standards Track
-Requires: 361, and the post-quantum signature BIP that 361 requires
+Title: Post-quantum succession for enrolled outputs
+Authors: Louise Bishop (Stranger)
+Status: Draft
+Type: Specification
+Assigned: ?
 License: BSD-3-Clause
 ```
 
@@ -20,6 +20,8 @@ License: BSD-3-Clause
 BIP-361 proposes to stop ECDSA and Schnorr spends after a fixed height and says a rescue path may follow. It does not specify one. This draft specifies one narrow rescue path. Before the cutoff, an owner enrols an output with a record of post-quantum keys by role (owner, heir, delegate), a delay per role, one destination and a fee ceiling. After the cutoff, the output can still be spent, but only by a transaction the owner signed in advance, only to the enrolled destination, and only after a role has announced it on chain under its post-quantum keys and the delay has passed without the owner cancelling.
 
 The legacy key alone moves nothing after the cutoff.
+
+This draft does not depend on a freeze happening. If BIP-361 or another cutoff activates, enrolled outputs keep a path for heirs and delegates after it, and the legacy key alone moves nothing. If no freeze activates, legacy keys and BIP-128 plans keep working as they do today, and this draft is simply not needed for those outputs. Either way, the right move for a holder who can still act is to migrate to a post-quantum output once one exists.
 
 ## Motivation
 
@@ -85,44 +87,52 @@ Enrolments, announcements and cancellations are derived from the active chain on
 * An exposed-key output is protected only if it was enrolled honestly before any break. An enrolment made by an attacker after a secret break looks the same on chain. Block order cannot show who signed.
 * Without a pre-signed spend, an heir or delegate cannot finalise. The owner must sign it while able.
 * P2PK and other long-exposed outputs whose owners are gone cannot enrol. This draft does nothing for them.
-* The post-quantum signature scheme is whatever BIP-361's required signature BIP settles on. This draft does not choose one.
+* The post-quantum keys in the record, including the owner's cancel key, use whatever signature scheme Bitcoin adopts. A hash-based scheme looks most likely. Nothing here depends on lattice assumptions or on ML-DSA in particular.
 
 ## Open questions
 
 1. **BIP-361 and ECDSA inside Script.** QSB, PQB and PQSB outputs still execute ECDSA signature checks inside their scripts, with the security coming from hash puzzles. If BIP-361 Phase B invalidates every ECDSA check, these outputs may freeze along with ordinary ones. I have not found this addressed in BIP-361 or in the three papers. The same question applies here, since finalisation needs a legacy signature to remain valid for enrolled outputs after C.
-2. Txid stability for non-SegWit inputs, where signature malleability can change the txid named in the announcement.
-3. Who pays for the announcement when the heir holds no other coins. A sponsor output is the obvious route.
-4. Validation cost of enrolment spam, and the size of the state nodes must keep.
-5. Values for C and D, and whether C should simply be BIP-361's Phase B height.
-6. Multisig outputs: enrolment under the output's own signing threshold seems right, but needs review.
+2. **Txid stability** for non-SegWit inputs, where signature malleability can change the txid named in the announcement.
+3. **Who pays** for the announcement when the heir holds no other coins. A sponsor output is the obvious route.
+4. **Validation cost** of enrolment spam, and the size of the state nodes must keep.
+5. **Values for C and D**, and whether C should simply be BIP-361's Phase B height.
+6. **Multisig outputs**: enrolment under the output's own signing threshold seems right, but needs review.
 
 ## Prior work
 
 * Stewart, Ilie, Zamyatin, Werner, Torshizi, Knottenbelt, *Committing to quantum resistance* (2018), and Ilie, Knottenbelt, Stewart, *Committing to quantum resistance, better* (2020): commit-delay-reveal migration, and the key-hidden commitment used above.
 * Tim Ruffing's 2018 commit-and-reveal proposal on bitcoin-dev.
-* Tadge Dryja, Lifeboat: pre-break commitments as a rescue route.
-* Conduition, DropKick (August 2026): certification for multi-key and arbitrary-script outputs. The closest published design.
-* Oren Z., BIP-128, Timelock-Recovery Storage Format: pre-signed alert and recovery transactions, heirs, delay, owner cancel, fixed destinations. This draft carries that plan across the BIP-361 cutoff.
+* Tadge Dryja, *Lifeboat*: pre-break commitments as a rescue route.
+* Conduition, *DropKick* (August 2026): certification for multi-key and arbitrary-script outputs. The closest published design.
+* Oren Z., BIP-128, *Timelock-Recovery Storage Format*: pre-signed alert and recovery transactions, heirs, delay, owner cancel, fixed destinations. This draft carries that plan across the BIP-361 cutoff.
 * BIP-360 (Beast, Heilman, Foxen Duke) and BIP-361 (Lopp et al.).
-* The no-fork line: Avihu Levy, Quantum Safe Bitcoin (QSB), StarkWare; Oren Yomtov, Post-Quantum Bitcoin (PQB), Fireblocks; Fisch, Bünz and gets, *Practical Quantum Safe Bitcoin: Hash-Based One-Time Signatures for Bitcoin Scripts*, Espresso.
+* The no-fork line: Avihu Levy, *Quantum Safe Bitcoin (QSB)*, StarkWare; Oren Yomtov, *Post-Quantum Bitcoin (PQB)*, Fireblocks; Fisch, Bünz and gets, *Practical Quantum Safe Bitcoin: Hash-Based One-Time Signatures for Bitcoin Scripts*, Espresso.
+* The joint statement on post-quantum signature prioritisation from Bitcoin Core contributors (bitcoindev, December 2026) puts hash-based signatures first and takes no position on freezing. This draft is compatible with that direction: its keys can be hash-based, and it works whether or not a freeze follows.
 
 ## Related discussion on Delving
 
-* jsalser, "Post-quantum migrations via commit-then-reveal" (topic 2467): a soft fork where the owner anchors a hash of an unbroadcast migration transaction, waits about 100 blocks, then reveals. The anchor is sent from a quantum-resistant address. It is an alternative to sunsetting. This draft assumes the BIP-361 sunset happens and covers what comes after it: a party other than the owner completing a spend the owner signed in advance, with a delay per role and an owner cancel.
+* jsalser, "Post-quantum migrations via commit-then-reveal" (topic 2467): a soft fork where the owner anchors a hash of an unbroadcast migration transaction from a quantum-resistant address, waits about 100 blocks, then reveals. It is an alternative to sunsetting. This draft covers what comes after a sunset, if one happens: a party other than the owner completing a spend the owner signed in advance, with a delay per role and an owner cancel.
 * Teneti, "Ownership-continuity attestations for post-quantum migration" (topic 3173): off-chain attestations binding a legacy script to a hash-based key, anchored by hash, with no consensus change. The succession there is the owner's own next key. Here it is heirs and delegates, enforced by consensus.
-* ahmet-kurt, "PQLN" (topic 2893): post-quantum security for Lightning's off-chain surfaces. Different layer; this draft covers on-chain outputs only.
 * laudzakusuma, "676-Byte Knowledge-Asymmetry UTXO Rescue" (topic 3116): a compact rescue witness for frozen outputs, proving knowledge of BIP-32 derivation data. It answers who can prove ownership after a freeze. This draft answers who else may act for the owner, and under what delay.
 * duncan0k, BIP-362 draft, "Output Public Key Exposure Classification" (topic 2866): the exposure levels this draft means when it says exposed.
+* ahmet-kurt, "PQLN" (topic 2893): post-quantum security for Lightning's off-chain surfaces. Different layer; this draft covers on-chain outputs only.
+* "Post Quantum Recovery Framework" (topic 3099, 20 November 2026): recovery for outputs with nothing arranged in advance, which this draft does not cover.
 
 ## Patent disclosure
 
-The author has filed UK patent application GB2629080.9 (5 December 2026) covering the announcement, delay and cancellation steps described here. The author grants a free, irrevocable licence under that application, and any patent that issues from it, to implement this proposal in Bitcoin consensus and wallet software.
+The author has filed UK patent application GB2629080.9 (5 December 2026) covering the announcement, delay and cancellation steps described here. *The author grants a free, irrevocable licence under that application, and any patent that issues from it, to implement this proposal in Bitcoin consensus and wallet software.*
 
 Readers should also be aware of a third-party published application, US20260330454A1 (Tagg, priority 5 June 2025), which concerns pre-compromise commitments of post-quantum keys checked by nodes. I make no statement on its scope or validity.
 
 ## Copyright
 
 This document is licensed under the 3-clause BSD license.
+
+-------------------------
+
+hellostranger | 2026-12-08 13:30:02 UTC | #2
+
+Updated the draft: a freeze is now optional rather than assumed, and the post-quantum keys (including the owner's cancel key) are left to whatever scheme Bitcoin adopts, most likely hash-based, in line with the Core contributors' joint statement. No change to the mechanism.
 
 -------------------------
 

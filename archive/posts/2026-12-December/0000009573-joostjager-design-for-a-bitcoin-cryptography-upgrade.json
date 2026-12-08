@@ -7,15 +7,15 @@
   "cooked": "<blockquote>\n<p>I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.</p>\n</blockquote>\n<p>This thread alone suggests there\u2019s a group of users who will only migrate if they can keep secp256k1 alongside SHRINCS. Wouldn\u2019t leaving that path out mean more coins stay unprotected, working against the goal of taking as many coins as possible out of the steal-or-freeze question?</p>",
   "post_number": 24,
   "post_type": 1,
-  "posts_count": 25,
+  "posts_count": 33,
   "updated_at": "2026-12-08T10:43:37.447Z",
   "reply_count": 0,
   "reply_to_post_number": 6,
   "quote_count": 0,
-  "incoming_link_count": 2,
-  "reads": 6,
-  "readers_count": 5,
-  "score": 6.0,
+  "incoming_link_count": 3,
+  "reads": 53,
+  "readers_count": 52,
+  "score": 70.6,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": ">I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating.\n\nThis thread alone suggests there's a group of users who will only migrate if they can keep secp256k1 alongside SHRINCS. Wouldn't leaving that path out mean more coins stay unprotected, working against the goal of taking as many coins as possible out of the steal-or-freeze question?",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 3
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "I would recommend adding secp256k1 as an option, otherwise I think many will be (rightfully) wary of migrating. \n\nThis thread alone suggests there\u2019s a group of users who will only migrate if they can keep secp256k1 alongside SHRINCS. Wouldn\u2019t leaving that path out mean more coins stay unprotected, &hellip;",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/24",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 3
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 3,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

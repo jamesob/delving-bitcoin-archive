@@ -357,21 +357,101 @@ This thread alone suggests there's a group of users who will only migrate if the
 
 -------------------------
 
-darioAnongba | 2026-12-08 10:55:41 UTC | #25
+darioAnongba | 2026-12-08 11:07:53 UTC | #25
 
 Thank you all for putting this design together!
 
-Personally, I share the concerns raised by @calle, @jamesob, and others. Right now, the entire proposal reads like one giant `what if` statement built on rumors and unverified assumptions:
+Personally, I share the concerns raised by @calle, @jamesob, and others. Right now, the proposal reads like one giant "what if" statement built on rumors and unverified assumptions:
 
-* The Tripwire and SHRINCS path assume ECC as a whole could soon be invalidated, justifying an embedded consensus mechanism to disable ECC leaves.
+* The Tripwire assumes ECC as a whole could soon be invalidated, justifying an embedded consensus mechanism to disable ECC leaves.
 * Adopting P-521 implicitly assumes that 256-bit curves in general have dropped below 128-bit security, and that simply bumping the key size to 521 bits keeps us safe.
 
 Trying to hedge against multiple unconfirmed threat models at once makes the design feel over-engineered.
 
-To me, the simpler and more practical path is: keep secp256k1 (BIP-340 Schnorr) as the ECC leaf inside the new P2MR output, alongside a SHRINCS backup leaf. Because P2MR removes Taproot's exposed key-path, `secp256k1` public keys stay hidden behind a hash until spend, existing wallets and signing infrastructure keep working without friction, and users can actually opt in and upgrade while staying on the curve they trust.
-So basically, just drop the P-521 entirely and make the proposal secp256k1 + SHRINCS.
+To me, the simpler and more practical path is: keep `secp256k1` (BIP-340 Schnorr) as the ECC leaf inside the new P2MR output, alongside a SHRINCS backup leaf. Because P2MR removes Taproot's exposed key-path, `secp256k1` public keys stay hidden behind a hash until spend, existing wallets and signing infrastructure keep working without friction, and users can actually opt in and upgrade while staying on the curve they trust. So basically, drop P-521 and the Tripwire entirely and make the proposal `secp256k1` + SHRINCS.
 
 Also, a bit out of context but relevant, dropping `secp256k1` entirely overlooks something outside pure technicality, `secp256k1` carries real value for a huge part of the Bitcoin community. Satoshi chose it specifically, the reason why he did is lost but dropping it will understandably make many users uncomfortable.
+
+-------------------------
+
+oren-z0 | 2026-12-08 11:16:13 UTC | #26
+
+Will the new proposal allow to do a 2-of-2 multisig with secp256k1?
+
+This will take more space & time to sign, but will cover all cases until we know more about what was really cracked.
+
+-------------------------
+
+Specter1 | 2026-12-08 12:11:47 UTC | #27
+
+Reading the thread, most of the disagreement seems to be about how much people trust secp256k1 today, not about the tech. Nobody has shown a break. But if a real classical attack ever shows up, there won't be much time to react, and most coins will still be on secp256k1 because that's where they already are, it's the cheapest to spend, and people trust it.
+
+So I don't think it has to be either/or:
+
+* P-521 as the default cheap spending leaf in wallets. Even under a classical attack on 256-bit curves it keeps a large margin, so the default stays safe in the bad case.
+* secp256k1 as an opt-in leaf, not a default, for people who don't want to change and accept the risk. That's their call, not the protocol's, which also answers calle's confiscation concern. I'd leave its disabling out of consensus (or make it an explicit opt-in flag) and have wallets always include a PQC leaf in the same tree.
+* SHRINCS + P-521 as the hybrid for savings, as in the design. Both signatures must verify, so a bug or a break on either side alone isn't enough to steal funds, which matters while both are brand-new code in Bitcoin. A SHRINCS + secp256k1 hybrid could be offered as an option for those who'd rather the second signature come from the curve with 15 years of real-world testing.
+
+If more leaf versions is the blocker, a curve-selection byte in the ECC and hybrid leaves could keep it manageable.
+
+-------------------------
+
+donaldevine | 2026-12-08 12:08:28 UTC | #28
+
+I support the overall direction - it deals with the current worries (which I think are a bit overblown, to be honest), but it also looks like something that will hold up long term.
+
+I agree with skipping lattice-based schemes - they are still fairly new - and locking in parameters for them on a rushed timeline feels like taking on a new risk to solve an old one. Hash-based signatures are bigger, but they're well understood.
+
+I also think going with P-521 over secp256k1 is the right call. If secp256k1 really is getting weaker, the worst thing you could do is ship a secp256k1 path and then have to turn it off soon after activation. That would be a real headache for users and wallet devs alike.
+
+-------------------------
+
+cykros | 2026-12-08 12:28:04 UTC | #29
+
+Well put.
+
+I'd like to see the P2MR element also have room for additional spending conditions as well, for drop in upgrades. P-521 could be one of these, or, perhaps, if we come up with a more efficient hashed based signature scheme, it'd be a lot more elegant to simply add it to P2MR as is, rather than require another complex scheme.
+
+Choosing defaults to guide users is the role of the software itself; the protocol level change should leave room for flexibility. We should seek to keep these decisions separate: what Core chooses to do with this (to protect from confusion and footguns, among other things) need not limit what Bitcoin makes possible.
+
+-------------------------
+
+MattCorallo | 2026-12-08 13:16:57 UTC | #30
+
+> on disabling secp256k1:
+> this is too close to confiscation.
+
+I'm somewhat confused by this post. Antoine's point is that, if we were to add a solo secp256k1 spending path there is a material risk that it would end up being Tripwire-disabled in the near future (its also, of course, possible that it won't, but based on public information we cannot discount the possibility). I think Antoine would agree with you that such a quick disabling (or theft of all such outputs, if you prefer) would sufficiently risk confiscation that we should *not* offer such an output.
+
+This says nothing, of course, on the possibility of a SHRINCS+secp256k1 hybrid leaf type.
+
+-------------------------
+
+joostjager | 2026-12-08 13:39:05 UTC | #31
+
+Each of the three schemes seems to hedge against something different: SHRINCS against quantum computers, secp256k1 against bugs in new code and anything specific to a new curve, and P-521 against a classical weakening of 256-bit curves. That may argue for composability, letting people combine them as they see fit, including all three as the ultimate hedge.
+
+-------------------------
+
+shridlock | 2026-12-08 14:40:10 UTC | #32
+
+i counted on my node how often a key signs after it is already public. it bears on #22 and #25, a secp256k1 key that stays behind a hash until it is spent. it says nothing on the hybrid leaf
+
+blocks 933,846 to 978,911, 26 jan to 5 dec 2026, P2PKH and P2WPKH spends, nested ones too, a key counted once per transaction. 91% of keys signed one transaction. but in 68.5% of signings the key had already been shown by an earlier transaction. the real number can only be higher, i can't see what was shown before the window
+
+a lot of that is bots. the 10 busiest keys make 18% of signings, and all 61,925 of their transactions in 60 random blocks had an OP_RETURN output. the 100 busiest signed over 100,000 transactions each and make 31.5%. without them it is 54%
+
+by value it is more. in the same 60 blocks 92% of the BTC spent from these address types was signed by a key already public. that too is a few big spenders, 10 keys moved half of the BTC in the sample. for spends under 10 BTC it is 69%, about the same as by count
+
+coins that sit are different. at block 978,760 about 27 to 30% of the BTC on P2PKH and P2WPKH addresses sits behind a key already shown by a spend, counting the whole chain
+
+so on these addresses the hash still hides the key for most coins that sit, but most of what moves goes through keys already shown. to me that is why a secp256k1 leaf behind a hash would not be enough if secp256k1 gets weaker
+
+-------------------------
+
+Nuh | 2026-12-08 14:45:20 UTC | #33
+
+How is this better than P2MR with OP_CAT enabled in its leaves? We won't have infinite opportunities for upgrading bitcoin script, if we have any at all. So if not P2MR + GSR, why not P2MR + OP_CAT? What do we gain from OP_CHECKSHRINCS that we can't build ourselves with GSR or at least build in metaprotocols with trustless bridges using using OP_CAT?
 
 -------------------------
 

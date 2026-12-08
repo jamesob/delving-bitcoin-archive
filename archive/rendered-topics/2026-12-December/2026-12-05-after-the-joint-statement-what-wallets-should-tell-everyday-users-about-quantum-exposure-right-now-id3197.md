@@ -110,3 +110,9 @@ Also noted on saying what a label didn't check, and treating undetermined as exp
 
 -------------------------
 
+hellostranger | 2026-12-08 11:06:36 UTC | #9
+
+No worries. If shridlock takes the label format I suggested on his thread, Gem could read his list and BIP-362 levels from one file and show the same words his page does. I'll post there once it's settled.
+
+-------------------------
+

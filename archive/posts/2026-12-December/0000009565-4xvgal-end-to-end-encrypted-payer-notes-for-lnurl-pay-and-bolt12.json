@@ -13,9 +13,9 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 4,
-  "readers_count": 3,
-  "score": 10.6,
+  "reads": 6,
+  "readers_count": 5,
+  "score": 26.2,
   "yours": false,
   "topic_id": 3368,
   "topic_slug": "end-to-end-encrypted-payer-notes-for-lnurl-pay-and-bolt12",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "GM devs.\n\nI'd like feedback on a draft bLIP for encrypting payer notes (LNURL-pay `comment`, BOLT12 `` `invreq_payer_note ``) so that only the recevier app can read them, not the custodial/swap operator running the LNURL server or receving node. \n\nSummary:\n- Reuses NIP-44 v2 as-is (secp256k1, padded); no new crypto\n- Receiver publishes a dedicated note key via a \\`noteEncryption\\`\n  object in the LNURL payRequest, or an odd offer TLV for BOLT12\n- Payload: \"lnenc1:\" || hex(ephemeral payer_pk) || \":\" || nip44_payload\n- No LNURL wire change; one odd TLV for BOLT12\n- Threat model: passive (honest-but-curious) intermediaries only;\n  TOFU pinning and an optional key signature, but active key\n  substitution is explicitly out of scope\n\nQuestions I'd especially like input on:\n1. Is the passive-only threat model useful enough in practice?\n2. TLV type assignment for \\`offer_note_encryption_pubkey\\`\n3. Whether the LNURL part should go in a companion LUD\n\nFull draft: https://github.com/4xvgal/blip-private-payer-note/blob/461dee610db53dcad018ca563126d57ea6ae1651/bLIP-xx-E2EE-payer-notes-for-LNURL-pay-and-BOLT12.md\n\nSummary video @btc++ privacy edtion : https://www.youtube.com/watch?v=aOQwmyvptXk\n\nThanks,\n\nJin.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "GM devs. \nI\u2019d like feedback on a draft bLIP for encrypting payer notes (LNURL-pay comment, BOLT12 `invreq_payer_note) so that only the recevier app can read them, not the custodial/swap operator running the LNURL server or receving node. \nSummary: \n\nReuses NIP-44 v2 as-is (secp256k1, padded); no new&hellip;",
   "truncated": true,
   "post_url": "/t/end-to-end-encrypted-payer-notes-for-lnurl-pay-and-bolt12/3368/1",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

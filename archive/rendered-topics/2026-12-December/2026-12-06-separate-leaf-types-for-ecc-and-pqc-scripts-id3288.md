@@ -353,3 +353,103 @@ You could support that behaviour with a similar design, something like:
 
 -------------------------
 
+AdamISZ | 2026-12-08 11:08:46 UTC | #14
+
+[quote="sipa, post:8, topic:3288"]
+I believe the primary goal of our efforts here should be to take as many coins and users out of the equation of the “freeze or steal” debate as possible, even if it can’t be everyone.
+[/quote]
+
+I understand why you say that, but I don't believe that should be our primary goal. Our primary goal should be to preserve the ability of users to hold, and use, bitcoin without the risk of external actors taking it, against their will; that includes disabling it. The goal of getting coins into not-immediately-stealable outputs by incentivizing moving them is for sure a good goal, but to whatever extent it clashes with the former, it has to be sacrificed, in that case.
+
+[quote="sipa, post:8, topic:3288"]
+As for perception issues around (2) and (3) you highlight, that’s certainly a concern, but I think it is inevitable. I want to make it clear that to me, this is probably the most crucial part of any PQC upgrade design. Without it, we’re sticking with ECC forever. With expected disabling, it’s a temporary assumption (for those that migrate).
+
+I think questions around the technical details, like P2MR or something else, separate leaves or using opcodes, even the existence of Tripwire or not, are all implementation details in this regard. The crucial point is that ECC disabling needs to be a built-in expectation, from day one.
+[/quote]
+
+> Without it, we’re sticking with ECC forever.
+
+I disagree. And in particular, it makes me think that, paradoxically, tripwire-*only* might be the best choice, even though I'm in the (huge) camp of people that want to point out that an adversary won't trigger it. The problem is *discretion* (as @tidwell argued above I think) and a tripwire, weak as it is, does not have that issue. You said "This gives trigger power to any cooperative CRQC." but I think that's just semantics. The philosophy of bitcoin has always been "replace trust with cryptographic verification" and this aligns with that philosophy; it's mathematical/computational fact, it's objective.
+
+ Yes I know nobody wants the disabling to require an attack already to be possible, but it does have that advantage. I am going to weakly call back to my 192 bit canary suggestion from earlier, even though I conceded at the time that it isn't worth it, I might change my mind!
+
+Also, in a way, it's a funny thing to say: if we were *literally* sticking with ECC forever it could only be because it's impossible to break :)
+
+-------------------------
+
+SomberNight | 2026-12-08 13:03:06 UTC | #15
+
+// comment was in a moderation queue for too long and aj ninja'd me in the meantime:
+
+[quote="ajtowns, post:13, topic:3288"]
+This would not support schemes like “k/n ECC + 1/n PQ” which would remain secure against both an external attacker that breaks ECC (they can’t solve 1/n PQ), and against a sub-k group of signers who don’t gain access to an ECC break even after though such a thing is available.
+
+[/quote]
+
+TL;DR: I too want "k/n ECC + 1/n PQ" schemes, because I do not know how to do HD multisig with SHRINCS. Though even if that was possible, that would be much more expensive as SHRINCS sigs are large.
+
+---
+
+One problem I see with SHRINCS is, AFAIU,
+
+* it is not possible to do bip32-like un-hardened derivation with it.
+* Hardened derivation OTOH should be possible at least.
+
+(Please correct me if I am wrong on either point, all of the following relies on this understanding.)
+
+No un-hardened derivation means no HD watch-only wallets.
+
+---
+
+If you consider a singlesig (single cosigner) wallet, cold signing is possible:
+
+* user has an offline PC and an online PC
+* offline PC has secret seed, it derives the addresses
+* user pre-generates and exports (e.g. 1000) addresses, and imports them on the online PC
+* So the online PC watches addresses, and this export-import might have to be redone occasionally, when the online wallet runs out of addresses.
+* PSBTs can be prepared on the online watchonly wallet, signed with the offline wallet, and broadcast online, as usual
+
+All reasonable so far.
+
+---
+
+Except, how would you do HD multisig? (SCRIPT-based, as in OP_CHECKMULTISIG/OP_CHECKSIGADD)
+
+I am most interested in the (simpler) multisig use case where there are NOT multiple parties involved, but only a single person, who wants to geographically split their secret keys and never have a sufficient signing quorom available in any single physical location. (So e.g. Shamir schemes do not work)  That is, how do you do self-custody that is resistant to home invasions?
+
+Assuming a new OP_SHRINCS opcode, and assuming EC-based opcodes will never get disabled and can be used in the same spending path as OP_SHRINCS, I have a toy construction:
+
+* say we want a 2of3 scheme
+* generate 3 seeds on different PCs, calculate a bip32 (EC) xpub for each, like in olden times
+* somehow combine the 3 xpubs, into a single HD SHRINCS root secret, e.g. `shrincs_hd_secret = sha256("new_pq_ms_scheme" || sorted(xpub1,xpub2,xpub3))`
+* so the public\*\*\* output script descriptor to watch the wallet becomes:
+  `sortedmulti_singleshrincs(2,xpub1,xpub2,xpub3)`
+  * `[***]`: notice how this descriptor contains EC pubkeys but also the (single) root *secret* key for SHRINCS
+* The output scripts generated from this descriptor could use something like BIP360, and have two leaves in the script tree for spending. The first leaf could just be a 2of3 OP_CHECKSIGADD (schnorr) with the three child pubkeys. This leaf could have a PQ-tripwire. The second leaf could be also a 2of3 OP_CHECKSIGADD (schnorr) with the three child pubkeys *and* combined with a "singlesig" OP_SHRINCS for the child shrincs "pubkey".
+* this public\*\*\* output script descriptor could be put on an online PC for a watch-only wallet, or the watch-only wallet could use imported addresses (as in the singlesig cold signing I described earlier)
+* the paper backups at each (3) physical location would contain this public\*\*\* output script descriptor, and 1 of the 3 secret seeds
+
+Properties:
+
+* if any of the 3 physical locations is compromised, the OP_SHRINCS check can be passed,
+* but to pass the schnorr spending criteria, at least two locations need to be compromised
+* this gives protection against local gangster home invasions
+* if the NSA breaks down your door and they get any one of your backups, they would only need to *also* break schnorr/EC, and maybe they can do that. but maybe my threat model does not care.
+
+IMO this scheme would be useful if ECC has 80+ bits of security. i.e. if only nation states have large-enough classical computers or CRQCs to break ECC, but it cannot be done on widely available commercial hardware.
+
+---
+
+Sipa's ECC-world/PQC-world proposal however is not compatible with my geographically distributed toy scheme unfortunately :frowning:
+
+Hence my question is, if we want to forbid ECC OP_CHECKSIG (at any point, even after a tripwire), how to do HD multisig?
+
+[quote="sipa, post:1, topic:3288"]
+This particular case can be dealt with. If the ECC disabling semantics were instead “run script normally until the end, and then if at least one ECC signature was verified, but no SHRINCS signature was also verified, fail”.
+
+[/quote]
+
+I note that my toy scheme would work with those consensus restrictions.
+
+-------------------------
+

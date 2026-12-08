@@ -7,15 +7,15 @@
   "cooked": "<p>how much independent cryptanalysis has SHRINCS seen so far? the SPHINCS family has had a decade+ of scrutiny, and along the way people found attacks that called into question the claimed security of some earlier parameter sets. SHRINCS is built from well-understood <em>parts</em>, but there\u2019s some novelty in how they fit together.</p>\n<p>on the HSM point, is there a shipping HSM that can sign for the stateless path today? SHRINCS uses a parameter set outside the ones in FIPS 205. if the API lets you pick a parameter set from an enum, what do you pass it? i buy that vendors can reuse a lot of their implementation, but \u201callowing post-quantum HSMs to sign Bitcoin transactions\u201d reads to me like that works today.</p>\n<p>i get the appeal of the smaller signatures. the part i\u2019m trying to get a feel for is whether we understand this particular construction well enough yet to make it <em>the thing</em> for PQC in bitcoin.</p>\n<p>I\u2019m also a +1 on \u201cthis should support secp256k1\u201d. I would like to be able to add a post-quantum hedge without needing to also buy into a new curve. Also \u201cswitching ecc curves means that we can support yubi-keys\u201d sounds like we\u2019re trying to smuggle functionality into a must-pass appropriations bill. If we want to move to a different curve for ECC to get broader hardware compatibility, I think we should have that discussion (and frankly I\u2019m for it!). But I really think this proposal should be as close as possible to \u201cwe are adding an opt-in way to check PQC signatures and <strong>nothing else</strong>\u201d to get to rapid and wide-spread consensus</p>\n<p>Thank you all for putting this proposal together!</p>",
   "post_number": 16,
   "post_type": 1,
-  "posts_count": 25,
+  "posts_count": 33,
   "updated_at": "2026-12-08T03:47:01.994Z",
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
-  "incoming_link_count": 8,
-  "reads": 58,
-  "readers_count": 57,
-  "score": 141.6,
+  "incoming_link_count": 13,
+  "reads": 83,
+  "readers_count": 82,
+  "score": 201.6,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 6
+      "count": 8
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 6
+      "count": 8
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 6,
+  "reaction_users_count": 8,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

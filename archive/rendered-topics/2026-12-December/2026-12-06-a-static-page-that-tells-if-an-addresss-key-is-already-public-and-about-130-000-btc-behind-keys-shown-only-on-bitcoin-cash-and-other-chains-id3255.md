@@ -165,3 +165,25 @@ the list is at block 979,179 now, 9,075,386 addresses. the two gaps i gave numbe
 
 -------------------------
 
+hellostranger | 2026-12-08 11:05:09 UTC | #9
+
+@shridlock nice one for the update and for working through the labels, agree on not_listed as UNDETERMINED and on keeping "shown only on another chain" as its own signal rather than a chain-derived one.
+
+Since your mapping already matches BIP-362 would you take a small PR that adds a level and a reason to each entry in your list file? Then a wallet could read your list and show the same words as your page.
+
+I'll run it at 979,107 so the Bitcoin-only part compares like for like. Once it's done would you be up for reproducing it on your node? I can share the per-key BIP-362 classifier with you privately ahead of its release, and we could post the numbers together?
+
+-------------------------
+
+shridlock | 2026-12-08 14:58:10 UTC | #10
+
+glad you read the levels the same way
+
+people type their address into the page, so the page, the list and the code that builds it i keep to my own commits. a wallet needs no PR to show the same words as the page, it can read the list as it is. the format is in the readme and offline_check.py gives the four answers from it. the whole list is safer than pieces, several pieces asked from one place can single a wallet out
+
+a level per entry adds little. three of the four answers map to a level as in my last post, and "key is public" and "not in the list" have no entry to carry one. "key is on chain" can't name a level, it covers a key shown on bitcoin and one shown only on another chain
+
+my numbers at 979,107 by address kind are in that post too. thanks for offering the classifier, i'd rather keep the two counts apart, each from its own code. once yours are up they can sit side by side
+
+-------------------------
+

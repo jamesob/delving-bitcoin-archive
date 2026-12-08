@@ -7,7 +7,7 @@
   "cooked": "<p>Thanks for following up on it. 4,591 new addresses since May 2024 is the useful part for support. It means this isn\u2019t a 2017 split leftover, it still happens today, most likely through the mistaken sends and shared-key setups you described. That\u2019s worth telling users who assume \u201cnever spent from\u201d means \u201cnever exposed\u201d.</p>\n<p><a class=\"mention\" href=\"/u/hellostranger\">@hellostranger</a>, the BIP 362 mapping would help us too. A wallet label and a lookup page using the same level names would make the answer much easier to explain to users.</p>",
   "post_number": 7,
   "post_type": 1,
-  "posts_count": 8,
+  "posts_count": 10,
   "updated_at": "2026-12-07T14:02:00.946Z",
   "reply_count": 0,
   "reply_to_post_number": 5,
