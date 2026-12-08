@@ -7,7 +7,7 @@
   "cooked": "<p>Before rushing into a consensus change, let\u2019s demand a zero-knowledge proof from Anthropic demonstrating that they\u2019ve actually broken secp256k1 (see <a href=\"https://eprint.iacr.org/2024/267\" rel=\"noopener nofollow ugc\">this paper</a>).</p>\n<p>If they can\u2019t provide one, perhaps we should be more concerned about what\u2019s driving the rush in the first place.</p>\n<p>More generally, we should set a strong precedent here: claims of cryptographic emergencies that are not accompanied by independently verifiable evidence should be treated as potential attacks on Bitcoin\u2019s social layer.</p>",
   "post_number": 8,
   "post_type": 1,
-  "posts_count": 34,
+  "posts_count": 35,
   "updated_at": "2026-12-08T01:05:55.438Z",
   "reply_count": 0,
   "reply_to_post_number": null,

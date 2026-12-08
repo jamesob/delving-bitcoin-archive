@@ -7,7 +7,7 @@
   "cooked": "<blockquote>\n<p>SHRINCS is hash-based: it is designed so that its security rests only on SHA256, which Bitcoin already depends on in fundamental ways</p>\n</blockquote>\n<p>Why is this desirable? Would it be better to segregate the blast radius of a SHA256 break from a signature break?\nIn this case if SHA256 breaks both the UTXO set and the chain are compromised whereas if their security comes from different assumptions, then one can be used as the basis to carry forward, be it PoW change or a signature algo update.</p>",
   "post_number": 18,
   "post_type": 1,
-  "posts_count": 34,
+  "posts_count": 35,
   "updated_at": "2026-12-08T04:04:59.908Z",
   "reply_count": 0,
   "reply_to_post_number": null,

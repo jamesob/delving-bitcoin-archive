@@ -465,3 +465,23 @@ Note that this proposal can also be simplified into:
 
 -------------------------
 
+xstoicunicornx | 2026-12-08 15:33:55 UTC | #35
+
+Thank you for everyone's work on this proposal!
+
+[quote="AntoineP, post:1, topic:3338"]
+**Why no secp256k1?**
+
+Several of us previously advocated a post-quantum migration output type that retained a secp256k1 spending path, to be disabled if and when the CRQC threat materialized.
+
+The rationale was to ease migration by allowing users to preserve their existing ECC-based workflows with a static SHRINCS key as backup. Disabling ECC-only spending paths within the new output type was considered a distant and uncertain prospect. This approach also rested on the premise of widespread adoption of the migration output type.
+
+[/quote]
+
+Few things I am inclined to reframe here:
+- rationale for keeping secp256k1 is less about ease of migration and more about additive security with a curve we know and trust
+- disabling ECC-only spending paths within the new output type **IS STILL** considered a distant and uncertain prospect
+- widespread adoption is something this entire proposal requires to minimize damage in the event of PQC and not including secp256k1 will only hurt adoption
+
+-------------------------
+
