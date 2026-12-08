@@ -341,3 +341,11 @@ I'm not even opposed to making it a distinct spending option if people really wa
 
 -------------------------
 
+cykros | 2026-12-08 10:39:31 UTC | #23
+
+It doesn't seem to make sense to suggest that anyone who wants to use the most well tested, not proven to be broken signature scheme, has no ability to use SHRINCS. Rather than avoiding harm by confusion, the choice to leave secp256k1 out seems likely to avoid adoption of this address type. Especially because in addition to being two relatively more experimental signing methods, this also comes with larger transaction sizes.
+
+Having insurance against some possible quantum risk in the future is great, but if it leaves out existing functionality it's less like having a fire extinguisher behind glass and more like moving into the bomb shelter on a sunny day.
+
+-------------------------
+

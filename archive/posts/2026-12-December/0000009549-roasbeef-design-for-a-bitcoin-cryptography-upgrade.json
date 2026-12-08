@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"Chris_Stewart_5\" data-post=\"14\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/chris_stewart_5/48/296_2.png\" class=\"avatar\"> Chris_Stewart_5:</div>\n<blockquote>\n<p>If so, is it possible to just hash the SHRINCS key to get us back to the segwit format?</p>\n</blockquote>\n</aside>\n<aside class=\"quote no-group\" data-username=\"Chris_Stewart_5\" data-post=\"14\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/chris_stewart_5/48/296_2.png\" class=\"avatar\"> Chris_Stewart_5:</div>\n<blockquote>\n<p>If I understand the design correctly, there seems to be a key path similar to tapscript\u2019s with a SHRINCS key rather than a secp256k1 key.</p>\n</blockquote>\n</aside>\n<p>So in this case P2MR is basically Taproot, but without the exposed public key on chain. If you hash the key then force a reveal of that, the overhead is the same as if you just had a single-spend key in a leaf \u201chigh\u201d up in the tree. Your key path is just another leaf in the tapscript tree that you craft now. You can still only reveal that and no other leafs.</p>",
   "post_number": 19,
   "post_type": 1,
-  "posts_count": 22,
+  "posts_count": 23,
   "updated_at": "2026-12-08T06:04:29.989Z",
   "reply_count": 0,
   "reply_to_post_number": 14,

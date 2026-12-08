@@ -7,7 +7,7 @@
   "cooked": "<p>This design seems over-engineered. There\u2019s so many assumptions and opinions being made here.</p>\n<p>There\u2019s no proof secp256k1 has been compromised. Why exclude it? Why replace it with a completely different type of curve? One that may have the same undisclosed vulnerabilities of P-256?</p>\n<p>Why is the simple spending path forced into this complex hybrid construction? Most outputs don\u2019t hold enough funds worth attacking, even if secp256k1 is compromised. This design assumes ECC will disintegrate into nothing, therefore we need an elaborate tripwire scheme to switch atomically. Where does this assumption come from?</p>\n<p>Also, who is going to pay to break a NUMS key when it doesn\u2019t hold any money to begin with?</p>\n<p>It would be nice to fix taproot, so I am definitely for P2MR. Having SHRINCS as a signature type would also be nice. I don\u2019t think we need tripwires or a hybrid construction of signature schemes. If someone really wants this, they can write it as a spending script.</p>",
   "post_number": 11,
   "post_type": 1,
-  "posts_count": 22,
+  "posts_count": 23,
   "updated_at": "2026-12-08T01:50:40.316Z",
   "reply_count": 0,
   "reply_to_post_number": null,
