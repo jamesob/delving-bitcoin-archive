@@ -7,7 +7,7 @@
   "cooked": "<p>How is this better than P2MR with OP_CAT enabled in its leaves? We won\u2019t have infinite opportunities for upgrading bitcoin script, if we have any at all. So if not P2MR + GSR, why not P2MR + OP_CAT? What do we gain from OP_CHECKSHRINCS that we can\u2019t build ourselves with GSR or at least build in metaprotocols with trustless bridges using using OP_CAT?</p>",
   "post_number": 33,
   "post_type": 1,
-  "posts_count": 53,
+  "posts_count": 54,
   "updated_at": "2026-12-08T14:45:20.145Z",
   "reply_count": 0,
   "reply_to_post_number": null,

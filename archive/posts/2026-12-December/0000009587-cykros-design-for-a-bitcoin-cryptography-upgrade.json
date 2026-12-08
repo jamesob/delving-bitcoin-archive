@@ -7,7 +7,7 @@
   "cooked": "<p>Well put.</p>\n<p>I\u2019d like to see the P2MR element also have room for additional spending conditions as well, for drop in upgrades. P-521 could be one of these, or, perhaps, if we come up with a more efficient hashed based signature scheme, it\u2019d be a lot more elegant to simply add it to P2MR as is, rather than require another complex scheme.</p>\n<p>Choosing defaults to guide users is the role of the software itself; the protocol level change should leave room for flexibility. We should seek to keep these decisions separate: what Core chooses to do with this (to protect from confusion and footguns, among other things) need not limit what Bitcoin makes possible.</p>",
   "post_number": 29,
   "post_type": 1,
-  "posts_count": 53,
+  "posts_count": 54,
   "updated_at": "2026-12-08T12:28:04.222Z",
   "reply_count": 0,
   "reply_to_post_number": 25,
