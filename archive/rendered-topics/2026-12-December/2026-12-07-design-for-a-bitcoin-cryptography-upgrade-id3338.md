@@ -117,3 +117,9 @@ EDIT: nvm, I misunderstood the proposal: there's a single new segwit version, a 
 
 -------------------------
 
+sipa | 2026-12-08 00:14:38 UTC | #5
+
+Right (on the edit). it's P2MR, you can have as many branches as you want. The expectation would be that you have 0 or more ECC leaves, and (at least) 1 PQC leaf as an emergency backup in case ECC needs to be disabled.
+
+-------------------------
+
