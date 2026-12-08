@@ -882,7 +882,7 @@ There are also all the lost and unspendable UTXOs. Using your numbers for vBytes
 
 -------------------------
 
-ZmnSCPxj | 2026-12-08 20:18:53 UTC | #54
+ZmnSCPxj | 2026-12-08 20:27:59 UTC | #54
 
 [quote="hoppsann, post:52, topic:3338"]
 Now a new output type is being designed. Could its Merkle tree, every hash from leaf to root, combine two unrelated hash families at the same size, e.g. SHA-256 xor SHA3-256, or `H(SHA-256(x) || SHA3-256(x))`, as a hedge in case SHA-256 (or SHA-3) is broken?
@@ -895,6 +895,8 @@ More important than the single-output Merkle tree going to scripts is the raw Me
 Note that the news about the demise of SHA-2 is grossly exaggerated; near the tail end of the SHA-3 competition, NSA seemed to have reversed its judgment of how near to death SHA-2 is, but decided to go with selecting *SOME* SHA-3 winner anyway because a bunch of people got really invested in their algorithms.  It has been over a decade since and SHA-2 has remained secure, and the Keccak developers have been suggesting that the 24 rounds for the Keccak-based SHA-3 winner are ridiculously high and have presented a Keccak-based hash with 12 rounds and parallelized processing (similar to a Merkle tree on each Keccak block) to allow SIMD parallelism (though it may be less relevant in our case since we expect transactions to be in the kilobytes or less than a kilobyte, not megabytes; we can already always heavily parallelize on multiple transactions per block).
 
 I have also seen whispers that SHA-3 surprisingly is slightly more vulnerable to post-quantum attacks due to the invertible nature of the Keccak core, compared to the collapsing construction in SHA-2.  I am not enough of a cryptographer to even understand what those words mean.
+
+Edit: anyway... a chained SHA-2(SHA-3(x)) should be fine instead of an XOR of their outputs. The big bug-a-boo is that the Merkle tree root in the block header hash is a SHA-2 hash.  So the SegWit technique of creating another Merkle tree root and then committing to it in the coinbase will not work, because the commitment to the coinbase from the actual block header (i.e. the one that is actually signed by proof-of-work) is some number of SHA-2 operations.  I guess it depends on the exact weakness SHA-2 eventually gets, but as I understand it there is currently no hint of an inkling of a weakness in SHA-2 so far (beyond Grover, but SHA-2-256 is wide enough to make Grover still infeasible) so we would be guessing, really.
 
 -------------------------
 
