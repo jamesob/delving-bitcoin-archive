@@ -7,7 +7,7 @@
   "cooked": "<p><a class=\"mention\" href=\"/u/antoinep\">@AntoineP</a> maybe you should link this related post in the OP: <a href=\"https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts\">https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts</a>, I\u2019ve been pointed at after posting my first comment here.</p>\n<p>So something that was not obvious to me in the OP is why the separate leaf types, so my understanding is: it\u2019s just to make the tripwire works.</p>\n<p>I think then there could just be a 3rd leaf version that has no tripwire feature and let mix sig types</p>",
   "post_number": 94,
   "post_type": 1,
-  "posts_count": 96,
+  "posts_count": 97,
   "updated_at": "2026-12-09T13:56:44.428Z",
   "reply_count": 0,
   "reply_to_post_number": null,

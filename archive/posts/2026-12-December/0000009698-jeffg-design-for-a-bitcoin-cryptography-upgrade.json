@@ -7,7 +7,7 @@
   "cooked": "<blockquote>\n<p>What are the reasons for not choosing another curve with this property?</p>\n</blockquote>\n<p>There are no larger curves with the same endomorphism. It is possible to \u201cexpand\u201d secp256k1 to 384 or even 512 (see <a class=\"mention\" href=\"/u/roasbeef\">@roasbeef</a> and <a class=\"mention\" href=\"/u/calle\">@calle</a> repos doing exactly this from a few days ago), but those are completely new curves (same family as secp256k1 but not the same curve). Which, fwiw, is basically the same as secp256k1 was when satoshi chose it.</p>\n<p>To be honest, I\u2019m disappointed with the lack of discussion about other potential curves here. the issue (if it exists) is with 256-bit curves. decaf448 is one widely deployed, non-NIST/NSA, very well tested option that gives us larger security and keeps most/all of the schnorr-based features we want (frost, muSig, etc) with much higher security. Certainly doesn\u2019t have to be that one, but my point is that there is no need to trust NIST/NSA on anything and we still have options of well-used/tested curves.</p>\n<p>The idea of locking ourselves into shrincs (and hybrids) and adding a kill switch for ECC when we have absolutely no proof of a reduction in security seems crazy to me. I want to have options, that I can chose as more information becomes available, not a commandment from on high about what output to use.</p>",
   "post_number": 76,
   "post_type": 1,
-  "posts_count": 96,
+  "posts_count": 97,
   "updated_at": "2026-12-09T07:22:34.090Z",
   "reply_count": 0,
   "reply_to_post_number": 75,

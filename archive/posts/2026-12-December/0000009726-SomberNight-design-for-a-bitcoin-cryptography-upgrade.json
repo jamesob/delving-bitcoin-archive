@@ -7,7 +7,7 @@
   "cooked": "<p>(I am not a cryptographer either.) Unlike ECDSA, Schnorr has a security proof assuming the hardness of ECDLP.</p>\n<p>see <a href=\"https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0340.mediawiki?plain=1#L34\" rel=\"noopener nofollow ugc\">https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0340.mediawiki#L34</a></p>\n<p>AFAIU, Schnorr being broken implies ECDSA being broken.</p>",
   "post_number": 88,
   "post_type": 1,
-  "posts_count": 96,
+  "posts_count": 97,
   "updated_at": "2026-12-09T12:38:57.099Z",
   "reply_count": 1,
   "reply_to_post_number": 87,

@@ -7,7 +7,7 @@
   "cooked": "<p>for the sole reason we dont even know what problem this is intended to solve, if/when when have more details about what\u2019s possibly broken I\u2019ll agree to drop the ecdsa option, but at this point we just dont know and there is practically no cost to allowing it (but hey, I\u2019m not a cryptographer, just a guy that try to make a \u201cwallet\u201d with a not terrible UX)</p>",
   "post_number": 85,
   "post_type": 1,
-  "posts_count": 96,
+  "posts_count": 97,
   "updated_at": "2026-12-09T12:16:24.079Z",
   "reply_count": 1,
   "reply_to_post_number": 84,

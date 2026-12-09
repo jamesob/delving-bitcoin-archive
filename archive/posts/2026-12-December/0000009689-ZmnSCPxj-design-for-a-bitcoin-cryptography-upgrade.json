@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"Danblitz\" data-post=\"56\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/d/6bbea6/48.png\" class=\"avatar\"> Danblitz:</div>\n<blockquote>\n<p>I see many are doubting, but Is not just Antropic, Google / Apple / Microsoft are yanking ECDSA P-256 CA Certs in 3 months, Cloudflare changed their PQC timeline to 2027, I work in a big bank and we are mandated to move to PQC. I doubt is just collusion from all these big players, whatever was shown to them, was enough to make them act.</p>\n</blockquote>\n</aside>\n<p>In 2006 the NSA started the SHA-3 competition because of fears of the demise of SHA-2.</p>\n<p>Later it turned out those fears were not as well-founded as initially thought.  Two decades later, we continue to use SHA-2 with no issues.</p>\n<p>Google, Apple, and Microsoft are composed of fallible and corruptible human beings, too, possibly including human beings, in positions of authority capable of overriding technical expertise (\u201cwe are mandated to move to PQC\u201d), who are <em><strong>ALSO</strong></em> heavily invested in Anthropic and similar trash.</p>\n<p>(It is precisely that positions of authority are so corruptible that Bitcoin even exists as a project)</p>\n<p>Until the proof if publicly visible, we know nothing.</p>",
   "post_number": 70,
   "post_type": 1,
-  "posts_count": 96,
+  "posts_count": 97,
   "updated_at": "2026-12-09T05:48:48.663Z",
   "reply_count": 1,
   "reply_to_post_number": 56,

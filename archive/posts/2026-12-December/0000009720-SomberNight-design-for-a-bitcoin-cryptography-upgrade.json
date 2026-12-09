@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"pyth\" data-post=\"83\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/p/e99b99/48.png\" class=\"avatar\"> pyth:</div>\n<blockquote>\n<ul>\n<li>ecdsa / secp256k1</li>\n<li>schnorr / secp256k1</li>\n</ul>\n</blockquote>\n</aside>\n<p>I think it would be complete overkill to allow ECDSA in the new output type. Not even segwit v1 allows it. Why would you want it? Let\u2019s keep it \u201csimple\u201d, and only allow schnorr for the ECC part.</p>",
   "post_number": 84,
   "post_type": 1,
-  "posts_count": 96,
+  "posts_count": 97,
   "updated_at": "2026-12-09T12:06:19.613Z",
   "reply_count": 1,
   "reply_to_post_number": 83,
