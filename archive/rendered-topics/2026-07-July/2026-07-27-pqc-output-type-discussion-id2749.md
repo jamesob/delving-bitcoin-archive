@@ -2087,3 +2087,19 @@ I think this PQC migration, done right, should be a once in the lifetime and we 
 
 -------------------------
 
+gepittman | 2026-12-09 00:21:21 UTC | #52
+
+Building on #48 and #49, and keeping to output types per conduition's note:
+
+**What shridlock's numbers imply.** If \~64% of supply sits on never-spent hash-type outputs, most coins are already safe from long-exposure attacks today, and P2MR's edge over P2TRv2 is mainly about keeping that property after migration. The other side is capacity once a tripwire fires: with depth-2 script-path spends, inputs per 4M-WU block drop from \~17,000 (Schnorr) to roughly 230–1,000 depending on the PQ scheme. So getting coins into a PQ-capable output *before* any trigger matters more than per-spend cost afterward, which may favor whichever type wallets can adopt by default fastest. (Assumptions and a script are in the repo below; happy to take the size details elsewhere.)
+
+**On heirs and timelocked plans (**#49). Agreed, this is where "ECC disabled in the new output type" bites hardest. One wallet-side answer: make the default template a Schnorr leaf for everyday spends plus a dormant hash-based PQ leaf from the same seed, and give every timelocked or inheritance branch a PQ twin at setup time. SLH-DSA is stateless, so a pre-signed PQ fallback can be created alongside the Schnorr one while the owner can still sign. That works under either P2MR or P2TRv2, so a shared descriptor and derivation standard seems worth agreeing on whichever type ships first.
+
+**Tripwire claim form.** If the trigger lives in the output type, I'd argue the claim should be a successful BIP-340 check against the NUMS key, bound to the input's sighash, rather than an OP_RETURN revealing the discrete log, so a canary bounty can't be front-run. Draft rule (Spec A) and a prototype with test vectors: https://github.com/gepittman/btc-quantum-defense
+
+Open question: does anyone see a credible answer to miner withholding of the claim beyond Riard's chainwork-bonus idea?
+
+Disclosure: I wrote the draft with AI assistance (Claude) and reviewed and revised it myself; corrections welcome.
+
+-------------------------
+
