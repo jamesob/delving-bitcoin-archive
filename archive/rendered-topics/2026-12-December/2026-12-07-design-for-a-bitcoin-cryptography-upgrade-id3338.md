@@ -1150,7 +1150,7 @@ By the same token, SHRINCS is not immune, either, and may have a flaw that ECC d
 
 -------------------------
 
-ZmnSCPxj | 2026-12-09 05:44:51 UTC | #70
+ZmnSCPxj | 2026-12-09 05:46:29 UTC | #70
 
 [quote="Danblitz, post:56, topic:3338"]
 I see many are doubting, but Is not just Antropic, Google / Apple / Microsoft are yanking ECDSA P-256 CA Certs in 3 months, Cloudflare changed their PQC timeline to 2027, I work in a big bank and we are mandated to move to PQC. I doubt is just collusion from all these big players, whatever was shown to them, was enough to make them act.
@@ -1161,6 +1161,8 @@ In 2006 the NSA started the SHA-3 competition because of fears of the demise of 
 Later it turned out those fears were not as well-founded as initially thought.  Two decades later, we continue to use SHA-2 with no issues.
 
 Google, Apple, and Microsoft are composed of fallible and corruptible human beings, too, possibly including human beings, in positions of authority capable of overriding technical expertise, who are ***ALSO*** heavily invested in Anthropic.
+
+(It is precisely that positions of authority are so corruptible that Bitcoin even exists as a project)
 
 Until the proof if publicly visible, we know nothing.
 
