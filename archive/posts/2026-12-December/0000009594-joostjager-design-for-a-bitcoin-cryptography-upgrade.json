@@ -7,7 +7,7 @@
   "cooked": "<p>Each of the three schemes seems to hedge against something different: SHRINCS against quantum computers, secp256k1 against bugs in new code and anything specific to a new curve, and P-521 against a classical weakening of 256-bit curves. That may argue for composability, letting people combine them as they see fit, including all three as the ultimate hedge.</p>",
   "post_number": 31,
   "post_type": 1,
-  "posts_count": 68,
+  "posts_count": 70,
   "updated_at": "2026-12-08T13:39:05.748Z",
   "reply_count": 0,
   "reply_to_post_number": null,

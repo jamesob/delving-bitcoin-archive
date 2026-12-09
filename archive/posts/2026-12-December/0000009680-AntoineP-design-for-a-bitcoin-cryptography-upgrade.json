@@ -7,7 +7,7 @@
   "cooked": "<p>Thank you all for the numerous comments.</p>\n<p>One of them that stood out was a desire for options that continue to use battle-tested secp256k1. Our goal was to design ways to move off secp256k1 as confidence in its security appears to be reducing, so it was inconsistent to include a secp256k1 option.  However, the same does not apply to hybrids involving it, and their lack was poorly motivated and an oversight.</p>\n<p>An option that doesn\u2019t exclusively consist of cryptography novel to Bitcoin is appealing, and we\u2019ve updated the proposal above to include a P-521 + secp256k1 option inside the ECC leaf. That is a far more practical way to continue using secp256k1 than only in combination with SHRINCS. SHRINCS is intended to be the long-term secure backup option, but impractical for usage at scale due to size and lack of BIP32 xpubs or other features.</p>\n<p>The same addition is made to the PQC leaf, in the form of a SHRINCS + P-521 + secp256k1. This mirrors the options on the ECC side, but with a SHRINCS component added, so that ECC disabling means the exact same options remain apart from adding SHRINCS.</p>",
   "post_number": 65,
   "post_type": 1,
-  "posts_count": 69,
+  "posts_count": 70,
   "updated_at": "2026-12-09T03:41:44.491Z",
   "reply_count": 0,
   "reply_to_post_number": null,
