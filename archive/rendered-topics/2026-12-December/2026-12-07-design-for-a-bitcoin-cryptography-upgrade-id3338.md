@@ -1571,3 +1571,14 @@ The cost is roughly 100 extra bytes per ECC spend and a slightly higher lock-up 
 
 -------------------------
 
+kanzure | 2026-12-09 15:01:55 UTC | #97
+
+[quote="ZmnSCPxj, post:69, topic:3338"]
+By the same token, SHRINCS is not immune, either, and may have a flaw that ECC does not. My suggestion is to tripwire SHRINCS too, and disable version `a` if it triggers.
+[/quote]
+
+
+With regards to the idea of a tripwire applying to each new signature type, I wonder what would happen if somehow there was a simultaneous attack against all signature types, triggering the tripwires. If the tripwires were all mandatory then that would seem to be a very bad situation. Small coins, had the tripwires not been implemented or mandatory, might be able to survive in a world where an adversary could muster enough compute to attack the tripwires but otherwise might be unable to attack small coins to the same extent. But if the tripwires are mandatory and somehow all triggered at once, which yes is incredibly unlikely, then that would be an overwhelmingly bad scenario we voluntarily entered into. Our systems likely need to survive in public long into the far future. This seems to indicate that tripwires are less favorable, besides the aforementioned paternalistic issues with the concept.
+
+-------------------------
+
