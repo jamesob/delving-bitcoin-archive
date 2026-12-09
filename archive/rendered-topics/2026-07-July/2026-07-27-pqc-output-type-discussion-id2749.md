@@ -2074,3 +2074,16 @@ That is what we proposed in https://delvingbitcoin.org/t/design-for-a-bitcoin-cr
 
 -------------------------
 
+Danblitz | 2026-12-08 21:24:41 UTC | #51
+
+[quote="AntoineP, post:50, topic:2749"]
+I would argue it’s the entire value proposition of Bitcoin, users do not have to take periodic action to maintain the security of their coins. And many take advantage of that property today.
+
+[/quote]
+
+While I agree, I would not say is the entire value proposition, is one of value proposition that is more emergent than fundamental, but they will lose their coins anyway if they don't migrate. 
+
+I think this PQC migration, done right, should be a once in the lifetime and we go back to the value proposition, we knew the quantum migration was coming.
+
+-------------------------
+

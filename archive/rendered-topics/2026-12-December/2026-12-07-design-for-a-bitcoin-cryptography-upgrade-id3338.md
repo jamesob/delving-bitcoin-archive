@@ -915,3 +915,94 @@ On chaining: it covers preimages, which is the case above. A collision in the in
 
 -------------------------
 
+Danblitz | 2026-12-08 21:30:11 UTC | #56
+
+[quote="ZmnSCPxj, post:51, topic:3338"]
+The biggest L possible here is that Antrophic is just throwing shade at ECC to justify continued investment
+
+[/quote]
+
+I see many are doubting, but Is not just Antropic, Google / Apple / Microsoft are yanking ECDSA P-256 CA Certs in 3 months, Cloudflare changed their PQC timeline to 2027, I work in a big bank and we are mandated to move to PQC. I doubt is just collusion from all these big players, whatever was shown to them, was enough to make them act.
+
+-------------------------
+
+knotkedding | 2026-12-08 21:31:50 UTC | #57
+
+Can we get some type of explenation on this for people who are new to cryptography and encryption?
+
+I felt like I was reading a math problem in an alien language.
+
+I do understand this forum is dev centric.
+
+Thanks
+
+-------------------------
+
+shinobi | 2026-12-08 21:39:12 UTC | #58
+
+[quote="knotkedding, post:57, topic:3338"]
+Can we get some type of explenation on this for people who are new to cryptography and encryption?
+
+[/quote]
+
+Current Bitcoin keys provide 128 bits of security, which would require an infeasible amount of computation to break. The currently claimed attack that has not been disclosed is very likely something that would weaken that degree of security to something smaller, requiring less computation to crack. How much it does/could weaken that security is completely unknown.
+
+So as a response to that the proposal aims to implement a larger curve, which if the attack weakening security is severe would still leave that larger curve as secure in practice, plus the SHRINCS scheme which is not vulnerable to such types of attack.
+
+The core contentions so far seem to be whether to include the current curve as well as the larger one, and whether to include a feature with the ECC signatures that would render them consensus invalid/unusable if anyone was ever able to confirm a transaction proving the ability to break a NUMS point (public key) on that curve provably generated without a private key (this is so the mechanism for deactivating it would be an objectively provable one and not a subjective point debated socially).
+
+-------------------------
+
+tony | 2026-12-08 22:00:03 UTC | #59
+
+I appreciate the write-up.
+
+Will both P-521 and SHRINCS support conventional M-of-N multisig?
+
+Can we mix and match signature schemes (including secp256k1) within a multisig and combine them with timelocks?
+
+Are there any significant limitations compared to today's multisig capabilities?
+
+-------------------------
+
+conduition | 2026-12-08 23:30:13 UTC | #60
+
+[quote="reardencode, post:45, topic:3338"]
+@conduition your post seems to treat “broken” as a binary when that has essentially never been how a cryptographic primitive breaks. Instead they break progressively which means that there simply cannot ever be a binary “is broken” point at which we “should” disable it. Instead it will remain strong enough for some purposes (small vtxos in ark, for example) but not for others (large utxos in cold storage, for example) and the ever changing morass of hardware and software and market conditions will shift what it’s viable in ways we cannot foresee. Given our lack of a crystal ball, the only path forward is to provide bitcoin participants with suitable primitives for a variety of possible futures and then let them each choose their own threat model-based security configuration.
+[/quote]
+
+I'm aware of the concept of attack time/space complexity. By "broken" i was referring to the common idiom in signature schemes, where cryptographers generally consider anything that costs less than $2^{128}$ units of classical computation "work" to attack as insecure. That is NIST-I category security, the bare minimum under established standards.  
+
+I don't think Bitcoin should be willing to settle for less than that. In cryptography you want your system to be secure against the most capable attackers conceivable, not just today but decades from now. I don't think we should predicate the security of coin ownership on economics ("my coins cost more to steal than they're worth, so i'm safe, right?"), because such claims are hard to validate, and as you say, could change rapidly if the attack (or the hardware to pull it off) becomes cheaper. 
+
+[quote="AdamISZ, post:46, topic:3338"]
+Disagree with this premise. It would only make sense if there was nothing unique about this curve. But there is, to repeat myself:
+
+[quote="AdamISZ, post:41, topic:3338"]
+\[1\] in which we have to weigh the fact that secp256k1+sha256 has survived a trillion dollar bounty; and these are bearer assets unlike other primitives defending things which are not bearer assets of anything like that magnitude.
+
+[/quote]
+
+combined with the keyword in your description **potential** - it does in fact make sense to consider redeploying secp256k1 in response to a potential break of secp256k1.
+[/quote]
+
+Past performance does not predict future results.
+
+Almost every cryptosystem ever invented has been broken eventually, and many of those systems also withstood decades, sometimes centuries, of analysis with extremely high-stakes bounties, bounties worth more than mere money: Control of the lives and liberty of millions of people, of dynasties, and empires. 
+
+If you think there is something special about secp256k1 that makes it immune to cryptanalysis... i suggest you read a history book, or else find a proof that ECDLP is classically hard.
+
+Please don't believe that secp256k1, or any cryptosystem for that matter, is immune to cryptanalysis. Satoshi was prescient perhaps, but not omniscient.
+
+-------------------------
+
+Specter1 | 2026-12-08 23:35:40 UTC | #61
+
+To make the suggestion concrete, here is the design's diagram with the secp256k1 options added in green :
+
+![eea57158-7667-44ac-a470-ff59d4ba1e39|666x500](upload://kzdbIcew3qkGB9mnEnPUHsDfpr7.jpeg)
+
+No new leaf versions, just more options inside the existing two. Wallets could keep P-521 and SHRINCS + P-521 as defaults and leave secp256k1 as an advanced setting.
+
+-------------------------
+
