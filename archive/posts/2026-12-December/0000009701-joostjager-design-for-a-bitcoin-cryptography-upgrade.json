@@ -7,15 +7,15 @@
   "cooked": "<p>If one of the goals is to restore confidence in Bitcoin quickly, convergence might matter more than completeness. What reassures people is probably less the exact feature set and more seeing the community line up behind a plan, and every contested component delays that. So it may be reasonable to pick the smallest core with broad support, accepting that another change may be needed later.</p>",
   "post_number": 78,
   "post_type": 1,
-  "posts_count": 79,
+  "posts_count": 96,
   "updated_at": "2026-12-09T08:46:41.582Z",
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 22,
-  "readers_count": 21,
-  "score": 9.4,
+  "reads": 56,
+  "readers_count": 55,
+  "score": 31.2,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "If one of the goals is to restore confidence in Bitcoin quickly, convergence might matter more than completeness. What reassures people is probably less the exact feature set and more seeing the community line up behind a plan, and every contested component delays that. So it may be reasonable to pick the smallest core with broad support, accepting that another change may be needed later.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "If one of the goals is to restore confidence in Bitcoin quickly, convergence might matter more than completeness. What reassures people is probably less the exact feature set and more seeing the community line up behind a plan, and every contested component delays that. So it may be reasonable to pi&hellip;",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/78",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

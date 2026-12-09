@@ -7,15 +7,15 @@
   "cooked": "<p>After the update, secp256k1 only appears together with P-521, so adding SHRINCS on top of secp256k1 alone, which several people asked for, still isn\u2019t possible. It seems some people still trust secp256k1 and just want to add a SHRINCS escape hatch on top of it.</p>",
   "post_number": 77,
   "post_type": 1,
-  "posts_count": 79,
+  "posts_count": 96,
   "updated_at": "2026-12-09T08:26:22.375Z",
   "reply_count": 0,
   "reply_to_post_number": 65,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 21,
-  "readers_count": 20,
-  "score": 29.2,
+  "reads": 56,
+  "readers_count": 55,
+  "score": 51.0,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -48,7 +48,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": false,
@@ -69,11 +69,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

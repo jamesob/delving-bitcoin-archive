@@ -1295,3 +1295,279 @@ it does in fact make sense to consider redeploying secp256k1 in response to a po
 
 -------------------------
 
+darioAnongba | 2026-12-09 11:48:44 UTC | #80
+
+[quote="AntoineP, post:65, topic:3338"]
+we’ve updated the proposal above to include a P-521 + secp256k1 option inside the ECC leaf. That is a far more practical way to continue using secp256k1 than only in combination with SHRINCS.
+
+[/quote]
+
+Thank you for the update. That said, the new proposal is a bit frustrating. Bringing secp256k1 back only if it is forcibly tied to P-521 is not what people were asking for.
+
+This is me reiterating my arguments:
+
+1. Mandatory P-521 is pure speculation. The only primary documents we actually have to scrutinize are the US government/NSA announcement and the joint statement from Anthropic and OpenAI. Both explicitly recommend moving to *post-quantum* cryptography (which is the SHRINCS path). Neither proves that 256-bit curves are uniquely broken while 521-bit NIST curves remain safe. Forcing P-521 onto everyone is IMO an attempt to calm down fear and hysteria based on an unconfirmed assumption that a bigger curve buys us safety.
+2. This is paternalistic and non-neutral. Because the P-521 assumption is unproven speculation, a standalone secp256k1 leaf alongside SHRINCS is completely legitimate. If others want a P-521 leaf as an option, fine, let them have it (even if it is over-engineering IMO). What you shouldn't do is force users into a curve by refusing to allow a clean secp256k1 + SHRINCS path.
+3. The Tripwire is a non-starter by design. Embedding a consensus kill-switch that can be triggered by outside forces to disable spending paths is the same paternalistic mindset. Bitcoin should not ship consensus mechanisms that hand external actors a lever over protocol rules.
+
+We need a neutral upgrade, P2MR with a standalone secp256k1 leaf and a SHRINCS post-quantum fallback, without a Tripwire.
+
+[quote="conduition, post:71, topic:3338"]
+I would prefer not to deploy *any* new ECC until the attack’s severity is at least proven in ZK, if not fully published. Though I suspect i may be in the minority there.
+
+[/quote]
+
+You might be surprised that this stance is likely not the minority. I personally think it's the best one for the reasons mentioned above (keep secp256k1, so no new ECC + SHRINCS, easy and to the point of the NSA + AI labs warnings, no over-engineering, no speculation).
+
+-------------------------
+
+SomberNight | 2026-12-09 11:50:54 UTC | #81
+
+HD multisig wallets are not possible when using SHRINCS. This is because there is no bip32-like unhardened derivation for SHRINCS, so cosigners cannot share "xpubs" for SHRINCS with each other, so it is not possible to derive addresses without having all the secret keys.
+
+To somewhat side-step this limitation, we could use "k/n ECC + 1/n PQ" HD wallets. To spend from those, k cosigners need to sign using ECC (e.g. schnorr) AND any one of the cosigners need to sign with SHRINCS. This is secure against home invasions as long as the burglar cannot break ECC. So this scheme is true multisig for the ECC part but is actually singlesig for the SHRINCS part (but both parts need to sign to spend).
+
+However this scheme is not possible with the current draft soft fork proposal: if the tripwire activates and only PQC leaves remain, every sig must contain a SHRINCS part. Even without the tripwire, the current draft precludes this scheme as it splits the Leaf versions into two separate ECC leaves vs PQC leaves world, where neither world allows for leaves that can contain a mix of ECC-only sigs and PQC sigs.
+
+I think it would be better to allow more freely mixing ECC and PQC sigs in the same leaf version.
+If we wanted a tripwire, the restriction could be that leafs that contain a non-PQC OP_CHECKSIG must also contain a PQC OP_CHECKSIG (perhaps even unexecuted).
+
+see a bit more details here: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/15
+
+---
+
+Big thanks to everyone working on this draft btw.
+
+-------------------------
+
+zkchesterton | 2026-12-09 11:54:30 UTC | #82
+
+The thing that I don't get with the Tripwire's usefulness as a fork-consensor is that if difficulty in reaching consensus on a crypto switch-off (assuming that is even something we want to do) scales with how expensive it is to attack. From this perspective, the Tripwire is only useful precisely when you can least trust it to be tripped honestly and it can be most trusted to be tripped honestly precisely when it is the least useful.
+
+-------------------------
+
+pyth | 2026-12-09 11:56:33 UTC | #83
+
+Hi all, thanks for working on this,
+while I think it's very important some spend time digging this subject, I found the tone of the proposal and the (urging) communication around  it disproportionate, afaik it has been triggered by a wave of vagueposting from ppl/entities likely trying to "pump their stock", or possibly launching a social attack on bitcoin. This could also imo be a very bad precedent if few rumors on X are sufficient to retarget the focus of talented bitcoin contributors into changing core foundations of bitcoin.
+
+imho we should not even think to finalize nor activate such proposal until we have more informations about if/what's really broken, in my experience there is never a good solution to a vague problem.
+
+A few thoughts about the technical proposal itself:
+
+# secp256k1 and how sig scheme are bound to leaves
+
+I definitively think secp256k1 must be part of this new taproot version, and happy to see it has been added in the last edit, but imo the leaf version should not dictate which signature scheme is allowed in the leaf, I'd rather have one leaf version where each checksig opcode has a variant for each of these scheme:
+ - ecdsa / secp256k1
+ - schnorr / secp256k1
+ - SHRINCS
+ - P-521
+
+this way one could use a custom combination instead of being restricted to an "hardcoded" one, for instance a "single sig" wallet could have 2 leaves:
+ - a regular `secp256k1_schnorr(A)` leaf used as happy path as long as nothing is provably broken in this configuration (or in the cases where an attack is just not economicaly viable by a very high factor)
+- an "apocalypse backup" leaf like `and(secp256k1_schnorr(A), secp256k1_ecdsa(A'), shrinks(A''), p521(A'''))` where A/A'/A''/A''' are all (hardened) derived from the same mnemonic phrase, so the UX could be very similar to a "normal" single sig
+
+what I like about the backup is it also prevent something that seems not even considered in this proposal: the new proposed signatures schemes could be broken **before** secp256k1. imo this isn't a far fetched scenario especially if we pick a NIST curve. It also seems scaling better, we dont pay the price of heavier sigs until (or if) it's really necessary, for instance consolidating a bunch of 10_000 sats utxo will almost certainly never be at risk, so you could "safely" use the regular leave even if an attack was technically possible.
+
+# new crypto
+
+I'm not a cryptographer, so it's a bit hard for me to give an opinion, the only thing my gut tell me is whe should stay away of curves/scheme approved by entities that has a documented history related to introducing backdoors into crypto-primitives.
+
+# tripwire
+
+I can see why one could want this from a theorical POV, but I think it's a very bad idea in practice, there is no one-threshold-fit-all, and at least I expect to have a way to opt-out of the mechanism (like with a different leaf version), just let me decide whats best for me and pay the price for it
+
+As a last point, I'd like to say it's extremely hard to build good solutions/products on bitcoin for a simple reason: ppl working on the R&D of low level/protocol primitives are very often not the ones building the final product nor talking to users. Wallet/signing devices devs often need time to digest what the R&D guys conceptualized, and hit simple problems that are really hard to solve because some details/edge cases have been overlooked during the specification phase.
+
+So please don't rush things while nothing is provably broken: a wrong fix can have worse consequences than the initial problem.
+
+-------------------------
+
+SomberNight | 2026-12-09 12:06:19 UTC | #84
+
+[quote="pyth, post:83, topic:3338"]
+* ecdsa / secp256k1
+* schnorr / secp256k1
+
+[/quote]
+
+I think it would be complete overkill to allow ECDSA in the new output type. Not even segwit v1 allows it. Why would you want it? Let's keep it "simple", and only allow schnorr for the ECC part.
+
+-------------------------
+
+pyth | 2026-12-09 12:16:24 UTC | #85
+
+for the sole reason we dont even know what problem this is intended to solve, if/when when have more details about what's possibly broken I'll agree to drop the ecdsa option, but at this point we just dont know and there is practically no cost to allowing it (but hey, I'm not a cryptographer, just a guy that try to make a "wallet" with a not terrible UX)
+
+-------------------------
+
+SomberNight | 2026-12-09 12:18:05 UTC | #86
+
+[quote="pyth, post:85, topic:3338"]
+there is practically no cost to allowing it
+
+[/quote]
+
+Of course there is cost to it. Currently, in segwit v1, OP_CHECKSIG means schnorr, while in segwit v0 and legacy script, OP_CHECKSIG means ecdsa. If you want to allow both, we need new opcodes.
+
+-------------------------
+
+pyth | 2026-12-09 12:23:03 UTC | #87
+
+[quote="SomberNight, post:86, topic:3338"]
+If you want to allow both, we need new opcodes.
+
+[/quote]
+
+yes, my point is we should add new opcodes anyway, and to repeat myself, we dont really know the problem to solve, maybe it's absolutely useless, I'm trying to keep an open mind until we know if/what is broken
+
+-------------------------
+
+SomberNight | 2026-12-09 12:38:57 UTC | #88
+
+(I am not a cryptographer either.) Unlike ECDSA, Schnorr has a security proof assuming the hardness of ECDLP.
+
+see [https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0340.mediawiki#L34](https://github.com/bitcoin/bips/blob/0eb2775bd8fffe05fabc61a6a263db0f9f503a1a/bip-0340.mediawiki?plain=1#L34)
+
+AFAIU, Schnorr being broken implies ECDSA being broken.
+
+-------------------------
+
+pyth | 2026-12-09 12:42:35 UTC | #89
+
+[quote="SomberNight, post:88, topic:3338"]
+AFAIU, Schnorr being broken implies ECDSA being broken.
+
+[/quote]
+
+In this context I'd agree to not have ecdsa, but I'm just not sure it's interesting to discuss that at the moment, we dont even know what means "broken", it's potentially only a social attack on bitcoin
+
+-------------------------
+
+ZmnSCPxj | 2026-12-09 12:55:40 UTC | #90
+
+Let me counterpropose something and see if it gets better traction.
+
+To the point "look at my cryptosystem, all ye mighty, and despair" (i.e. all cryptosystems fail eventually), we should consider the design instead:
+
+* Use a TLV for public keys and signatures.
+  * The type indicates what cryptosystem to use. The length is the length of the pubkey / signature in that cryptosystem.
+    * Unrecognized types are accepted as "pass". This allows softforking in new cryptosystems later.
+  * Allow concatted pubkeys / signatures; `OP_CHECKSIG` and friends will consider this as "pass" if all pubkeys  and signature types it recognizes pass validation (and skip unrecognized cryptosystems).
+
+This is the better hedge, because we may eventually need to move to new cryptosystems.  Include all the things!  Use lattices!!!!  Use SHRINCS!  Use SHRINCS+secp256k1!  Use secp256k1+secp512k1!  Use lattices+SHRINCS!  Use novel crypto handrolled by a random person off the Internet!
+
+The point is to ease being able to transition Bitcoin into different new cryptosystems for public-private key cryptography.
+
+The above is for how things are validated at the SCRIPT layer.  However, there is also the consideration that ***different cryptosystems have different amounts of processing per byte of signature***.  So I also propose adding a ***variable weighting*** scheme.
+
+* Use a new SegWit version.  Let us call this SegWitv2.
+* At the SegWit `witness` field, we have a single hash committing to the `v2_witness` field.
+  * `v2_witness` is a new field that is not sent to pre-SegWitv2 peers.  Thus, to pre-SegWitv2 peers, `v2_witness` has a weight of 0, which is great because we can easily increase weights in a softfork but cannot decrease weights so easily.
+  * `v2_witness` has a type associated with each witness entry.  In the SCRIPT level, the stack is now typed and opcodes also validate the type associated with any stack inputs they consume.
+  * The types for `v2_witness` stack items are:
+    * General: these have a fixed, low weight per byte.  These are things like preimages, Merkle tree branch hashes in the Merkle tree existence proof.  I suggest making this lower than the current 1 WU / byte.
+    * Program: these have a fixed, medium weight per byte.  The SCRIPT revelation of the Merkle tree existence proof must be of this type, or else pre-SCRIPT validation fails.
+      * If we all suffer a brain injury, we can also add `OP_EVAL` which insists that its input program is of the Program type.
+    * Signature: these declare a claimed weight. In pre-SCRIPT validation we accept that weight as true provided it is equal to or higher than the weight of General-type.
+  * The type is ignored by most OPcodes.  However, `OP_CHECKSIG` and similar:
+    * Validate that the signatures have the Signature type.
+    * Will calculate the total weight of each cryptosystem type in the signature TLV sequence, add them up, and compare it to the claimed weight.  If the actual weight is greater than the claimed weight, fail validation.  For `OP_CHECKSIG`, `OP_CHECKMULTISIG` and `OP_CHECKSIGADD` these directly fail, not return a failure result on the stack!
+
+This allows us to define the weight per byte of different cryptosystems differently, as various cryptosystems may have different amounts of processing per byte of witness item.
+
+The `wtxid` commits to the SegWit `witness` stack, and with SegWitv2, the sole entry in the SegWitv0/v1 `witness` commits to the `v2_witness` stack.
+
+In particular I think we should really lower the weight of preimages compared to signatures, preimages have very little processing compared to signatures. They still need to be transmitted, so they cannot be order-of-magnitude lower, but I think they should still be lower (i.e. General types above).
+
+-------------------------
+
+pgoorha | 2026-12-09 12:55:38 UTC | #91
+
+Are you guys considering a a legacy signature sunset with a permanent recovery path here? Seems logical to have the deadline apply to spending with the old signature alone. A holder who can independently prove control of a specific coin keeps the right to claim it later. 
+
+1. You're giving holders somewhere safe to move by activating the new output type and giving wallets, hardware signers, and custodians time to support it. A holder should then be able to migrate, restore a backup, and spend from the new output before the clock starts. Your proposal alread addresses this first step and leaves legacy coins to a separate decision. 
+
+2. Then just publish one rule for everyone. Specify exactly which exposed legacy outputs it covers, the block height at which their old spending path closes, and the evidence nodes will accept afterward. Adopt those terms through Bitcoin’s consensus process. Apply them equally to a 2009 mining reward and any other output meeting the same criteria. No one needs to identify “Satoshi’s addresses.” 
+
+3. Give a nice generous window until the cutoff, whereby a holder can use the existing key to move the coins. Satoshi could do so without identifying himself or explaining the transfer. This is the opportunity available even to someone whose wallet generated independent keys and never had a master seed. 
+
+4. Then, at the cutoff, freeze each covered output that remains. Nodes enforcing the new rule reject a spend authorized solely by the retired signature. The output stays on the ledger. Recovering its old private key after that point becomes insufficient to move it.
+
+5. Then allow a claim at any later date under a published test. The claimant must prove knowledge of an independent secret already tied to that exact output. A possible example is a retained seed that generated its public key under a specified, vetted derivation rule. The proof must keep the secret private and bind authorization to the claimant’s chosen destination, so copying the proof cannot redirect the payment. We would need to concede that this route requires a reviewed proof system and only works for outputs with qualifying evidence. 
+
+6. Routinely let nodes verify the claim. A valid proof releases precisely the coins it covers. Otherwise, they remain frozen. A public writing sample, a convincing biography, or signatures from several old addresses confer no special entitlement. There is no tribunal and no exception for the founder. 
+
+For Satoshi, there are three outcomes. 1. Migrate before the deadline and retain control. 2. Return later with qualifying independent evidence and recover the particular coins it covers. 3. Do neither and the coins stay frozen. The remaining risk is theft *before* the cutoff, while the old signature still works. That is why the timing matters in both directions: holders need a fair chance to move, and delay leaves exposed keys spendable for longer.
+
+-------------------------
+
+show1225 | 2026-12-09 14:02:31 UTC | #92
+
+Unfortunately and structually, we have to somewhat rely on speculation as the government did not / will not disclose the detail but we have to move.
+
+What we can speculate from NSA's releases:
+
+1. 256-bit curves have already lost or will likely to lose the minimum 128 bit security (but are not practically attackable anytime soon).
+2. The attack is classical (not quantum)
+3. ECC and RSA have not degraded to be solvable by classical computers in polynomial or quasi-polynomial time (If so, their tone should be different.)
+
+In that case, P-521 will buy a lot more time than secp256k1, most provably until CRQC arrives.
+If you really doubt the security of P-521 curve, then you can hybrid P-521 and secp256k1.
+We could even use P-256 curves as a bumper.
+
+-------------------------
+
+roconnor | 2026-12-09 13:54:29 UTC | #93
+
+I haven't seen any discussion on the cost of P521 verification.  I know it is a bit early in the development cycle, but do we have any idea how much the P521 verification is going to cost on a per vByte basis in comparison to secp256k1?  In turn how is this going to affect block validation time, and block propagation time?
+
+My understanding is that, generally speaking signature verification scale cubically in the bitsize of the ECC curve while the on-chain data only varies linearly in the bitsize of the curve.  Thus P-521 is going to be around 4× more expensive to validate on a per vBtye basis and probably much worse in practice given how optimized secp256k1 is.
+
+The obvious alternative is P-384 which is cited as acceptable in the linked US government advisory. This would be *merely* 2.25× more expensive to validate on a per vBtye basis in theory, and again probably worse in practice. (as well as allowing users to have smaller transactions)
+
+Is this extra validation cost really going to be acceptable?  Do we need to pad these new ECC signatures to increase their weight?
+
+-------------------------
+
+pyth | 2026-12-09 13:56:44 UTC | #94
+
+@AntoineP maybe you should link this related post in the OP: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts, I've been pointed at after posting my first comment here.
+
+So something that was not obvious to me in the OP is why the separate leaf types, so my understanding is: it's just to make the tripwire works.
+
+I think then there could just be a 3rd leaf version that has no tripwire feature and let mix sig types
+
+-------------------------
+
+MattCorallo | 2026-12-09 14:02:26 UTC | #95
+
+Regarding the desires for a "choose your own adventure" approach to cryptography migration, I have a few comments.
+
+We want people to migrate to safety. We can't just look at the "let me make my own decisions" response but also have to look at what those decisions would be. A common refrain I've seen is "let me keep using secp256k1 bare, behind a hash, and maybe have a PQ leaf behind if because I don't think anyone will break that".
+
+I think this view entirely misses the risk profile we're in today. Let's imagine the ECDLP attack that (apparently) exists is similar in nature to the best known non-EC DLP attack. That would imply that there's some precomputation step that you do that's expensive and then each individual key you want to calculate the private key for is "free"! A hash ain't saving you there!
+
+The Bitcoin system only works as long as there's broad, easily-understandable confidence in the underlying assumptions the Bitcoin protocol relies on. A world where every wallet has its own nuanced assumptions that can't realistically be communicated to their users isn't a world where users are safe, nor is it a world where people can remotely trust Bitcoin (let alone self-custody!).
+
+An explicit goal at least I have here is to get to a point where "z-addresses means my funds are SAFU". Its easy to understand for bitcoiners who want to self-custody but don't live on X and spend all their waking hours learning about bitcoin, and easy for developers to deal with (rather than us pushing a million nuanced decisions about relative security of various cryptographic assumptions to the hundreds of wallet developers out there!)
+
+-------------------------
+
+Specter1 | 2026-12-09 14:04:15 UTC | #96
+
+Thanks for the update. I get the intent: secp256k1 is back via additive hybrids, and that answers a lot of the pushback.
+
+But it looks like we're trying to satisfy every part of the community by adding a leaf for each request. We're at five combinations, and people are already asking for more. Each one adds consensus code, test vectors, wallet support and audit surface. It also splits users into smaller, more fingerprintable groups, and since only the Merkle root is visible, it's one more way for a wallet to build a tree with no usable leaf.
+
+A smaller set could cover most of it:
+
+* **P-521 + secp256k1** for everyday spending
+* **SHRINCS + secp256k1** as the PQ fallback
+
+Given the time pressure, defaults will ship newer, less-reviewed code. Pairing each leaf with secp256k1 means a bug in the new primitive alone can't lead to theft. If a break is announced, users are already covered: P-521 and SHRINCS hold if secp256k1 weakens, and if it's quantum, the tripwire takes out the ECC leaf and everyone already has a PQ leaf to exit through.
+
+The cost is roughly 100 extra bytes per ECC spend and a slightly higher lock-up risk if a verifier wrongly rejects a valid signature. That seems a fair price for two leaves instead of five.
+
+-------------------------
+

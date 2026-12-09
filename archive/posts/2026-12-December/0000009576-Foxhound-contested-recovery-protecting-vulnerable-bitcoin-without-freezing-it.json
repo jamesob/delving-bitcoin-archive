@@ -13,8 +13,8 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 5,
-  "reads": 14,
-  "readers_count": 13,
+  "reads": 16,
+  "readers_count": 15,
   "score": 27.8,
   "yours": false,
   "topic_id": 3374,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "Bitcoin doesn't have to pick between freezing vulnerable coins and handing them to whoever cracks them first. Under Contested Recovery, anyone can still spend an exposed coin, but the spend waits two years in public. If a second, conflicting signature for the same coin turns up in that time, more than one party holds the key, the coin is burned and the challenger gets a bounty that grows with time.\n\nOwners whose keys are still safe keep everything. Thieves who crack a key end up in a race that usually does not give rise to profit.\n\n*This is a mechanism-design sketch, written so it can be picked apart.*\n\n## The core idea: prove compromise, not ownership\n\nOnce a key is cracked, the network can't tell the real owner from a thief, because both can produce valid signatures. What it *can* see is two conflicting signatures for the same coin. That shows at least two parties hold the key, or that the one holder chose to destroy the coin. In either case, nobody can safely be paid.\n\nSo instead of guessing who owns a coin, the protocol waits to see whether ownership is ever disputed:\n\n* **Undisputed for two years:** the spend goes through as normal.\n* **Disputed:** the coin is burned, and part of its value goes to the challenger as a bounty.\n\nFive rules:\n\n1. **Cutoff.** A fixed date marks every coin in a '*vulnerable address*' as *tainted*. Nothing changes before that date, so owners who move their coins to 'safe addresses' in time are never affected.\n2. **Claim.** After the cutoff, a tainted coin can still be spent. The spend is recorded publicly as a *claim*, but the coins stay locked for two years.\n3. **Counter.** While the coins are locked, anyone who signs a spend of the same coin to a different destination counters the claim. That signature proves they hold the key too. The first valid counter ends the claim.\n4. **Burn and bounty.** A countered coin is burned, apart from a bounty for the challenger. The bounty rises in a straight line from 0% at the claim to 100% at the end of the two years. It is paid on the date the claim would have been released.\n5. **Release.** If nobody counters within two years, the claim goes through in full.\n\n## The first cracker loses\n\nUnder these rules, being the first to crack a wallet is in the worst position to be in. A first cracker faces four problems:\n\n* **They pay the highest price.** Cracking only gets cheaper as hardware and algorithms improve. Whoever goes first pays the frontier cost, and every rival who follows pays less.\n* **Their capital is locked the longest.** They pay up front and can't be paid for at least two years. A rival who cracks the same key later waits only until the same release date, so their money is tied up for less time.\n* **A live owner can counter it for free.** If the owner still has the key, they can counter at any moment at no cost, and the thief gets nothing.\n* **Cost is below payout.** A party is unlikley to crack a wallet unless the coins inside are worth more than the cost to crack. In which case other parties are guarenteed a profitable counter as some point prior to the bounty reaching 100%.\n\n## Counter bounties settle at the cost of cracking\n\nCounters are worth making, but they only ever pay a little more than it costs to crack the key. The rising bounty sets up a price-discovery mechanism:\n\n1. The bounty on a claim climbs every day.\n2. As soon as it covers what a rival would pay to crack the key, someone has a profitable reason to crack and counter.\n3. Anyone who already holds the key, the original claimant included, knows that point is coming. They have to counter at or before it, or a rival takes the bounty.\n\nSo every countered coin pays out roughly the cost of cracking it at that moment, and no more. The rest of the coin is burned. Nobody earns a windfall, the most anyone gets is a normal return on the cracking work.\n\n## Owners recover in full until their key falls\n\nAnyone holding tainted coins gets 100% back as long as their key hasn't been compromised. They claim, nobody else can sign, and two years later the coins are theirs. Even after a key becomes crackable, the owner has an economic advantage that nobody else has, their key costs them nothing.\n\nThat advantage gives them the possibility to salvage value. Countered claims and bounty payouts are public, so the market cost of cracking each wallet type is visible as it falls. An owner whose own claim is approaching the point where countering pays can counter it themselves first. They keep the bounty earned up to then.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Bitcoin doesn\u2019t have to pick between freezing vulnerable coins and handing them to whoever cracks them first. Under Contested Recovery, anyone can still spend an exposed coin, but the spend waits two years in public. If a second, conflicting signature for the same coin turns up in that time, more th&hellip;",
   "truncated": true,
   "post_url": "/t/contested-recovery-protecting-vulnerable-bitcoin-without-freezing-it/3374/1",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

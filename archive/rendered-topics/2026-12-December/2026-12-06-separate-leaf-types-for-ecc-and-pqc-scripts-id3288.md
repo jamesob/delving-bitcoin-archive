@@ -486,3 +486,17 @@ It's a good point to raise. My immediate reaction was "but random self-reducibil
 
 -------------------------
 
+kloaec | 2026-12-09 11:42:20 UTC | #18
+
+I don't believe we should disable ECC, tripwire or not. Even within just this new output type.
+
+I'm happy with just new signature algorithm opcodes, so I can do what the first post is showing, without its constraints. The OP started the design with requirement of a tripwire, which IMHO should not even exist, so the design makes no sense to me.
+
+Watch-only -> don't trust random watchers?
+
+Co-signers -> same.
+
+Maybe before discussing the design, it would be worth discussing this primitive of the need for a tripwire at all.
+
+-------------------------
+
