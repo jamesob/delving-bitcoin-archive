@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"SomberNight\" data-post=\"88\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/sombernight/48/1003_2.png\" class=\"avatar\"> SomberNight:</div>\n<blockquote>\n<p>AFAIU, Schnorr being broken implies ECDSA being broken.</p>\n</blockquote>\n</aside>\n<p>In this context I\u2019d agree to not have ecdsa, but I\u2019m just not sure it\u2019s interesting to discuss that at the moment, we dont even know what means \u201cbroken\u201d, it\u2019s potentially only a social attack on bitcoin</p>",
   "post_number": 89,
   "post_type": 1,
-  "posts_count": 98,
+  "posts_count": 99,
   "updated_at": "2026-12-09T12:42:35.571Z",
   "reply_count": 0,
   "reply_to_post_number": 88,

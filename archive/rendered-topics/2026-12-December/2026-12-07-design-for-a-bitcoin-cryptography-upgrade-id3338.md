@@ -1588,16 +1588,16 @@ CAVEAT EMPTOR: Very early numbers, but looks like 3.6x per-byte verification tim
 
 -------------------------
 
-kloaec | 2026-12-09 15:43:04 UTC | #99
+kloaec | 2026-12-09 15:43:31 UTC | #99
 
 > An explicit goal at least I have here is to get to a point where “z-addresses means my funds are SAFU”. Its easy to understand for bitcoiners who want to self-custody but don’t live on X and spend all their waking hours learning about bitcoin, and easy for developers to deal with (rather than us pushing a million nuanced decisions about relative security of various cryptographic assumptions to the hundreds of wallet developers out there!)
 
 Yet Bitcoin Script lets you do things such as anyone can spend. Users don't play with opcodes, devs do.
 
 The people interacting here are the ones who will have to deal with these decisions later on, not end users.
-We already have to deal every day with users who decide to use Segwit instead of Taproot because of weird past design decisions, you can be 100% sure that the ones who will have to deal with user questions will be us, on the front lines, not the protocol designers. 
+We already have to deal every day with users who decide to use Segwit instead of Taproot because of weird past design decisions, you can be 100% sure that the ones who will have to deal with user questions will be us, on the front lines, not the protocol designers.
 
-All we want is the choice to use a post quantum algo in our taproot trees. As simple as that.
+All we want is the ability to use a post quantum algo in our taproot trees. As simple as that.
 
 -------------------------
 
