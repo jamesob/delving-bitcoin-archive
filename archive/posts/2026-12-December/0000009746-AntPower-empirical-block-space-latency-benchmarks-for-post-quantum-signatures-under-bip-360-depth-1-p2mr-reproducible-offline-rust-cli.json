@@ -15,7 +15,7 @@
   "incoming_link_count": 0,
   "reads": 1,
   "readers_count": 0,
-  "score": 0,
+  "score": 0.2,
   "yours": false,
   "topic_id": 3446,
   "topic_slug": "empirical-block-space-latency-benchmarks-for-post-quantum-signatures-under-bip-360-depth-1-p2mr-reproducible-offline-rust-cli",
