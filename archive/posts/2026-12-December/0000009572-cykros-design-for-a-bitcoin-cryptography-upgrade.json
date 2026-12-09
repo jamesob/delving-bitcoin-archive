@@ -7,7 +7,7 @@
   "cooked": "<p>It doesn\u2019t seem to make sense to suggest that anyone who wants to use the most well tested, not proven to be broken signature scheme, has no ability to use SHRINCS. Rather than avoiding harm by confusion, the choice to leave secp256k1 out seems likely to avoid adoption of this address type. Especially because in addition to being two relatively more experimental signing methods, this also comes with larger transaction sizes.</p>\n<p>Having insurance against some possible quantum risk in the future is great, but if it leaves out existing functionality it\u2019s less like having a fire extinguisher behind glass and more like moving into the bomb shelter on a sunny day.</p>",
   "post_number": 23,
   "post_type": 1,
-  "posts_count": 67,
+  "posts_count": 68,
   "updated_at": "2026-12-08T10:39:31.863Z",
   "reply_count": 0,
   "reply_to_post_number": null,

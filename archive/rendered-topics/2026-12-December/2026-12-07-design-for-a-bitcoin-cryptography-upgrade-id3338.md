@@ -1108,3 +1108,35 @@ We should just give users/developers options and let them decide how to custody 
 
 -------------------------
 
+ZmnSCPxj | 2026-12-09 05:27:58 UTC | #68
+
+[quote="tony, post:59, topic:3338"]
+Will both P-521 and SHRINCS support conventional M-of-N multisig?
+
+Can we mix and match signature schemes (including secp256k1) within a multisig and combine them with timelocks?
+
+Are there any significant limitations compared to today’s multisig capabilities?
+[/quote]
+
+By conventional do you mean `OP_CHECKMULTISIG` or similar? As I understand the proposal, all opcodes remain "the same" but the `OP_CHECK*SIG` opcodes will branch depending on the leaf script version, i.e. if you put a leaf version with `a` then the opcodes will check the public key, expecting either a SHRINCS pubkey, a SHRINCS pubkey concatted with P521 pubkey, or a SHRINCS pubkey concatted with P521 pubkey and secp256k1 pubkey, and check the signature input --- which must be concatted signatures as well, and all signatures validate.
+
+If you mean linear Schnorr signatures and MuSig2, P-521 is "just another" ECC, just larger, so the same Schnorr and MuSig2 maths will work. However, in practice you can only use leaf `b`, which has P521 or P521 concatted with secp256k1; I believe as a hash-based signature scheme SHRINCS is simply a no-go with what cryptographers would call "multisig" i.e. actually having multiple signers contribute partial signatures that a third-party with only public information can assemble into a fully validating signature that is indistinguishable from a single signer generated one.
+
+You can mix and match signature schemes but only to the extent of the version.  So:
+
+* version `a`, a `OP_CHECKMULTISIG` can have different pubkeys of any combination of the below:
+  * SHRINCS
+  * SHRINCS + P-521
+  * SHRINCS + P-521 + secp256k1
+* version `b`, a `OP_CHECKMULTISIG` can have different pubkeys of any combination of the below:
+  * P-521
+  * P-521 + secp256k1
+
+Note also that there is a "tripwire" for version `b`: that is, there is a point generated in a NUMS manner (basically, we will get some publicly-known string, hash it (likely with SHA-2-256), and use the hash as the X coord (or is it Y, I keep mixing them up) of a point to be used as pubkey) and if anyone can show a signature for that pubkey, consensus code will fail all version `b`s.  I believe this tripwire would be an secp256k1 point.
+
+(WARNING: the proposal is in flux and being edited in real time, so this explanation makes sense for the proposal AT THIS TIME, and might diverge if the proposal is edited again)
+
+The big loss here is the ability for "true multisig like your cryptographer made it" that is, the ability of multiple signers to create partial signatures that can be assembled into a full signature that is indistinguishable from a single-signer-generated one, which by my understanding is not possible in SHRINCS. You *could* use version `b` but there is a tripwire there.
+
+-------------------------
+

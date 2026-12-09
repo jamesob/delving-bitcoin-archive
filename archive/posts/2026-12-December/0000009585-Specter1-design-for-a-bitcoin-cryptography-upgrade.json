@@ -7,7 +7,7 @@
   "cooked": "<p>Reading the thread, most of the disagreement seems to be about how much people trust secp256k1 today, not about the tech. Nobody has shown a break. But if a real classical attack ever shows up, there won\u2019t be much time to react, and most coins will still be on secp256k1 because that\u2019s where they already are, it\u2019s the cheapest to spend, and people trust it.</p>\n<p>So I don\u2019t think it has to be either/or:</p>\n<ul>\n<li>P-521 as the default cheap spending leaf in wallets. Even under a classical attack on 256-bit curves it keeps a large margin, so the default stays safe in the bad case.</li>\n<li>secp256k1 as an opt-in leaf, not a default, for people who don\u2019t want to change and accept the risk. That\u2019s their call, not the protocol\u2019s, which also answers calle\u2019s confiscation concern. I\u2019d leave its disabling out of consensus (or make it an explicit opt-in flag) and have wallets always include a PQC leaf in the same tree.</li>\n<li>SHRINCS + P-521 as the hybrid for savings, as in the design. Both signatures must verify, so a bug or a break on either side alone isn\u2019t enough to steal funds, which matters while both are brand-new code in Bitcoin. A SHRINCS + secp256k1 hybrid could be offered as an option for those who\u2019d rather the second signature come from the curve with 15 years of real-world testing.</li>\n</ul>\n<p>If more leaf versions is the blocker, a curve-selection byte in the ECC and hybrid leaves could keep it manageable.</p>",
   "post_number": 27,
   "post_type": 1,
-  "posts_count": 67,
+  "posts_count": 68,
   "updated_at": "2026-12-08T12:11:47.382Z",
   "reply_count": 0,
   "reply_to_post_number": null,
