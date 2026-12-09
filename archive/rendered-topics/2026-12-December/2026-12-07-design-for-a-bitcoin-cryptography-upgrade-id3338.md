@@ -1582,3 +1582,9 @@ With regards to the idea of a tripwire applying to each new signature type, I wo
 
 -------------------------
 
+instagibbs | 2026-12-09 15:41:47 UTC | #98
+
+CAVEAT EMPTOR: Very early numbers, but looks like 3.6x per-byte verification time, for some basic optimizations.
+
+-------------------------
+

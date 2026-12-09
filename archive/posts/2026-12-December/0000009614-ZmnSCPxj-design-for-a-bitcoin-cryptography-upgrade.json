@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"roasbeef\" data-post=\"7\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/roasbeef/48/160_2.png\" class=\"avatar\"> roasbeef:</div>\n<blockquote>\n<p>May be jumping ahead a bit, but have y\u2019all started to work through some of the details here caused by the slightly awkward order size of P-521? Perhaps it\u2019s as simple as inserting SHAKE256 (reducing as needed) where applicable to obtain arbitrary output lengths for our uses?</p>\n</blockquote>\n</aside>\n<p>I believe this should be secure; essentially you would be doing SHAKE256 x3 and then truncating the 768-bit output to 512 bits, right?</p>\n<p>Not sure if relevant, the Keccak authors are <a href=\"https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-185.pdf\" rel=\"noopener nofollow ugc\">proposing a new usage of the Keccak construction with Merkle-tree-like constructions</a> (? as I understand it. I am not a real cryptographer) on the input data, which allows for potential SIMD parallelism.  Of course, we are likely going to be hashing tiny transactions (just a few blocks of Keccak input, like, 4? 5?) so not sure how much of a benefit that would be.</p>",
   "post_number": 39,
   "post_type": 1,
-  "posts_count": 97,
+  "posts_count": 98,
   "updated_at": "2026-12-08T16:26:59.775Z",
   "reply_count": 0,
   "reply_to_post_number": 7,
