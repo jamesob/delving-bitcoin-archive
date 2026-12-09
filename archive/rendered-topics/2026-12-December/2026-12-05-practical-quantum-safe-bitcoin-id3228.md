@@ -267,3 +267,11 @@ Couple of questions:
 
 -------------------------
 
+benedikt | 2026-12-09 03:45:52 UTC | #3
+
+1. You can store a single small seed and generate all secrets deterministically from it. 
+2. It is a one-time signature scheme with all the usual caveats. One interesting question (that I haven't investigated) is how much the security degrates on reused. In general this is considered a stop gap not a long term solution.
+3. Significantly cheaper
+
+-------------------------
+

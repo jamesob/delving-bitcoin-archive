@@ -1,6 +1,6 @@
 # Design for a Bitcoin cryptography upgrade
 
-AntoineP | 2026-12-07 22:58:47 UTC | #1
+AntoineP | 2026-12-09 03:38:51 UTC | #1
 
 Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter, Tim and I have been collaborating closely with the intention of producing BIP drafts (with code) for a proposal addressing the recently [claimed cryptanalysis breakthrough](https://www.anthropic.com/news/joint-statement-cryptography). We would like to share a concrete high level design around these lines.
 
@@ -10,15 +10,17 @@ We are not the only ones working on this. Building on the past few years of rese
 
 Thus, we propose a Merkle tree of Tapscript-like Scripts (like P2MR), with [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md) as a cornerstone, and a P-521 (secp521r1) option to ease adoption.
 
-SHRINCS is intended as a permanent foundation for Bitcoin’s signature security. P-521 complements it for as long as elliptic curves remain secure: it lets us maintain the properties of elliptic curves many of us rely on, such as small signatures, homomorphic key derivation (BIP32 xpubs and related schemes) and benefits from the community’s 15+ years of experience building on top of elliptic curves.
+SHRINCS is intended as a permanent foundation for Bitcoin’s signature security. P-521 complements it for as long as elliptic curves remain secure: it lets us maintain the properties of elliptic curves many of us rely on, such as small signatures, homomorphic key derivation (BIP32 xpubs and related schemes) and benefits from the community’s 15+ years of experience building on top of elliptic curves. For both options, a hybrid alternative is available that is additive with today's time-tested secp256k1. *(Edited)*
 
 This combination addresses immediate concerns about the security of 256-bit elliptic curves while providing a conservative foundation for Bitcoin’s long-term security in the face of future advances in cryptanalysis and emergence of cryptographically relevant quantum computers. It is consistent with the [US government advisories](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) and the actions of [Google](https://blog.google/security/keeping-https-connections-safe-in-chrome), [Microsoft](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge) and [OpenSSH](https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8).
 
 ### Details
 
-We propose introducing an output type that commits to the root of a Merkle tree of scripts (like P2MR), with two different leaf versions available. Signatures in the first leaf version (PQC leaves) are either SHRINCS, or a hybrid SHRINCS+P-521. Signatures in the second leaf version (ECC leaves) are P-521. ECC leaves may be disabled in a later soft fork if/when funds secured solely by P-521 are at imminent risk of being stolen, and this expectation is enshrined with a [Tripwire](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=@wuille.net/) to disable that leaf version. Therefore wallets must provide a SHRINCS spending path to prevent funds from becoming unspendable if/when this soft fork is deployed or the Tripwire is tripped.
+We propose introducing an output type that commits to the root of a Merkle tree of scripts (like P2MR), with two different leaf versions available. Signatures in the first leaf version (PQC leaves) are either SHRINCS, a hybrid SHRINCS+P-521, or a hybrid SHRINCS+P-521+secp256k1. Signatures in the second leaf version (ECC leaves) are P-521 or P-521+secp256k1. ECC leaves may be disabled in a later soft fork if/when funds secured solely by P-521 are at imminent risk of being stolen, and this expectation is enshrined with a [Tripwire](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=@wuille.net/) to disable that leaf version. Therefore wallets must provide a SHRINCS spending path to prevent funds from becoming unspendable if/when this soft fork is deployed or the Tripwire is tripped.
 
-![image|688x500](upload://tXUuu4fnJW0FRBGpeWHTX7oxVgP.png)
+![new_output_design|601x500](upload://tvNBUXD3uQcIXQ3hcVE9NjyEOQR.png)
+
+*(Edited)*
 
 ### Rationale
 
@@ -73,6 +75,10 @@ SHRINCS is hash-based: it is designed so that its security rests only on SHA256,
 **Why a P2MR construction instead of a Taproot construction?**
 
 The design of Segwit forbids non-segwit outputs from having witness data and witness programs are limited to 40 bytes. As we intend not to offer secp256k1 signatures in this output type, a Taproot construction is not feasible. Using longer witness programs would either require a hardfork or new segwit-like soft fork including a new wtxid format, new P2P messages, transaction serialization, and more.
+
+### Edits
+
+2026-12-08: add a hybrid secp256k1 option to both leaf versions.
 
 -------------------------
 
@@ -1003,6 +1009,102 @@ To make the suggestion concrete, here is the design's diagram with the secp256k1
 ![eea57158-7667-44ac-a470-ff59d4ba1e39|666x500](upload://kzdbIcew3qkGB9mnEnPUHsDfpr7.jpeg)
 
 No new leaf versions, just more options inside the existing two. Wallets could keep P-521 and SHRINCS + P-521 as defaults and leave secp256k1 as an advanced setting.
+
+-------------------------
+
+reardencode | 2026-12-09 01:26:06 UTC | #62
+
+Just to be perfectly clear: if the new output type has *mandatory* tripwire on plain elliptic curve signature script types, I personally will not migrate to it. I suspect there are many like me who don't want the choice of when we switch to 10x the spending cost for our outputs dictated by outside forces. We want options to secure our coins (and our separate wallets with different security concerns) as we see fit.
+
+-------------------------
+
+Specter1 | 2026-12-09 02:35:58 UTC | #63
+
+> Past performance does not predict future results.
+>
+> Almost every cryptosystem ever invented has been broken eventually, and many of those systems also withstood decades, sometimes centuries, of analysis with extremely high-stakes bounties, bounties worth more than mere money: Control of the lives and liberty of millions of people, of dynasties, and empires.
+>
+> If you think there is something special about secp256k1 that makes it immune to cryptanalysis… i suggest you read a history book, or else find a proof that ECDLP is classically hard.
+>
+> Please don’t believe that secp256k1, or any cryptosystem for that matter, is immune to cryptanalysis. Satoshi was prescient perhaps, but not omniscient.
+
+If no cryptosystem should be considered immune, that argues for combining primitives, which the hybrid leaf already does well with SHRINCS + P-521, a flaw on one side alone isn't enough to steal funds, so it makes a sound default.
+
+I'd just keep SHRINCS + secp256k1 available next to it, as an advanced setting.Some users and businesses will want to keep the curve they already trust and that their signers and tooling support, adopting one new primitive instead of two, and without that option many would simply stay on today's output types with no PQC leaf at all. Bringing them into P2MR gives them a SHRINCS exit that doesn't require revealing their secp256k1 key, which means fewer unprotected coins for everyone if a break does come.
+
+-------------------------
+
+onedigitmoney | 2026-12-09 03:00:27 UTC | #64
+
+I have some questions on the requirement that wallets provide a SHRINCS spending path so funds stay spendable if the P-521 leaves are disabled.
+
+I ran a hazard analysis on the design using STPA (System-Theoretic Process Analysis) (*Leveson and Thomas, STPA Handbook, 2018*), a safety-engineering method that looks for losses that occur when every component works as specified but a control loop lacks feedback. Three wallet-side questions arose from this, which I can't find raised through post 59. None depends on whether the claimed break is real.
+
+**1. What does a mnemonic restore need in order to regenerate the SHRINCS leaf?**
+
+In the SHRINCS draft, `shrincs_keygen` takes a 48-byte seed and a two-byte `sf_structure` (shape, depth), and the public key is `pk_seed || sl_root || sf_root`. So the public key depends on the tree structure chosen at key generation. The serialized secret key carries `sf_structure`, which covers key import. It does not cover the usual wallet case, where the backup is a mnemonic.
+
+Hypertree pruning adds a second dependency. The draft says implementations that prune "must reproduce the same pruning strategy when regenerating a key," the write-up it cites says a pruning signer derives a different public key from the same secret, and the pruning choices are not in the serialized key. On top of that, the output commits to a script tree whose layout the wallet also chose.
+
+So a mnemonic alone does not determine an address. A wallet that regenerates with different defaults shows a zero balance, which at least is visible. The worse case is a wallet that takes public keys from a descriptor or watch-only file. It finds the coins and spends through the P-521 leaf, so the restore looks complete, while the SHRINCS key it would generate does not match the leaf. Nothing reveals that until the ECC leaves are disabled.
+
+Is a wallet BIP planned that pins derivation from a wallet seed, default shape and depth, and pruning (or forbids pruning for seed-derived keys), and that requires a signer to check its regenerated public key against the one in the leaf?
+
+**2. How does an owner confirm the fallback is live before it is the only path?**
+
+An address is a hash of the tree, so nothing visible shows whether it contains a SHRINCS leaf, and only a signature shows that the leaf is one the owner's signer can use. A wallet that spends through P-521 never produces that signature. Before disabling, finding a dead leaf costs one ECC spend into a repaired wallet. Afterward there is no remedy. As drafted, the first real test of each wallet's fallback comes in the period when failure is permanent.
+
+Two suggestions:
+
+* A signer self-test before first showing an address from a tree: regenerate the SHRINCS key, rebuild the root from the complete leaf set, and make and verify a stateless signature off-chain.
+* One small spend through the SHRINCS leaf at onboarding and after any restore. These spends would also give an on-chain measure of how much of the installed base has a proven fallback, which a later disabling decision has no way to know today.
+
+**3. Does "static SHRINCS key as backup" mean one key across many addresses?**
+
+The state-management guide's simplest defense against counter reuse is a unique SHRINCS key per address. SHRINCS has no xpub-style public derivation, so a watch-only wallet cannot make fresh keys on its own, which pushes toward one static key.
+
+The post offers the P-521 hybrid as the hedge for implementation problems in stateful use. That hedge holds only while P-521 does. Once ECC leaves are disabled, every spend is SHRINCS, the stateful path is about 10.5 times smaller, the hybrid adds nothing, and a static-key wallet cannot use the fresh-address defense either.
+
+Is the intended guidance that static fallback keys sign stateless only? Or that signers export batches of per-address SHRINCS keys to watch-only software?
+
+*Disclosure: I used an AI model (Claude) to help run the analysis and read the drafts. Corrections welcome. I have a full analysis document I can point to, but my posts have been hidden when trying to submit this, and I suspect it may be due to links in the document. So I can post the full analysis as a follow-up if anyone is interested.*
+
+-------------------------
+
+AntoineP | 2026-12-09 03:41:44 UTC | #65
+
+Thank you all for the numerous comments.
+
+One of them that stood out was a desire for options that continue to use battle-tested secp256k1. Our goal was to design ways to move off secp256k1 as confidence in its security appears to be reducing, so it was inconsistent to include a secp256k1 option.  However, the same does not apply to hybrids involving it, and their lack was poorly motivated and an oversight.
+
+An option that doesn't exclusively consist of cryptography novel to Bitcoin is appealing, and we've updated the proposal above to include a P-521 + secp256k1 option inside the ECC leaf. That is a far more practical way to continue using secp256k1 than only in combination with SHRINCS. SHRINCS is intended to be the long-term secure backup option, but impractical for usage at scale due to size and lack of BIP32 xpubs or other features.
+
+The same addition is made to the PQC leaf, in the form of a SHRINCS + P-521 + secp256k1. This mirrors the options on the ECC side, but with a SHRINCS component added, so that ECC disabling means the exact same options remain apart from adding SHRINCS.
+
+-------------------------
+
+Jane | 2026-12-09 04:49:43 UTC | #66
+
+How about we just let people choose instead of trying to force action on a user?
+
+![common_sense|601x500](upload://5Y9Q4ly5xNohsj7ZMPihWIF147v.png)
+
+Lets see how many people are going to trust a new curve when they're given the option not to. Just simply give the option of a PQ path and leave the current path alone, if users want to upgrade, then upgrade, if not, then lose your coins. Simple as that?
+
+-------------------------
+
+benthecarman | 2026-12-09 04:55:24 UTC | #67
+
+[quote="conduition, post:42, topic:3338"]
+Tripwire is not meant to prevent theft - it is meant as a ‘sword of damocles’ which provably threatens anyone who might think they could rely solely on ECC for spending. The idea is to demonstrate conclusively that the pure ECC spending path *will* be disabled eventually, so you better damn well have a PQ leaf available for when that happens.
+
+Without Tripwire, any future EC disabling softfork could be labeled as confiscatory, so if you can agree that we may someday need to disable ECC in the new output type, you should also want tripwire on it to make that practically possible in future consensus debates
+
+[/quote]
+
+This just feels paternalistic and unneeded imo. If we aren't disabling ECC globally, why do we need to for just this script type. It is just being used a forcing function to make people add a PQ leaf. If we want to take that stance, why don't we add trip wires for OP_SHA1 and OP_RIPEMD160 too?
+
+We should just give users/developers options and let them decide how to custody their coins.
 
 -------------------------
 
