@@ -158,3 +158,15 @@ I would be interested in whether institutional independence could become an expl
 
 -------------------------
 
+ariard | 2026-12-09 00:26:22 UTC | #7
+
+An actor with a private cryptanalytic advantage maneuvering to introduce a scheme against which it possesses an advantage, is never guaranteed that another equally sophisticated actor won't find the advantage due to strong intimacy with the underlying mathematical structure of the scheme. It's math after all so it's a risky calculus. It might have already happened in the non-bitcoin world.
+
+I'm fine and I've visited most of the major countries in the world, some which are quoted. Though realistically, the Bitcoin developer community, that we like or we don't like this fact and here I'm aiming to say something with a neutral tone, has been mostly coming up from Western countries (one can check where past developers meeting did happen to convince oneself of such situation). Therefore, there is a bit more of familiarity with some class of cryptosystems.
+
+To be frank, speaking of diversity of competing strategic interests as a criterion to retain a more diverse set of cryptosystems I'm unsure about the worthiness of it. One should keep a belief in the universality of mathematics, that *A is A* equivalently in the West, in Russia, in China, or whatever. Our criteria of cryptosystem selection should be based on common logic and mathematics, and I think it's philosophically suiting better Bitcoin, that anyone in the world should be able to apprehend its axioms indistinctly of one's origin, or the axiom origins.
+
+In my view, the path forward is more nurturing cryptosystems coming from different mathematical families, systems that any Bitcoiner in the world can evaluate against universal criterias of validity. A  of crowd of cryptographers and Bitcoiners able to reason independently on the soundness of each cryptosystem weighed for adoption will always sounds better to me that a handful of independent institutions doing said evaluation work.
+
+-------------------------
+
