@@ -1274,3 +1274,24 @@ If one of the goals is to restore confidence in Bitcoin quickly, convergence mig
 
 -------------------------
 
+AdamISZ | 2026-12-09 10:14:30 UTC | #79
+
+[quote="conduition, post:60, topic:3338"]
+Past performance does not predict future results.
+
+Almost every cryptosystem ever invented has been broken eventually, and many of those systems also withstood decades, sometimes centuries, of analysis with extremely high-stakes bounties, bounties worth more than mere money: Control of the lives and liberty of millions of people, of dynasties, and empires.
+
+[/quote]
+
+Yes that is strong evidence that everything fails eventually. However it is a non-sequitur to go from "because everything fails eventually, therefore this thing which has withstood attack for X years is likely to break soon" - the opposite is the correct deduction, if anything. The comparison is not between "this thing that has withstood attack for X years but has no security proof" and "this other thing that is new, but has a security proof" - if we are comparing secp256k1 and a 512 bit curve alternative. The tradeoff is "this thing which has withstood attack for X years and has no security proof" and "this other thing that clearly theoretically is stronger but has not been tested, and has no security proof". It's not at all unreasonable to land on the latter, but notice that my point was very specifically:
+
+[quote="AdamISZ, post:46, topic:3338"]
+it does in fact make sense to consider redeploying secp256k1 in response to a potential break of secp256k1.
+[/quote]
+
+... *consider* : remember I was responding to your claim that it is illogical to *consider* redeploying secp256k1. Again, it's not illogical, I reject the premise, as per this reasoning.
+
+(To be clear there are other reasons some people are advocating for secp256k1's inclusion, too, but I don't think this one is to be ignored either).
+
+-------------------------
+

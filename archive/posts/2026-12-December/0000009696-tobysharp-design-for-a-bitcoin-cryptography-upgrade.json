@@ -7,7 +7,7 @@
   "cooked": "<p>Great work, thanks for the proposal. Just one question.</p>\n<p>I see that, unlike secp256k1, P-521 doesn\u2019t have the GLV endomorphism property, which leads to an important efficiency optimization in validation. What are the reasons for not choosing another curve with this property?</p>\n<p>Thanks.</p>",
   "post_number": 75,
   "post_type": 1,
-  "posts_count": 78,
+  "posts_count": 79,
   "updated_at": "2026-12-09T07:09:53.077Z",
   "reply_count": 1,
   "reply_to_post_number": null,

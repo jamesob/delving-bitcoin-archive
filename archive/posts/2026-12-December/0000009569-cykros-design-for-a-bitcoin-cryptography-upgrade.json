@@ -7,7 +7,7 @@
   "cooked": "<p>Possible. Might be. Feeling good.</p>\n<p>These are not words that evoke confidence when constructing the rationale to make changes.</p>\n<p>Especially when nothing has even come close to suggesting that a hashed secp256k1 key that hasn\u2019t been reused is in any way threatened by any of the yet unsubstantiated claims put out by at best dubious sources.</p>\n<p>I\u2019m not even opposed to making it a distinct spending option if people really want, but implenting P2MR and SHRINCS as separate upgrades that can be used modularly together seems the careful path forward. Throwing P-521 as another spending path, if there\u2019s demand for it, would definitely make me bristle a lot less.</p>",
   "post_number": 22,
   "post_type": 1,
-  "posts_count": 78,
+  "posts_count": 79,
   "updated_at": "2026-12-08T10:24:52.676Z",
   "reply_count": 0,
   "reply_to_post_number": 17,
