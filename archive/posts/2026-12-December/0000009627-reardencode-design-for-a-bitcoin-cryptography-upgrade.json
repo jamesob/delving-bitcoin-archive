@@ -7,15 +7,15 @@
   "cooked": "<p><a class=\"mention\" href=\"/u/conduition\">@conduition</a> your post seems to treat \u201cbroken\u201d as a binary when that has essentially never been how a cryptographic primitive breaks. Instead they break progressively which means that there simply cannot ever be a binary \u201cis broken\u201d point at which we \u201cshould\u201d disable it. Instead it will remain strong enough for some purposes (small vtxos in ark, for example) but not for others (large utxos in cold storage, for example) and the ever changing morass of hardware and software and market conditions will shift what it\u2019s viable in ways we cannot foresee. Given our lack of a crystal ball, the only path forward is to provide bitcoin participants with suitable primitives for a variety of possible futures and then let them each choose their own threat model-based security configuration.</p>\n<p>Let\u2019s actually do something productive with the activation energy provided by these vagueposters and move forward with a less controversial proposal that isn\u2019t predicated on assumptions about the future that we cannot defend.</p>\n<ol>\n<li>p2mr</li>\n<li>shrincs</li>\n<li>secp256k1</li>\n<li>a &gt; 300-bit Koblitz or brainpool curve</li>\n</ol>",
   "post_number": 45,
   "post_type": 1,
-  "posts_count": 70,
+  "posts_count": 78,
   "updated_at": "2026-12-08T17:52:41.124Z",
   "reply_count": 1,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 68,
-  "readers_count": 67,
-  "score": 68.6,
+  "reads": 78,
+  "readers_count": 77,
+  "score": 85.2,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 3
+      "count": 4
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 3
+      "count": 4
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 3,
+  "reaction_users_count": 4,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

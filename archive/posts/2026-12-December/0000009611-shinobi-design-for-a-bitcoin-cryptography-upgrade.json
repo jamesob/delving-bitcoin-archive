@@ -7,15 +7,15 @@
   "cooked": "<p>Just want to voice succinct agreement with calle on retaining secp256k1 Schnorr signatures without a kill switch. I personally wouldn\u2019t have an issue with a tripwire existing in abstract as long as it was opt-in in a way where users who wished to retain ECC/256k1 could if they chose to, but being mandatory is something that would be a deal-breaker for me in terms of using personally.</p>",
   "post_number": 36,
   "post_type": 1,
-  "posts_count": 70,
+  "posts_count": 78,
   "updated_at": "2026-12-08T15:34:43.545Z",
   "reply_count": 0,
   "reply_to_post_number": 20,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 83,
-  "readers_count": 82,
-  "score": 41.6,
+  "reads": 97,
+  "readers_count": 96,
+  "score": 43.6,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -48,7 +48,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": false,
@@ -69,11 +69,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

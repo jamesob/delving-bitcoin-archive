@@ -7,15 +7,15 @@
   "cooked": "<p>Just to be perfectly clear: if the new output type has <em>mandatory</em> tripwire on plain elliptic curve signature script types, I personally will not migrate to it. I suspect there are many like me who don\u2019t want the choice of when we switch to 10x the spending cost for our outputs dictated by outside forces. We want options to secure our coins (and our separate wallets with different security concerns) as we see fit.</p>",
   "post_number": 62,
   "post_type": 1,
-  "posts_count": 70,
+  "posts_count": 78,
   "updated_at": "2026-12-09T01:26:06.009Z",
   "reply_count": 0,
   "reply_to_post_number": 61,
   "quote_count": 0,
   "incoming_link_count": 3,
-  "reads": 26,
-  "readers_count": 25,
-  "score": 34.6,
+  "reads": 46,
+  "readers_count": 45,
+  "score": 53.6,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -48,7 +48,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": false,
@@ -69,11 +69,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

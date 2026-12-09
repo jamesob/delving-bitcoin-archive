@@ -1168,3 +1168,109 @@ Until the proof if publicly visible, we know nothing.
 
 -------------------------
 
+conduition | 2026-12-09 06:13:41 UTC | #71
+
+[quote="ZmnSCPxj, post:70, topic:3338"]
+Until the proof if publicly visible, we know nothing.
+[/quote]
+
+On that much we can certainly agree. I suppose the debate is mostly around what we should be spending our limited resources working on in the meantime. I would prefer not to deploy *any* new ECC until the attack's severity is at least proven in ZK, if not fully published. Though I suspect i may be in the minority there. 
+
+[quote="ZmnSCPxj, post:69, topic:3338"]
+By the same token, SHRINCS is not immune, either, and may have a flaw that ECC does not. My suggestion is to tripwire SHRINCS too, and disable version `a` if it triggers.
+[/quote]
+
+This is a very interesting question... SHRINCS reduces to not a single assumption, but a set of weak assumptions on truncated SHA256. Unlike Schnorr which reduces to straight ECDLP in the ROM, it's not immediately clear _how_ we'd construct a tripwire for it. I suppose the simplest and most obvious is just "invert this fixed truncated SHA256 hash", but that may not capture all the possible ways SHRINCS as a system could be attacked.
+
+-------------------------
+
+ZmnSCPxj | 2026-12-09 06:26:36 UTC | #72
+
+[quote="conduition, post:71, topic:3338"]
+This is a very interesting question… SHRINCS reduces to not a single assumption, but a set of weak assumptions on truncated SHA256. Unlike Schnorr which reduces to straight ECDLP in the ROM, it’s not immediately clear *how* we’d construct a tripwire for it. I suppose the simplest and most obvious is just “invert this fixed truncated SHA256 hash”, but that may not capture all the possible ways SHRINCS as a system could be attacked.
+[/quote]
+
+That seems like a strange property to have. It suggests to me that the SHRINCS valid pubkey space is sparse, with some public keys not being valid SHRINCS keys, and we otherwise have no way of knowing whether a particular string of bits of the same length as a SHRINCS pubkey is valid or not. This implies that SHRINCS is not efficient (there are invalid public keys, why are we spending bits on storing and transmitting) and that inefficiency might be an avenue to attack.  Maybe.  I am not a mathematician.  All I know is that "weak assumption" is better than "strong assumption", but having a *set* of ANDed assumptions is not better than having just one assumption (though a set of ORed assumptions is better).
+
+-------------------------
+
+kloaec | 2026-12-09 06:32:09 UTC | #73
+
+This new output type should allow secp256k1 alone, otherwise it lets Taproot users like myself to choose again between inefficiency (this or Segwit v0) or a public key onchain (Taproot v1).
+I don't believe anyone here has specific information that secp256k1 is "broken" or even reduced in security.
+We know secp256k1 is, so far, secure and battle-tested unlike the other 2. Let me use it if i want to, without forcing me to bloat my transactions with other signatures.
+I am a multisig user, so it might cost me a lot more (both in fees and UX)  to be forced so sign with multiple algo.
+
+I also view the "tripwire" as a complete red flag, I don't understand how it even ended up there. If you want a canary, do a canary. Don't disable ECC for my 0.001 BTC outputs just because a months long, multi-million dollar (and that seems very conservative) attack broke a NUMS.
+
+Basically, I don't like it, it's a very weird proposal that, once again, tries to decide what's best for me, when it'll just make things worse. If you want users to go forward with yet another output type, **make it strictly better than existing ones.**
+
+What I would be up for:
+
+* Same behavior as current Taproot, but no pubkey onchain (no tripwire, secp256k1 working as usual)
+* OPTIONAL other crypto available
+* no tripwire deactivating anything. Or at least opt-in if you really must, but that's paternalistic at best.
+
+521r1 vs other large curves are also worth discussing more in-depth IMHO.
+It feels rushed and will get a lot of pushback IMHO, completely unlike Core so far.
+
+Finally, it's worth explaining the new backup, signing device, and amount of work on the software wallet side, as these will be again big UX annoyance for end users.
+
+-------------------------
+
+Jane | 2026-12-09 07:09:27 UTC | #74
+
+To the people reading passively, let's also take a step back and think at large about the whole quantum scare: 
+
+(Not saying its good or bad, I can't comment on the technicality of SHRINCS)
+
+Do we even know how battle tested SHRINCS are? 
+
+How are we going to deal with multiple increase in sig sizes on chain? 
+
+Do we even know the full theoretical attack vectors it has, are these scoped?
+
+How much implementation risk is there, is this easy or difficult?
+
+This is only talking about the quantum side. We don't even know if the quantum side is fully dependable or reasoned out, and yet, we want to swap curves at the same time?
+
+Think about who is attempting to make you afraid and using subtle emotional arguments thereby forcing your hand to adopt something quickly.
+
+First principles and common sense first.
+
+-------------------------
+
+tobysharp | 2026-12-09 07:09:53 UTC | #75
+
+Great work, thanks for the proposal. Just one question.
+
+I see that, unlike secp256k1, P-521 doesn't have the GLV endomorphism property, which leads to an important efficiency optimization in validation. What are the reasons for not choosing another curve with this property? 
+
+Thanks.
+
+-------------------------
+
+jeffg | 2026-12-09 07:22:34 UTC | #76
+
+> What are the reasons for not choosing another curve with this property?
+
+There are no larger curves with the same endomorphism. It is possible to "expand" secp256k1 to 384 or even 512 (see @roasbeef and @calle repos doing exactly this from a few days ago), but those are completely new curves (same family as secp256k1 but not the same curve). Which, fwiw, is basically the same as secp256k1 was when satoshi chose it.
+
+To be honest, I'm disappointed with the lack of discussion about other potential curves here. the issue (if it exists) is with 256-bit curves. decaf448 is one widely deployed, non-NIST/NSA, very well tested option that gives us larger security and keeps most/all of the schnorr-based features we want (frost, muSig, etc) with much higher security. Certainly doesn't have to be that one, but my point is that there is no need to trust NIST/NSA on anything and we still have options of well-used/tested curves.
+
+The idea of locking ourselves into shrincs (and hybrids) and adding a kill switch for ECC when we have absolutely no proof of a reduction in security seems crazy to me. I want to have options, that I can chose as more information becomes available, not a commandment from on high about what output to use.
+
+-------------------------
+
+joostjager | 2026-12-09 08:26:22 UTC | #77
+
+After the update, secp256k1 only appears together with P-521, so adding SHRINCS on top of secp256k1 alone, which several people asked for, still isn't possible. It seems some people still trust secp256k1 and just want to add a SHRINCS escape hatch on top of it.
+
+-------------------------
+
+joostjager | 2026-12-09 08:46:41 UTC | #78
+
+If one of the goals is to restore confidence in Bitcoin quickly, convergence might matter more than completeness. What reassures people is probably less the exact feature set and more seeing the community line up behind a plan, and every contested component delays that. So it may be reasonable to pick the smallest core with broad support, accepting that another change may be needed later.
+
+-------------------------
+
