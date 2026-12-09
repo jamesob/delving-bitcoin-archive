@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"conduition, post:60, topic:3338\"]\nPlease don\u2019t believe that secp256k1, or any cryptosystem for that matter, is immune to cryptanalysis. Satoshi was prescient perhaps, but not omniscient.\n[/quote]\n\nBy the same token, SHRINCS is not immune, either, and may have a flaw that ECC does not. My suggestion is to tripwire SHRINCS too, and disable version `a` if it triggers.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "By the same token, SHRINCS is not immune, either, and may have a flaw that ECC does not. My suggestion is to tripwire SHRINCS too, and disable version a if it triggers.",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/69",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

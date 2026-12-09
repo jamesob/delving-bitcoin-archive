@@ -13,8 +13,8 @@
   "reply_to_post_number": 71,
   "quote_count": 1,
   "incoming_link_count": 2,
-  "reads": 66,
-  "readers_count": 65,
+  "reads": 67,
+  "readers_count": 66,
   "score": 22.8,
   "yours": false,
   "topic_id": 3338,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"conduition, post:71, topic:3338\"]\nThis is a very interesting question\u2026 SHRINCS reduces to not a single assumption, but a set of weak assumptions on truncated SHA256. Unlike Schnorr which reduces to straight ECDLP in the ROM, it\u2019s not immediately clear *how* we\u2019d construct a tripwire for it. I suppose the simplest and most obvious is just \u201cinvert this fixed truncated SHA256 hash\u201d, but that may not capture all the possible ways SHRINCS as a system could be attacked.\n[/quote]\n\nThat seems like a strange property to have. It suggests to me that the SHRINCS valid pubkey space is sparse, with some public keys not being valid SHRINCS keys, and we otherwise have no way of knowing whether a particular string of bits of the same length as a SHRINCS pubkey is valid or not. This implies that SHRINCS is not efficient (there are invalid public keys, why are we spending bits on storing and transmitting) and that inefficiency might be an avenue to attack.  Maybe.  I am not a mathematician.  All I know is that \"weak assumption\" is better than \"strong assumption\", but having a *set* of ANDed assumptions is not better than having just one assumption (though a set of ORed assumptions is better).",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "That seems like a strange property to have. It suggests to me that the SHRINCS valid pubkey space is sparse, with some public keys not being valid SHRINCS keys, and we otherwise have no way of knowing whether a particular string of bits of the same length as a SHRINCS pubkey is valid or not. This i&hellip;",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/72",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

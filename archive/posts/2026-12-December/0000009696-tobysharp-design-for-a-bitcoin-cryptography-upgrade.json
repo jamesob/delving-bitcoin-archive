@@ -13,8 +13,8 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 65,
-  "readers_count": 64,
+  "reads": 67,
+  "readers_count": 66,
   "score": 27.8,
   "yours": false,
   "topic_id": 3338,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "Great work, thanks for the proposal. Just one question.\n\nI see that, unlike secp256k1, P-521 doesn't have the GLV endomorphism property, which leads to an important efficiency optimization in validation. What are the reasons for not choosing another curve with this property? \n\nThanks.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Great work, thanks for the proposal. Just one question. \nI see that, unlike secp256k1, P-521 doesn\u2019t have the GLV endomorphism property, which leads to an important efficiency optimization in validation. What are the reasons for not choosing another curve with this property? \nThanks.",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/75",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
