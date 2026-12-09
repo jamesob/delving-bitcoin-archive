@@ -7,7 +7,7 @@
   "cooked": "<p>Will the new proposal allow to do a 2-of-2 multisig with secp256k1?</p>\n<p>This will take more space &amp; time to sign, but will cover all cases until we know more about what was really cracked.</p>",
   "post_number": 26,
   "post_type": 1,
-  "posts_count": 68,
+  "posts_count": 69,
   "updated_at": "2026-12-08T11:16:13.675Z",
   "reply_count": 0,
   "reply_to_post_number": 21,

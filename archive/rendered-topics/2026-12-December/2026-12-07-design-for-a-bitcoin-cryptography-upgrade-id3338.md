@@ -1140,3 +1140,13 @@ The big loss here is the ability for "true multisig like your cryptographer made
 
 -------------------------
 
+ZmnSCPxj | 2026-12-09 05:36:12 UTC | #69
+
+[quote="conduition, post:60, topic:3338"]
+Please don’t believe that secp256k1, or any cryptosystem for that matter, is immune to cryptanalysis. Satoshi was prescient perhaps, but not omniscient.
+[/quote]
+
+By the same token, SHRINCS is not immune, either, and may have a flaw that ECC does not. My suggestion is to tripwire SHRINCS too, and disable version `a` if it triggers.
+
+-------------------------
+

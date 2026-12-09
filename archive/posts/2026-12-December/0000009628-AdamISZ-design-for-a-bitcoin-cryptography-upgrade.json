@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"conduition\" data-post=\"42\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/conduition/48/384_2.png\" class=\"avatar\"> conduition:</div>\n<blockquote>\n<p>Redeploying secp256k1 is not a responsible way to react to a potential break in secp256k1.</p>\n</blockquote>\n</aside>\n<p>Disagree with this premise. It would only make sense if there was nothing unique about this curve. But there is, to repeat myself:</p>\n<aside class=\"quote no-group\" data-username=\"AdamISZ\" data-post=\"41\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/adamisz/48/418_2.png\" class=\"avatar\"> AdamISZ:</div>\n<blockquote>\n<p>[1] in which we have to weigh the fact that secp256k1+sha256 has survived a trillion dollar bounty; and these are bearer assets unlike other primitives defending things which are not bearer assets of anything like that magnitude.</p>\n</blockquote>\n</aside>\n<p>combined with the keyword in your description <strong>potential</strong> - it does in fact make sense to consider redeploying secp256k1 in response to a potential break of secp256k1.</p>",
   "post_number": 46,
   "post_type": 1,
-  "posts_count": 68,
+  "posts_count": 69,
   "updated_at": "2026-12-08T17:59:41.471Z",
   "reply_count": 1,
   "reply_to_post_number": 42,

@@ -7,7 +7,7 @@
   "cooked": "<p>on disabling secp256k1:</p>\n<aside class=\"quote no-group\" data-username=\"AntoineP\" data-post=\"1\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/antoinep/48/483_2.png\" class=\"avatar\"> AntoineP:</div>\n<blockquote>\n<p>The secp256k1 spending path could then need to be disabled shortly after its introduction, creating confusion, increasing the risk of errors, and complicating the ECC disabling process.</p>\n</blockquote>\n</aside>\n<p>NACK. this is too close to confiscation. old outputs won\u2019t be confiscated / frozen, so I presume the idea here is to prevent from new outputs to use secp256k1 which I think is not the protocol\u2019s decision to make but the user\u2019s.</p>\n<p>I suggest that this proposal should tone down its position on disabling anything. the idea of disabling anything would be more pallatable as a hypothetical to inform the design, but not as a plan.</p>\n<p>right now, everything is still a rumor. that doesn\u2019t mean, we shouldn\u2019t upgrade to a bigger curve or add PQ sigs.</p>",
   "post_number": 20,
   "post_type": 1,
-  "posts_count": 68,
+  "posts_count": 69,
   "updated_at": "2026-12-08T09:25:50.994Z",
   "reply_count": 2,
   "reply_to_post_number": null,

@@ -7,7 +7,7 @@
   "cooked": "<p>I appreciate the write-up.</p>\n<p>Will both P-521 and SHRINCS support conventional M-of-N multisig?</p>\n<p>Can we mix and match signature schemes (including secp256k1) within a multisig and combine them with timelocks?</p>\n<p>Are there any significant limitations compared to today\u2019s multisig capabilities?</p>",
   "post_number": 59,
   "post_type": 1,
-  "posts_count": 68,
+  "posts_count": 69,
   "updated_at": "2026-12-08T22:00:03.012Z",
   "reply_count": 1,
   "reply_to_post_number": null,
