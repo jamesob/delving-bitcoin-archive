@@ -13,9 +13,9 @@
   "reply_to_post_number": 59,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 44,
-  "readers_count": 43,
-  "score": 33.4,
+  "reads": 45,
+  "readers_count": 44,
+  "score": 33.8,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -48,7 +48,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": false,
@@ -69,11 +69,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

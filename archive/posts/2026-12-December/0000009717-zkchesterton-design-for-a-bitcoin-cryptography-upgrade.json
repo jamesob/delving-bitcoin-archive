@@ -13,9 +13,9 @@
   "reply_to_post_number": 80,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 45,
-  "readers_count": 44,
-  "score": 13.8,
+  "reads": 46,
+  "readers_count": 45,
+  "score": 14.0,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "The thing that I don't get with the Tripwire's usefulness as a fork-consensor is that if difficulty in reaching consensus on a crypto switch-off (assuming that is even something we want to do) scales with how expensive it is to attack. From this perspective, the Tripwire is only useful precisely when you can least trust it to be tripped honestly and it can be most trusted to be tripped honestly precisely when it is the least useful.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "The thing that I don\u2019t get with the Tripwire\u2019s usefulness as a fork-consensor is that if difficulty in reaching consensus on a crypto switch-off (assuming that is even something we want to do) scales with how expensive it is to attack. From this perspective, the Tripwire is only useful precisely whe&hellip;",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/82",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
