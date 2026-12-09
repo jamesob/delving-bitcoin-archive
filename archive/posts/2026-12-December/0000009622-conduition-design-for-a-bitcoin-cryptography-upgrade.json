@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 9
+      "count": 10
     }
   ],
   "moderator": false,
@@ -66,13 +66,18 @@
       "count": 8
     },
     {
+      "id": "heart",
+      "type": "emoji",
+      "count": 1
+    },
+    {
       "id": "rocket",
       "type": "emoji",
       "count": 1
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 9,
+  "reaction_users_count": 10,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
