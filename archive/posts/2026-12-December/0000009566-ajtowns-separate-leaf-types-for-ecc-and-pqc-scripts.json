@@ -15,7 +15,7 @@
   "incoming_link_count": 1,
   "reads": 45,
   "readers_count": 44,
-  "score": 48.8,
+  "score": 49.0,
   "yours": false,
   "topic_id": 3288,
   "topic_slug": "separate-leaf-types-for-ecc-and-pqc-scripts",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 2
+      "count": 3
     }
   ],
   "moderator": true,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 2
+      "count": 3
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 2,
+  "reaction_users_count": 3,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
