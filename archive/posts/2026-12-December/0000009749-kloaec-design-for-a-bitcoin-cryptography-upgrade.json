@@ -7,15 +7,15 @@
   "cooked": "<blockquote>\n<p>An explicit goal at least I have here is to get to a point where \u201cz-addresses means my funds are SAFU\u201d. Its easy to understand for bitcoiners who want to self-custody but don\u2019t live on X and spend all their waking hours learning about bitcoin, and easy for developers to deal with (rather than us pushing a million nuanced decisions about relative security of various cryptographic assumptions to the hundreds of wallet developers out there!)</p>\n</blockquote>\n<p>Yet Bitcoin Script lets you do things such as anyone can spend. Users don\u2019t play with opcodes, devs do.</p>\n<p>The people interacting here are the ones who will have to deal with these decisions later on, not end users.\nWe already have to deal every day with users who decide to use Segwit instead of Taproot because of weird past design decisions, you can be 100% sure that the ones who will have to deal with user questions will be us, on the front lines, not the protocol designers.</p>\n<p>All we want is the ability to use a post quantum algo in our taproot trees. As simple as that.</p>",
   "post_number": 99,
   "post_type": 1,
-  "posts_count": 99,
+  "posts_count": 164,
   "updated_at": "2026-12-09T15:43:31.811Z",
   "reply_count": 0,
   "reply_to_post_number": 95,
   "quote_count": 0,
-  "incoming_link_count": 0,
-  "reads": 18,
-  "readers_count": 17,
-  "score": 1.6,
+  "incoming_link_count": 2,
+  "reads": 96,
+  "readers_count": 95,
+  "score": 134.2,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "> An explicit goal at least I have here is to get to a point where \u201cz-addresses means my funds are SAFU\u201d. Its easy to understand for bitcoiners who want to self-custody but don\u2019t live on X and spend all their waking hours learning about bitcoin, and easy for developers to deal with (rather than us pushing a million nuanced decisions about relative security of various cryptographic assumptions to the hundreds of wallet developers out there!)\n\nYet Bitcoin Script lets you do things such as anyone can spend. Users don't play with opcodes, devs do.\n\nThe people interacting here are the ones who will have to deal with these decisions later on, not end users.\nWe already have to deal every day with users who decide to use Segwit instead of Taproot because of weird past design decisions, you can be 100% sure that the ones who will have to deal with user questions will be us, on the front lines, not the protocol designers.\n\nAll we want is the ability to use a post quantum algo in our taproot trees. As simple as that.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 7
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "An explicit goal at least I have here is to get to a point where \u201cz-addresses means my funds are SAFU\u201d. Its easy to understand for bitcoiners who want to self-custody but don\u2019t live on X and spend all their waking hours learning about bitcoin, and easy for developers to deal with (rather than us pu&hellip;",
   "truncated": true,
   "post_url": "/t/design-for-a-bitcoin-cryptography-upgrade/3338/99",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 7
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 7,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

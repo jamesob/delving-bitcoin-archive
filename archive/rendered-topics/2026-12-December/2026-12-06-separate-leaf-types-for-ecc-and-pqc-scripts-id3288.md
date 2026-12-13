@@ -500,3 +500,58 @@ Maybe before discussing the design, it would be worth discussing this primitive 
 
 -------------------------
 
+seduless | 2026-12-09 21:58:08 UTC | #19
+
+re: "sequential combiner" scheme
+
+[quote="sipa, post:1, topic:3288"]
+2. Then sign with the PQC scheme the message `msg || ECC_sig`.
+
+[/quote]
+
+Do we want to preserve the SHRINCS same-message retry [safety](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md?plain=1#L1105)?
+
+On the stateful path, randomized ECC signatures make each retry of the same transaction a different message for SHRINCS. A retry is then a second message signed by the same one-time key, which SHRINCS's same-message retry safety no longer covers.
+
+-------------------------
+
+cykros | 2026-12-10 00:17:22 UTC | #20
+
+Can't get behind the requirement for PQC.
+
+Not sure what's so hard about letting people make their own decisions.
+
+It'll be hard enough for most people to do so given how overly careful the wallet providers are -- we don't have any wallets that even fully implement miniscript aside from bitcoin-cli with rawtx's.
+
+The idea that anyone's sitting here going "man, I really hope that the protocol development doesn't let me do things that might hurt myself" is delusional.
+
+Meanwhile Satoshi let us lock coins through 2140 because he was making a system to be used by users who did with it what they saw fit.
+
+Honestly it's getting exhausting having to come back and say this stuff. I just wonder if y'all are going to URSF when someone does this in a manner that doesn't show utter disdain for the users of the network.
+
+-------------------------
+
+salvatoshi | 2026-12-10 10:45:43 UTC | #21
+
+I struggle to understand what is the advantage of new Script versions, over just adding the new features to the CHECKSIG* opcodes. On the contrary, more diverging Script versions seem a recipe for more technical debt, implementation bugs, and delays in adoption. For incremental features, keeping the new Script a strict superset of the old Script seems to me a better option.
+
+You can't save people who don't migrate, and people who migrate will use whatever the commonly used wallets will offer as the default migration path. So simply _having_ the new features seems to me practically as good as it can get.
+
+Whether a publickey should sign with secp256k1, P-521, SHRINCS, and even whether this key should be disabled by a tripwire is IMHO better expressed by the key itself. Each key that is longer than 32-bytes could have a 1-byte (or varint) prefix that identifies the key, and whether it uses a tripwire. For example:
+
+- <32 bytes x-only key>: secp256k1 x-only key, no tripwire (unchanged)
+- 0x00 + <32 bytes x-only key>: secp256k1 x-only key, with ECC tripwire
+- 0x01 + <P-521 key>: P-521 key, no tripwire
+- 0x02 + <P-521 key>: P-521 key with P-521 tripwire
+- etc
+
+Versioned keys with unassigned versions remain successful to allow new versions to be added later.
+
+(On P2TR, these new keys should probably remain discouraged by standardness rules)
+
+This would allow keeping Scripts in P2MR essentially the same (or a strict superset) as in P2TR. Some technical details as per [this discussion](https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack) (and whether a separate 0xC2 leaf version is still better because of them) remain to be taken into consideration, but it seems to me that this addresses the failure scenarios in the initial post, while avoiding the ECC/PQC world partitioning, leaving all the features opt-in, and allowing flexibility to wallet developers – which seems to be a widely voiced request from many people.
+
+Documenting in the BIP that "ECC-tripwire AND PQC" is wrong while "ECC-no-tripwire AND PQC" is OK seems enough to prevent wallets from making such mistakes.
+
+-------------------------
+

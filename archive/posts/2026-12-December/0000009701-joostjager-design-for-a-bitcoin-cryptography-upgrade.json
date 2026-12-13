@@ -7,15 +7,15 @@
   "cooked": "<p>If one of the goals is to restore confidence in Bitcoin quickly, convergence might matter more than completeness. What reassures people is probably less the exact feature set and more seeing the community line up behind a plan, and every contested component delays that. So it may be reasonable to pick the smallest core with broad support, accepting that another change may be needed later.</p>",
   "post_number": 78,
   "post_type": 1,
-  "posts_count": 99,
+  "posts_count": 138,
   "updated_at": "2026-12-09T08:46:41.582Z",
   "reply_count": 0,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 63,
-  "readers_count": 62,
-  "score": 62.6,
+  "reads": 96,
+  "readers_count": 95,
+  "score": 99.2,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 3
+      "count": 5
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 3
+      "count": 5
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 3,
+  "reaction_users_count": 5,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

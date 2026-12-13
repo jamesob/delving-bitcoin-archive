@@ -275,3 +275,27 @@ benedikt | 2026-12-09 03:45:52 UTC | #3
 
 -------------------------
 
+sorukumar | 2026-12-09 18:15:37 UTC | #4
+
+A mainnet data point on the reuse question from my node. (blocks 978,000–979,429, to 9 Dec 13:28 UTC):
+
+**Volume so far:** 4,371 PQSB-segwit spends from 4,368 distinct locks, in 4,371 txs (4.94M vB total), spending 0.136 BTC in PQSB inputs (median 1,500 sat, max 430,004 sat). 4,351 use the 1,985 B script; the 2,526 B layout has 1 spend so far, along with 11 of the 2,686 B (113-comm) and 1 of the 2,848 B (120-comm) scripts.
+
+**Locks spent twice:**  3, all 1,985 B, each in two separate txs (exposing 15–18 distinct openings out of 79). In one of them the second spend swept a payment that arrived after the first spend.
+
+**Payments to spent locks:** 122 outputs (306,726 sat) sit unspent on 4 already-spent locks, 110 of them paid after the lock's first spend. One lock holds 110 outputs of exactly 330 sat (100 paid after its spend); the 2,205 B lock got 9 payments after its spend.
+
+So even if signers never reuse a lock themselves, anyone can still pay a spent lock's address, and sweeping those coins means using the one-time lock again.
+
+-------------------------
+
+Citrullin | 2026-12-11 03:32:05 UTC | #5
+
+Two things, I would like Espresso Systems and the topic owner to pay attention to.
+
+The community effort has been moved into [the repository](https://github.com/EspressoSystems/PQSB) directly.
+So, I would kindly ask to respond to the discussions there.
+Additionally, the link of that exact repo in this threads post is broken.
+
+-------------------------
+

@@ -89,3 +89,27 @@ one more number from the same pass. 148 P2PK outputs were created between my sna
 
 -------------------------
 
+sorukumar | 2026-12-10 18:36:09 UTC | #5
+
+@duncan0k I ran the same per-type rules at 975,019 on my own node's index. Here is what I see.
+
+Unspent matches your census exactly, 163,658,747 UTXOs and 20,109,207.36373994 BTC. So does every type, except 21 nonstandard outputs (68,874 sats) that my classifier calls bare multisig.
+
+On exposed BTC I'm 630.07 lower, 7,164,124.05 vs your 7,164,754.12, and it comes from two places.
+
+P2WSH is 109.51 higher on my side, and it looks like your `extraction-rules.md` §11.2 item 3. At 975,019, 12 P2WSH scripts (97 to 1,377 bytes) holding 308 UTXOs and 109.54 BTC have native spends that pass the control-block test, and none of them were revealed any other way. The other 0.03 BTC is 8 UTXOs going the other way, net, which I haven't traced. A check on byte 0 would rule all 12 out. BIP 341's leaf-version footnote lists values that can't be the first byte of a valid P2WSH script, so spends can be classified without the spent output, and none of the 12 starts with one. For tapscript, leaf version 0xc0 gives byte 0 of 0xc0 or 0xc1.
+
+P2PKH, P2WPKH and P2SH are 739.58 lower on my side, and that part is my key table, not yours. It hashes keys only as serialized and reads fewer push positions than your six-encoding tables. On script reveals alone we're within 2 P2SH UTXOs (15,500 sats).
+
+Two more §11.2 items look small from here. For item 6 I sized only the script forms, not the TapLeaf/TapBranch matches: they add 1 P2SH output (5,500 sats) and no P2WSH. For item 2, inside 0xc0 tapscripts, taking every 32-byte push as a key instead of only pushes before CHECKSIG/CHECKSIGVERIFY/CHECKSIGADD adds 18 outputs (0.0049 BTC). My CHECKSIG rule also skips leaves over 200 bytes, so over yours it's at most that.
+
+And at 978,760 my count of hash addresses spent from is the same as @shridlock's in [#3255](https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-about-130-000-btc-behind-keys-shown-only-on-bitcoin-cash-and-other-chains/3255): 8,920,673 addresses, 5,361,749 BTC.
+
+-------------------------
+
+duncan0k | 2026-12-12 14:25:54 UTC | #6
+
+Thanks for running the per-type rules on your own index and for the detailed comparison. Item 3 of Section 11.2 covers the case you describe. The scan behind the census classifies spends without looking up the spent output, and its control-block test ignores the first byte, so a native P2WSH spend whose witness script passes that test is processed as a Taproot spend, and the script is not recorded as revealed. Section 11.2 lists it as a difference where the census counts fewer exposed outputs than draft 0.7.0, size not measured; I haven't measured it, so I can't confirm your figure for it. A first-byte check based on BIP 341's leaf-version footnote would keep valid P2WSH scripts out, at the cost of missing Taproot spends with leaf versions outside the recommended set, which consensus allows. The snapshot at 975,019 stays as published, with this item listed among its known differences.
+
+-------------------------
+

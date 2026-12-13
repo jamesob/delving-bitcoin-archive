@@ -7,15 +7,15 @@
   "cooked": "<p>Unfortunately and structually, we have to somewhat rely on speculation as the government did not / will not disclose the detail but we have to move.</p>\n<p>What we can speculate from NSA\u2019s releases:</p>\n<ol>\n<li>256-bit curves have already lost or will likely to lose the minimum 128 bit security (but are not practically attackable anytime soon).</li>\n<li>The attack is classical (not quantum)</li>\n<li>ECC and RSA have not degraded to be solvable by classical computers in polynomial or quasi-polynomial time (If so, their tone should be different.)</li>\n</ol>\n<p>In that case, P-521 will buy a lot more time than secp256k1, most provably until CRQC arrives.\nIf you really doubt the security of P-521 curve, then you can hybrid P-521 and secp256k1.\nWe could even use P-256 curves as a bumper.</p>",
   "post_number": 92,
   "post_type": 1,
-  "posts_count": 99,
+  "posts_count": 157,
   "updated_at": "2026-12-09T14:02:31.371Z",
   "reply_count": 0,
   "reply_to_post_number": 80,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 38,
-  "readers_count": 37,
-  "score": 27.6,
+  "reads": 95,
+  "readers_count": 94,
+  "score": 53.8,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -48,7 +48,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": false,
@@ -69,11 +69,16 @@
     {
       "id": "+1",
       "type": "emoji",
+      "count": 2
+    },
+    {
+      "id": "-1",
+      "type": "emoji",
       "count": 1
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 3,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

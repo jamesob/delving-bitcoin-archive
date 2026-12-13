@@ -388,3 +388,50 @@ Going to have to rethink how much we care about incremental feerate pinning in t
 
 -------------------------
 
+moonsettler | 2026-12-11 09:00:36 UTC | #18
+
+Tossing this in, as directionally, I think this is the best possible way. GSR as a base is fine too.
+https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html
+
+-------------------------
+
+ismaelsadeeq | 2026-12-11 17:42:18 UTC | #19
+
+[quote="moonsettler, post:18, topic:3128, full:true"]
+Tossing this in, as directionally, I think this is the best possible way. GSR as a base is fine too.
+
+https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html
+[/quote]
+
+This seems orthogonal to handling large stack elements  on the stack discussion here, even with the delegation idea, the source input still has to verify its own PQ signature leaf, which is what this thread is trying to solve.
+
+-------------------------
+
+ismaelsadeeq | 2026-12-11 17:52:34 UTC | #20
+
+
+
+I think between limiting all non relevant opcodes to not operate on > 520 bytes and an isolated sig stack, an isolated sig stack is easier to reason about. instead of deciding which opcodes to block on `> 520 B`, only `CHECKSIG` can access it, then we decide what can access based on use case.
+
+If the goal is strictly the quickest short-term mitigation with no new interpreter DoS surface, chunking avoids changing stack rules. Otherwise, an isolated sig stack looks like the better middle ground if its implementation complexity is reasonable.
+
+-------------------------
+
+moonsettler | 2026-12-11 19:14:54 UTC | #21
+
+[quote="ismaelsadeeq, post:19, topic:3128"]
+This seems orthogonal to handling large stack elements on the stack discussion here
+[/quote]
+
+I meant reading the witness in the new script as a byte stream and processing it specifically. I kinda ignored the whole delegation part at this point. Sorry for not being more clear! So it's really more about how this script handles the witness and the operation costs.
+
+Maybe should have used this link:
+https://jeremyrubin.github.io/regscript/playground.html?example=hybrid-fips
+
+[quote="ismaelsadeeq, post:20, topic:3128"]
+If the goal is strictly the quickest short-term mitigation with no new interpreter DoS surface, chunking avoids changing stack rules. Otherwise, an isolated sig stack looks like the better middle ground if its implementation complexity is reasonable.
+[/quote]
+I really hope some long term, forward looking solution will win out.
+
+-------------------------
+

@@ -1,0 +1,91 @@
+{
+  "id": 10137,
+  "name": "",
+  "username": "gmaxwell",
+  "avatar_template": "/letter_avatar_proxy/v4/letter/g/fbc32d/{size}.png",
+  "created_at": "2026-12-12T00:33:13.625Z",
+  "cooked": "<blockquote>\n<p>The inclusion of P-521 ECC seems unnecessary at this time, and can be done separately if needed.</p>\n</blockquote>\n<p>I\u2019m unhappy with the initial proposal for a number of reasons:</p>\n<ol>\n<li>\n<p>a non-opt-in-tripwire* is an unacceptable concession to tokenomics fulled freeze proposals which adds needless technical and political complexity</p>\n</li>\n<li>\n<p>it must enable hybriding with k1 (to assuage reasonable fears (which I don\u2019t share) that k1 is secretly the strong one)</p>\n</li>\n<li>\n<p>it must enable in a hidden branch k1 with a recourse to alternatives (to assure that users retain funds in freezerforks as well not losing small outputs to tx fees when attacks are not yet material-- if you have a $20 output, and migration congestion would result in a $20 fee your funds are just as gone as if a crypto break got them\u2026)</p>\n</li>\n</ol>\n<p>\u2026but the quoted point is absolutely not one of them and <strong>I believe inclusion of a larger curve as an option is critical</strong> and 521r is the obvious choice:</p>\n<p>The smaller stateful shrincs will be relatively unsafe to use for some time because it requires HSM (/hardware wallet) support to not be a phenomenal footgun.  This means initially almost all shrincs usage will (and should) be the stateless kind. But the stateless kind are HUGE.</p>\n<p>The effect of rapidly switching to stateless shrincs for ongoing transactions (e.g. exchange withdraws and other high volume activity) would be to deprive the network of capacity needed to migrate users to safe outputs.  521r is only twice the size of k1, or 3x if hybrided with it\u2026 Stateless shrincs is ~29 times larger than 521r (or 20 times larger than a 521r/256k1 hybrid).</p>\n<p>Given existing public statements no meaningful commercial enterprise (or prudent person) would make transactions with security that depends on k1 unless they were of irrelevant value once it was possible to do otherwise-- it would be negligent.  If their only option is giant stateless shrincs then that\u2019s what they\u2019ll use.</p>\n<p>This extra capacity by having 521r-available will be utterly essential for migration.  Completing migration 20 times slower is not a reasonable choice, and it can be easily avoided.  Even people that are wary of 521r because the NSA likes it too could combine it with k1 while still being a fraction of stateless much less stateful shrincs.  There is little point to making the proposal faster to deploy if the result is a much slower time-to-security for many users, and 521r is actually much easier to integrate in many applications because things like BIP32 derrivation just work for it.</p>\n<p>[*] opt-in tripwire designed for protecting users that have leaked their scripts is trivial: 521 is congruent to 1 mod 8, with a sign there is 6 bits remaining for flags, so a key could indicate if its owner wants it disabled e.g. by a nums DLOG. Or potentially a separate bit that says it\u2019s disabled if and only if there are no other non-ECC signatures authenticating (which would allow reduced security for thresholds but a strong 1 of N for the group). Similar could be done for a bip340 pubkey particularly if a sign flag byte is reintroduced.</p>\n<pre><code class=\"lang-auto\">Thought should be put into potentially generalizing the Koblitz curve that we have now to a larger field size\n</code></pre>\n<p>As one of the authors of libsecp256k1 I would strongly recommend against this.  The K1 curves are a very special degenerate kind of elliptic curve which has MUCH more algebraic structure. It <em><strong>provably</strong></em> reduces security against generic attack, and only gives a small fixed (20%-ish) performance improvement in return (which one could get by just choosing a slightly smaller curve, esp as sizes grow because of how the scaling works).  Other kinds of special case curves such as supersingular curves, and curves over extension fields have analogous \u201cbonus\u201d algebra and in all those cases it has resulted in catastrophic breaks-- it\u2019s a minor miracle that nothing similar has arose for K1 thus far.</p>\n<p>Because k1-family is so different and weird it might turn out to be accidentally strong against some attack, but it\u2019s inherently weaker against generic attacks and I\u2019d place a bigger bet on catastrophically weak. It would not be a conservative choice.  It would especially not be conservative to design a yet again new cryptosystem here since the curve is itself partially a hedge against the new schrincs construction. \u2026 and it may be increasingly hard to design curves in the future in any case as serious cryptographers have largely abandoned that research in favor of schemes which are believed to be strong against conjectural quantum computers too. Certainly no one credible is going to be designing new curves while the recent advances are not yet disclosed and thoroughly digested.  And use of an existing widely deployed solution has benefits beyond security evaluation, there are implementations, and less risk of actually shooting yourself in the foot with an IPR problem.</p>\n<p>If you\u2019re worried that someone is is trying to trick you to abandon a secure k1 in favor of something insecure, the obvious solution is to hybrid with k1 rather than cook up something new with who knows what security properties.</p>\n<p>I have for some time refused to use this forum because the forum owner refused to do anything about posters working for patent trolls like nchain salting the forum with covertly patented proposals (e.g. by requiring a royalty free for bitcoin declaration to participate).  But unfortunately it looks like important discussions are happening here, so I don\u2019t see a better option:</p>\n<p><strong>IMPORTANT NOTICE</strong>: By responding to my message you hereby grant a nonexclusive, irrevocable (except as below), royalty-free, fully paid-up, worldwide patent license to make, have made, use, sell, offer for sale, and import implementations of Bitcoin (defined as any open and public system stemming from the Bitcoin genesis block) under any patent claims that you or your employer(s) have the authority to license and that are necessarily infringed by implementing any technique you have proposed on this forum, the Bitcoin development list, or in the Bitcoin Core repository. You may, at your option, terminate this license for any party that brings or threatens claims over any implementation of Bitcoin. You further certify that if you have actual knowledge of any patent encumbrance relevant to your proposals, you will disclose it, and agree that concealment of such an encumbrance as part of these standard-setting discussions constitutes serious misconduct.  If you do not wish to accept these terms you do not need to respond to this post.</p>",
+  "post_number": 12,
+  "post_type": 1,
+  "posts_count": 31,
+  "updated_at": "2026-12-12T04:58:00.882Z",
+  "reply_count": 3,
+  "reply_to_post_number": null,
+  "quote_count": 0,
+  "incoming_link_count": 93,
+  "reads": 107,
+  "readers_count": 106,
+  "score": 771.4,
+  "yours": false,
+  "topic_id": 3559,
+  "topic_slug": "hashcover-safeguard-ecc-break-with-mimimal-change",
+  "topic_title": "Hashcover: safeguard ECC break with mimimal change",
+  "topic_html_title": "Hashcover: safeguard ECC break with mimimal change",
+  "category_id": 7,
+  "display_username": "",
+  "primary_group_name": null,
+  "flair_name": null,
+  "flair_url": null,
+  "flair_bg_color": null,
+  "flair_color": null,
+  "flair_group_id": null,
+  "badges_granted": [],
+  "version": 5,
+  "can_edit": false,
+  "can_delete": false,
+  "can_recover": false,
+  "can_see_hidden_post": false,
+  "can_wiki": false,
+  "user_title": null,
+  "bookmarked": false,
+  "raw": "> The inclusion of P-521 ECC seems unnecessary at this time, and can be done separately if needed.\n\nI'm unhappy with the initial proposal for a number of reasons:\n\n1. a non-opt-in-tripwire\\* is an unacceptable concession to tokenomics fulled freeze proposals which adds needless technical and political complexity\n\n2. it must enable hybriding with k1 (to assuage reasonable fears (which I don't share) that k1 is secretly the strong one)\n\n3. it must enable in a hidden branch k1 with a recourse to alternatives (to assure that users retain funds in freezerforks as well not losing small outputs to tx fees when attacks are not yet material-- if you have a $20 output, and migration congestion would result in a $20 fee your funds are just as gone as if a crypto break got them...)\n\n...but the quoted point is absolutely not one of them and **I believe inclusion of a larger curve as an option is critical** and 521r is the obvious choice:\n\nThe smaller stateful shrincs will be relatively unsafe to use for some time because it requires HSM (/hardware wallet) support to not be a phenomenal footgun.  This means initially almost all shrincs usage will (and should) be the stateless kind. But the stateless kind are HUGE.\n\nThe effect of rapidly switching to stateless shrincs for ongoing transactions (e.g. exchange withdraws and other high volume activity) would be to deprive the network of capacity needed to migrate users to safe outputs.  521r is only twice the size of k1, or 3x if hybrided with it... Stateless shrincs is \\~29 times larger than 521r (or 20 times larger than a 521r/256k1 hybrid).\n\nGiven existing public statements no meaningful commercial enterprise (or prudent person) would make transactions with security that depends on k1 unless they were of irrelevant value once it was possible to do otherwise-- it would be negligent.  If their only option is giant stateless shrincs then that's what they'll use.\n\nThis extra capacity by having 521r-available will be utterly essential for migration.  Completing migration 20 times slower is not a reasonable choice, and it can be easily avoided.  Even people that are wary of 521r because the NSA likes it too could combine it with k1 while still being a fraction of stateless much less stateful shrincs.  There is little point to making the proposal faster to deploy if the result is a much slower time-to-security for many users, and 521r is actually much easier to integrate in many applications because things like BIP32 derrivation just work for it.\n\n\\[\\*\\] opt-in tripwire designed for protecting users that have leaked their scripts is trivial: 521 is congruent to 1 mod 8, with a sign there is 6 bits remaining for flags, so a key could indicate if its owner wants it disabled e.g. by a nums DLOG. Or potentially a separate bit that says it's disabled if and only if there are no other non-ECC signatures authenticating (which would allow reduced security for thresholds but a strong 1 of N for the group). Similar could be done for a bip340 pubkey particularly if a sign flag byte is reintroduced.\n\n```\nThought should be put into potentially generalizing the Koblitz curve that we have now to a larger field size\n```\n\nAs one of the authors of libsecp256k1 I would strongly recommend against this.  The K1 curves are a very special degenerate kind of elliptic curve which has MUCH more algebraic structure. It ***provably*** reduces security against generic attack, and only gives a small fixed (20%-ish) performance improvement in return (which one could get by just choosing a slightly smaller curve, esp as sizes grow because of how the scaling works).  Other kinds of special case curves such as supersingular curves, and curves over extension fields have analogous \"bonus\" algebra and in all those cases it has resulted in catastrophic breaks-- it's a minor miracle that nothing similar has arose for K1 thus far.\n\nBecause k1-family is so different and weird it might turn out to be accidentally strong against some attack, but it's inherently weaker against generic attacks and I'd place a bigger bet on catastrophically weak. It would not be a conservative choice.  It would especially not be conservative to design a yet again new cryptosystem here since the curve is itself partially a hedge against the new schrincs construction. ... and it may be increasingly hard to design curves in the future in any case as serious cryptographers have largely abandoned that research in favor of schemes which are believed to be strong against conjectural quantum computers too. Certainly no one credible is going to be designing new curves while the recent advances are not yet disclosed and thoroughly digested.  And use of an existing widely deployed solution has benefits beyond security evaluation, there are implementations, and less risk of actually shooting yourself in the foot with an IPR problem.\n\nIf you're worried that someone is is trying to trick you to abandon a secure k1 in favor of something insecure, the obvious solution is to hybrid with k1 rather than cook up something new with who knows what security properties.\n\nI have for some time refused to use this forum because the forum owner refused to do anything about posters working for patent trolls like nchain salting the forum with covertly patented proposals (e.g. by requiring a royalty free for bitcoin declaration to participate).  But unfortunately it looks like important discussions are happening here, so I don't see a better option:\n\n**IMPORTANT NOTICE**: By responding to my message you hereby grant a nonexclusive, irrevocable (except as below), royalty-free, fully paid-up, worldwide patent license to make, have made, use, sell, offer for sale, and import implementations of Bitcoin (defined as any open and public system stemming from the Bitcoin genesis block) under any patent claims that you or your employer(s) have the authority to license and that are necessarily infringed by implementing any technique you have proposed on this forum, the Bitcoin development list, or in the Bitcoin Core repository. You may, at your option, terminate this license for any party that brings or threatens claims over any implementation of Bitcoin. You further certify that if you have actual knowledge of any patent encumbrance relevant to your proposals, you will disclose it, and agree that concealment of such an encumbrance as part of these standard-setting discussions constitutes serious misconduct.  If you do not wish to accept these terms you do not need to respond to this post.",
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 18
+    }
+  ],
+  "moderator": false,
+  "admin": false,
+  "staff": false,
+  "user_id": 699,
+  "hidden": false,
+  "trust_level": 3,
+  "deleted_at": null,
+  "user_deleted": false,
+  "edit_reason": null,
+  "can_view_edit_history": true,
+  "wiki": false,
+  "excerpt": "The inclusion of P-521 ECC seems unnecessary at this time, and can be done separately if needed. \n\nI\u2019m unhappy with the initial proposal for a number of reasons: \n\n\na non-opt-in-tripwire* is an unacceptable concession to tokenomics fulled freeze proposals which adds needless technical and political&hellip;",
+  "truncated": true,
+  "post_url": "/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12",
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 14
+    },
+    {
+      "id": "heart",
+      "type": "emoji",
+      "count": 2
+    },
+    {
+      "id": "eyes",
+      "type": "emoji",
+      "count": 1
+    },
+    {
+      "id": "rocket",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
+  "current_user_reaction": null,
+  "reaction_users_count": 18,
+  "current_user_used_main_reaction": false,
+  "can_accept_answer": false,
+  "can_unaccept_answer": false,
+  "accepted_answer": false,
+  "topic_accepted_answer": null
+}

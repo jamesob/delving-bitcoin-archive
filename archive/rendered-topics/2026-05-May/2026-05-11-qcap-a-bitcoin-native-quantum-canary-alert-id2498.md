@@ -215,3 +215,33 @@ As @AdamISZ mentioned, there are some papers suggesting that it could be easier,
 
 -------------------------
 
+AdamISZ | 2026-12-13 13:14:41 UTC | #10
+
+I've been thinking about this idea in light of recent events. (Caveat: writing this for general readers, not only the authors, I know you know basically all this already!)
+
+I really think it could be useful: it's **much** more plausible that this kind of canary is useful in a classical attack scenario than a quantum attack scenario.
+
+**Scenario**: the heavily rumored $n/3$ attack on ECLDP for the secp256k1 curve.
+
+Whilst the vague rumors of $100m, or even lower, cost of attack, don't quite square with 85 bit security, nevertheless it's generally not considered an acceptable security level. While at the same time, if someone were to try to prove this ability, it would clearly be *extremely* expensive, if not outright impractical.
+
+Now consider a 192 bit curve attacked with a $n/3$ bits costing algo, vs attacking it with Shor:
+
+| Resource | 192 → 256 |
+| --- | --- |
+| Logical qubits (∝ n) | 1.33× |
+| Gates (∝ n³ log n) | 2.5× |
+| Classical n/3 work | 2,600,000× |
+
+The point is that one is not exponential (Shor) so obviously the asymmetry between the curves is absurdly smaller for that (quantum attack) case than the classical case.
+
+So it's **in the classical attack case, such as one dreamt up by LLMs recently, that this canary could actually be really useful** - imo.
+
+Suppose we found a way to put, I don't know, $500k into such an address. The trusted setup would be needed, but it's 1 of n so with enough participants it could be good. Given the realistic cost of $n/3$ on a 192 bit curve, which is 64 bits, a GPU farm could do it. My clanker estimates $145K being the cost but of course I don't have a concrete sense of that, just a ballpark.
+
+A nice detail is that we don't suffer, here, from a bounty-stealing problem. If you find the private key, you sign, you don't hand over money to mempool replacement.
+
+All that's left is to find community buy-in enough to fund such an address. I suggest making it like a Counterparty-style burn address that lets people mint tokens on some off-chain system.
+
+-------------------------
+

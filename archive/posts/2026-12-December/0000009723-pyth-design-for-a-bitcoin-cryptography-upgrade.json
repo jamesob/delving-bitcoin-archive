@@ -7,15 +7,15 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"SomberNight\" data-post=\"86\" data-topic=\"3338\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/sombernight/48/1003_2.png\" class=\"avatar\"> SomberNight:</div>\n<blockquote>\n<p>If you want to allow both, we need new opcodes.</p>\n</blockquote>\n</aside>\n<p>yes, my point is we should add new opcodes anyway, and to repeat myself, we dont really know the problem to solve, maybe it\u2019s absolutely useless, I\u2019m trying to keep an open mind until we know if/what is broken</p>",
   "post_number": 87,
   "post_type": 1,
-  "posts_count": 99,
+  "posts_count": 157,
   "updated_at": "2026-12-09T12:23:03.797Z",
   "reply_count": 1,
   "reply_to_post_number": 86,
   "quote_count": 1,
   "incoming_link_count": 2,
-  "reads": 47,
-  "readers_count": 46,
-  "score": 54.4,
+  "reads": 101,
+  "readers_count": 100,
+  "score": 80.2,
   "yours": false,
   "topic_id": 3338,
   "topic_slug": "design-for-a-bitcoin-cryptography-upgrade",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 2
+      "count": 3
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 2
+      "count": 3
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 2,
+  "reaction_users_count": 3,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

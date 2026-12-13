@@ -386,7 +386,7 @@ There is also ongoing work on a Lean 4 formalisation of the three documents by K
 
 -------------------------
 
-kdmukai | 2026-11-25 21:43:24 UTC | #24
+kdmukai | 2026-12-12 22:16:16 UTC | #24
 
 So I don't claim to be at all well-versed on this topic. But after hearing that some retail hardware wallets had been benchmarked for some of these schemes, I was curious how SeedSigner's off-the-shelf hardware boards would fare.
 
@@ -409,6 +409,200 @@ Our fastest build, one core, mean seconds:
 * A device restored from a static seed backup can sign through the stateless path in seconds on this class of hardware.
 
 The report's SHRINCS-B and SHRINCS-L rows time Blockstream's Jade code, which predates the current draft (different stateful parameters, PORS+FP stateless path), so they do not describe the draft.
+
+-------------------------
+
+conduition | 2026-12-10 18:19:39 UTC | #25
+
+We have now submitted a BIP for SHRINCS: 
+
+https://github.com/bitcoin/bips/pull/2407
+
+-------------------------
+
+moonsettler | 2026-12-10 18:54:03 UTC | #26
+
+Am I the only one that thinks 40 bits of signature budget is way overkill? For the vast majority of use cases 20 bits (~1 million signatures per pubkey) would be more than enough. I'm not saying 20 bits must be the only option, just that it should be an option.
+
+-------------------------
+
+conduition | 2026-12-10 19:50:08 UTC | #27
+
+2^{20} signatures would be a problem for several reasons:
+
+- Unusable for lightning. With one channel update per second, you'd exhaust the budget after only 12 days. 
+- Vulnerable to overuse attacks. If you can fool a signer (e.g. an automated one) to repeatedly sign different messages (even invalid garbage) you can force it to leak the secret key.
+- No budget to spare for [hypertree pruning](https://conduition.io/cryptography/hypertree-pruning/). Constrained devices without hardware acceleration need pruning to make signing and keygen fast. 
+
+We chose $2^{40}$ because it was a nice round number, near the upper limit of the possible number of signatures someone could ever create on reasonable modern hardware. More in the [rationale section](https://github.com/SHRINCS/shrincs-bip/blob/4a01ad55578d83931ffa4b29f6a8931691725a12/SHRINCS.md#why-not-use-a-standardized-slh-dsa-parameter-set)
+
+-------------------------
+
+moonsettler | 2026-12-10 23:04:27 UTC | #28
+
+[quote="conduition, post:27, topic:2158"]
+We chose $2^{40}$ because it was a nice round number, near the upper limit of the possible number of signatures someone could ever create on reasonable modern hardware. More in the [rationale section](https://github.com/SHRINCS/shrincs-bip/blob/4a01ad55578d83931ffa4b29f6a8931691725a12/SHRINCS.md#why-not-use-a-standardized-slh-dsa-parameter-set)
+[/quote]
+
+I know why you chose it. I have seen all those arguments. But most importantly, I explicitly said it's okay to have a 40 bit option (not that I think it would see significant use) for the 3 weirdos that think 1 million sigs are not enough per key. But again for normal people the 99.99% of bitcoin users, 20 is more than enough. Also not talking about hypertree pruning. I'm talking about 2 distinct structures optimized for their budget. It's fine if people who want to use it for automated signing opt for 40 bits.
+
+-------------------------
+
+Razor | 2026-12-11 23:23:05 UTC | #29
+
+Hi! This is a response related to one of @bitgould's [comments on the design thread](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/203). But I think it fits better here.
+
+Citing from the comment:
+> Stateful counters also break transaction input indistinguishability because [each signature shows](https://github.com/SHRINCS/shrincs-bip/blob/4a01ad55578d83931ffa4b29f6a8931691725a12/SHRINCS.md#L3235-L3237) how many times its key has signed, so inputs may be clustered by signing history. So stateful fingerprints kill our best chance at raising the floor of bitcoin privacy, sealing it off for some future output type or further fork.
+
+I think there is a solution for this issue. We can have indistinguishable stateful signatures by using **hash-based PRPs**. This is my first encounter with SHRINCS, so I apologize in advance if I make some statements that are obvious.
+
+An adversary that sees the stateful signature can parse it to extract `leaf_index` and `leaf_height`. Furthermore, the `shrincs_sf_leaf_select` function (see below) can be inverted to get the `state_ctr`. So, the adversary knows `state_ctr`. This is what Dan is referring to.
+
+The `shrincs_sf_leaf_select` as defined in the BIP draft:
+```python
+def shrincs_sf_leaf_select(
+    sf_structure: Bytes\[2\], state_ctr: Optional\[UInt64\]
+) -> Optional\[tuple\[UInt64, UInt8\]\]:
+  tree_shape, tree_depth = sf_structure
+
+  assert tree_shape == FXMSS_SHAPE_UNBALANCED or tree_shape == FXMSS_SHAPE_BALANCED
+  assert tree_shape != FXMSS_SHAPE_BALANCED or tree_depth <= BXMSS_MAX_DEPTH
+  assert tree_depth != 0
+
+  if state_ctr is None:
+    return None
+
+  if tree_shape == FXMSS_SHAPE_UNBALANCED:
+    if state_ctr == tree_depth:
+      return (0, FXMSS_HEIGHT - tree_depth)
+    elif state_ctr < tree_depth:
+      return (1, FXMSS_HEIGHT - 1 - state_ctr)
+  elif tree_shape == FXMSS_SHAPE_BALANCED:
+    # At the index width, every counter selects a leaf and the leaf count would overflow.
+    if tree_depth >= FXMSS_INDEX_BITS or state_ctr < 2\*\*tree_depth:
+      return (state_ctr, FXMSS_HEIGHT - tree_depth)
+
+  # The counter is out of range for this tree.
+  return None
+```
+
+The `state_ctr` is incremented by 1 after each signature. This is needed because signing with the same `state_ctr` twice is a security vulnerability. However, this value reveals how many signatures have been used.
+
+*I understand that modifications to the already-proposed algorithm might slow things down, and new features might slow down the implementation phase, and might introduce fatal bugs. But this solution doesn't require a new primitive, and the construction is very simple, compared to the structures used by SHRINCS. So, the increase in complexity is small.*
+
+The next section provides a solution to this problem.
+
+### Hiding `state_ctr` with a PRP
+
+The idea is simple: encrypt `state_ctr` with a secret key `sk`:
+$$
+\begin{array}{l}
+\mathcal{K} = \text{Secret key space} \\
+\mathcal{C} = \text{Counter space, limited by the number of leaves} \\
+E: \mathcal{K} \times \mathcal{C} \rightarrow \mathcal{C} \\\\
+
+\text{enc\_state\_ctr} = E(\text{sk}, \text{state\_ctr}) \\
+\end{array}
+$$
+
+If $E(sk, \cdot )$ is an invertible PRF, then $E$ is a PRP.
+
+Here, $|\mathcal{C}|$ is the number of maximum signatures the stateful SHRINCS can do. From my understanding, this depends on the choice of the tree, but it's upper bounded by $2^{64}$.
+
+$\text{sk}$ can be derived from the secret key of SHRINCS.
+
+Then, the stateful SHRINCS signing algorithm can take `enc_state_ctr` as input. The state update is done by taking `enc_state_ctr` from the previous signature, decrypting it with $\text{state\_ctr} \leftarrow E^{-1}(\text{sk},\text{enc\_state\_ctr})$, changing to `state_ctr+1`, and encrypting it again: $\text{enc\_state\_ctr}' = E(\text{sk}, \text{state\_ctr}+1)$.
+
+Since E is a PRP, $\text{state\_ctr} \neq \text{state\_ctr}+1$ implies that $\text{enc\_state\_ctr} \neq \text{enc\_state\_ctr}'$. This is enough to maintain the condition of unique state usage on which the security of stateful SHIRNCS depends.
+
+### Hash-based PRP using a Generalized-Feistel Cipher 
+
+Since we don't want to add additional assumptions, it's required to have the security of the PRP reduced with negligible error to the security of SHA-256.
+
+With SHA-256, there are two issues: it's not a bijection, and it's bigger than the domain of the counter (64 bits). Fortunately, [this problem has been solved more than 25 years ago](https://eprint.iacr.org/2001/012.pdf) using something called a Generalized-Feistel Cipher.
+
+Here's is the scheme for a 4-round PRP:
+<p align="center">
+
+![feistel_4_round_sha256_64bit_block|404x500](upload://fPVWKq5R10FZTRk2ShxgtWkaRTh.svg)
+
+</p>
+
+And one way to do the key derivation:
+<p align="center">
+
+![feistel_key_schedule_sha256_v2|680x290, 75%](upload://p1BbgT1gSFsuVQlW0dUIQoHhYPw.svg)
+
+</p>
+As you can see, an n-round PRP requires 2n calls to SHA-256.
+
+**Security:**
+
+Depending on how many rounds we have, we can say how many encryptions we are allowed to make (which is equivalent to how many stateful signatures we want). Nevertheless, the birthday bound tells us that this number is at most $\sqrt{|\mathcal{C}|}$, which is $2^{32}$ in our case.
+
+According to the Luby–Rackoff theorem, a 4-round Feistel cipher holds the security for $|\mathcal{C}|^{1/4}$ encryptions. For $|C| = 2^{64}$, that would be $2^{16}$.
+
+For a 6-round Feistel cipher, accordinng to [Patarin](https://iacr.org/archive/crypto2004/31520105/Version%20courte%20Format%20Springer.pdf), we can have $|\mathcal{C}|^{5/12}$ which is around $2^{26}$. [A subsequent paper](https://rd.springer.com/content/pdf/10.1007/978-3-540-45146-4_30.pdf) raises that bound, but I'm not convinced about it.
+
+**Implications:**
+
+For some people, a 6-round signature that ensures indistinguishability up to $2^{26}$ signatures might be considered insecure. However, this is only a hardening for privacy. In the worst case, an adversary finds out the value of the decrypted counter, which doesn't change the `EUF-CMA` security of the signature.
+
+However, privacy wallets might mitigate this in the following way: when close to the limit, warn the user and eventually use hardened derivation for a new SHRINCS key. 
+
+A side effect of this construction is that users get privacy for free for the first $2^{26}$ signatures.
+
+-------------------------
+
+moonsettler | 2026-12-12 11:37:09 UTC | #30
+
+
+[quote="Razor, post:29, topic:2158"]
+a 6-round signature that ensures indistinguishability up to $2^{26}$
+[/quote]
+
+And the patent is expired. What would be the witness size for this type of stateful spend?
+
+-------------------------
+
+jonasnick | 2026-12-12 20:02:30 UTC | #31
+
+@Razor 
+If I understand correctly, this is similar to the idea we've discussed in the [BIP SHRINCS dev repo](https://github.com/SHRINCS/shrincs-bip/issues/9).
+
+> *I understand that modifications to the already-proposed algorithm might slow things down*
+
+I think that we should not add it to the BIP draft at this point. But since it doesn't affect a verifier, it can be easily used by a signer with the existing verification algorithm.
+
+-------------------------
+
+Razor | 2026-12-13 12:00:44 UTC | #32
+
+[quote="moonsettler, post:30, topic:2158"]
+And the patent is expired. What would be the witness size for this type of stateful spend?
+[/quote]
+
+If by witness you mean signature, it depends on the type of tree. The signature scales with the depth of the selected leaf. For BXMSS (balanced), the size is the same as the non-encryted case, since all leves are at the same depth.
+
+For UXMSS (unbalanced) and FXMSS (flexible) the story is different. The first signature could select a deep leaf, which makes a big signature. Then the cost amortizes only after a multiple number of signatures. I don't know what that number is, but it would probably make it harder to argue the encryption of the states for these types of trees.
+
+Moreover, any kind of signature whose size cam be correlated to its counter fails the privacy requirement. This makes UXMSS and FXMSS less desired for privacy.
+
+So, it would onlyake sense to have it for BXMSS.
+
+
+[quote="jonasnick, post:31, topic:2158"]
+@Razor If I understand correctly, this is similar to the idea we’ve discussed in the [BIP SHRINCS dev repo](https://github.com/SHRINCS/shrincs-bip/issues/9).
+[/quote]
+
+Yeah, it's exactly that. I see that some additional issues were brought up there.
+
+[quote="jonasnick, post:31, topic:2158"]
+I think that we should not add it to the BIP draft at this point. But since it doesn’t affect a verifier, it can be easily used by a signer with the existing verification algorithm.
+[/quote]
+
+I agree. It's still a win that it could later be added outside the BIP.
 
 -------------------------
 

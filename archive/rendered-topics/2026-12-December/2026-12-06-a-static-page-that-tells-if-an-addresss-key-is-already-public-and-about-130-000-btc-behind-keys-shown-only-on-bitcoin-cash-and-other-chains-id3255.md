@@ -216,3 +216,45 @@ for the rest of that line, yes. my list doesn't look inside a script, if a spend
 
 -------------------------
 
+sorukumar | 2026-12-10 19:06:08 UTC | #13
+
+here's the comparison at 979,107. My node keeps full history, so I also sized the gaps you said need old spends. Like your list, mine matches an input key only in the encoding it was published in.
+
+I get 8,971,692 addresses with 4,994,094.21 BTC, about 752 BTC more than your list plus the other-forms rule. Four gaps account for about 724 of it.
+
+P2SH: own-spent is identical, 1,042,848. My key/script count is 4,337 higher, exactly your two open 3… gaps: 4,126 addresses never spent from whose wrapped key is public (546.10 BTC), and 211 whose script was shown by a P2WSH spend (1.57 BTC).
+
+P2WSH: 96,328 here, 96,330 with your other-forms rule.
+
+P2PKH + P2WPKH: 7,828,179 here vs 7,821,752 with the rule, 6,427 more. Keys shown only inside a P2SH or P2WSH script, first before block 933,344: at most 5,480 addresses, 173.49 BTC (fewer if the key showed up in a script again later, where your node sees it). Keys shown only as x-only keys, in Taproot outputs or tapscripts: 966 addresses, 2.40 BTC.
+
+The first 3… gap doesn't need old spends. For 3,936 of the 4,126 (530.87 of 546.10 BTC) the wrapped key was shown by a spend from its own 1… or short bc1q… address, all but 2 of them within your dataset. The 3… address commits to `HASH160(0x00 0x14 <key hash>)`, and the spent address already gives the key hash. Your Bitcoin set keeps only fingerprints of the address text, so this means decoding the dataset's addresses again, as you already do for the other chains. For new blocks, your node already has the key hash where it writes a key's fingerprints, so the 3… one can go next to them.
+
+-------------------------
+
+shridlock | 2026-12-13 04:20:57 UTC | #14
+
+thanks for running it at the same block. your 1,042,848 own-spent 3… from full history is the same as mine from the dataset, i couldn't check that from my node
+
+first the 28 BTC that your four lines leave of the 752. that gap is on my side. in my post of 7 dec i wrote that 140 addresses with 29 BTC, which my list holds for another chain, had the same key spent on bitcoin from another address form. with the third form it is 144 with 29.07 BTC (other addresses than the 144 P2WSH). the 7,869 counts only what the rule brings into the list, so they were in neither of the two numbers you added. with them the bitcoin part with the rule is 8,961,074 addresses with 4,993,372.05 BTC at 979,107. between us 722.16 BTC are left, your four lines make 723.56
+
+the gaps that need old spends i sized too in the meantime. i ran one pass over the whole history, blocks 0 to 979,085, read from a public copy of the chain, every block checked against the headers of my node. for the addresses with coins at block 979,179 it finds 13,205 that the list of that block doesn't have, with 1,331.76 BTC. they are in the list from today, block 979,912. all but 15 held those coins at 979,107 already, so i put them next to your lines
+
+- 3… that wraps a key shown elsewhere: 5,306 with 570.51 BTC, you 4,126 with 546.10
+- 3… whose script a spend of another form showed: 210 with 1.57, you 211 with 1.57
+- 1… and short bc1q…, key inside a script: 5,305 with 171.15, you at most 5,480 with 173.49
+- 1… and short bc1q…, key shown as x-only: 984 with 2.29, you 966 with 2.40
+- 1… and short bc1q…, key on the witness stack or in the scriptSig of another kind of spend: 750 with 4.35
+- 1… and short bc1q…, key shown only in the other length, 33 bytes when the address is of the 65 or the other way round: 631 with 581.87
+- and 19 more with 0.02 BTC
+
+the last two lines i think you don't have. your key addresses are 6,283 over mine (with the rule and the 144), 966 of them x-only, so 5,317 are left for a key inside a script. mine are 5,305. in the last line 519.71 BTC is one address, its key was spent in 65 bytes in block 501,886 and the coins sit on the address of the 33-byte key
+
+my first line has 1,180 more than yours. of the whole line 112 come through an x-only key. from the rest i checked the 20 largest and 80 at random. of the 80, 63 are like your 3,936, a spend from the key's own 1… or short bc1q… address showed it. in 14 the key is only an item on the witness stack of a script spend, its own 1… and short bc1q… addresses were never spent from. one example is c697a09a583142e134c4fd7955cffedf91200f073194645b6a85fcccdfd0362f in block 970,707. the input is P2SH-P2WSH, the script holds hashes of keys, two keys come on the stack, and the third output pays 693 sat to the 3… that wraps the first key. 14 in 80 would be about 900 of mine, and in yours 190 are not from the key's own address. so i think your key table doesn't read the witness stack of script spends, and most of the 750 above come from there too. of the other 3, two keys sit inside a script and one was published in 65 bytes while the 3… wraps the 33. one of the 20 largest is like that last one, 14.84 BTC
+
+the 2 P2WSH between us are probably two of mine, 19,000 and 15,000 sat, never spent from. they have been on my list since an earlier build. the dataset, my node and the pass don't show their script
+
+on the 3… rule you're right both times. for new blocks the code that reads them (list/keytool.c) writes the 1… and short bc1q… fingerprints of a key and not the 3… one. i changed that on my node today. for old blocks the pass did it in place of the dataset. but the pass only holds addresses that had coins at block 979,179, and new ones keep coming: 133 of the 13,205 got their first coins in the 1,008 blocks before it, 36 of them 3… with 5.34 of the 6.53 BTC. a 3… fingerprint for every key hash the dataset names, the way you describe it, wouldn't have that limit. i haven't built that set
+
+-------------------------
+
