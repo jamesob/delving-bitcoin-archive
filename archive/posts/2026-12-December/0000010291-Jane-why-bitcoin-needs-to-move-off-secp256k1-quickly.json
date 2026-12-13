@@ -7,7 +7,7 @@
   "cooked": "<p>Suppose this is all true, shouldn\u2019t we just move to lattice based encryption then? Why are we even bothering with bigger EC\u2019s if we are already expecting the attack to be more rigorous after subsequent generations of attacks. Even the current proposal at this time doesn\u2019t even work, how can block sizes withstand SHRINCS+P-521, may as well go the full way with big key sizes + sigs from now on?</p>",
   "post_number": 31,
   "post_type": 1,
-  "posts_count": 40,
+  "posts_count": 41,
   "updated_at": "2026-12-13T00:27:31.263Z",
   "reply_count": 0,
   "reply_to_post_number": 29,
