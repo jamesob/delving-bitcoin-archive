@@ -52,3 +52,21 @@ _Written by us in German, translated with AI assistance._
 
 -------------------------
 
+bruce-104 | 2026-12-14 10:21:09 UTC | #2
+
+Hi,
+
+Thanks for raising the distinction between restoring the key and restoring the signing state. In my tests against SHRINCS main (`aba7b302`), the same 48 bytes of seed material and tree configuration reproduced both test public keys and byte-identical 5,777-byte stateless signatures. The stateful signer refused to sign when the counter state was missing or uncertain.
+
+I’d suggest a recovery vector with fixed seed material and tree configuration, an expected public key and stateless signature, and a check that changing the tree configuration produces a different public key. Another implementation could then verify recovery without assuming a BIP39 derivation scheme or restoring a signing counter. I have a synthetic fixture I can share if useful.
+
+As a separate stateless comparison, an independent ML-DSA-44 implementation restored the same receive and change addresses from a synthetic backup, and a seed-free watch-only view found the same outputs. That seems like a useful check for wallet-level recovery vectors too.
+
+The related stateful signing benchmarks are in [SHRINCS #174](https://github.com/SHRINCS/shrincs-bip/issues/174), separate from these recovery tests.
+
+Thanks,
+
+Bruce
+
+-------------------------
+
