@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"adssx\" data-post=\"39\" data-topic=\"3588\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/adssx/48/3068_2.png\" class=\"avatar\"> adssx:</div>\n<blockquote>\n<p>I appreciate the particularly high value of CA keys. But if we\u2019re inferring the threat timeline from these organisations\u2019 behaviur, shouldn\u2019t we also consider their other security-critical products?</p>\n</blockquote>\n</aside>\n<p>Having experience working inside these companies, I wouldn\u2019t read too much into individual products still supporting those curves as a reliable signal on timelines.</p>\n<p>Internally, different product areas have very different incentives, dependencies, hardware constraints, and client migration hurdles, so teams move at uneven speeds even under the same roof.</p>",
   "post_number": 40,
   "post_type": 1,
-  "posts_count": 46,
+  "posts_count": 47,
   "updated_at": "2026-12-13T19:45:12.279Z",
   "reply_count": 1,
   "reply_to_post_number": 39,
