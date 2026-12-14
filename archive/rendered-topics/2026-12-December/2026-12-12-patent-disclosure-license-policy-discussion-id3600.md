@@ -76,3 +76,27 @@ Happy to discuss further if anyone has good suggestions.
 
 -------------------------
 
+ariard | 2026-12-14 03:30:49 UTC | #2
+
+I should be in vacation starting this coming week with upcoming end of year celebrations, so I don't have time for a lengthy post, but yes generally I agree with some of Greg's concerns. I believe one of the reason it has been speculated Schnorr was introduced only after ECDSA in Bitcoin consensus was due to the existence of a patent on the original design that only expired somewhere in 2010. So yes that we like or not those issues can have real impact for Bitcoin development.
+
+On *the pseudonymity reason*, no it doesn't change matters of enforcement (be it both in demand or defense). One to claim any right on a patent would have to refer to an official record of the patent and as such said identity for the record. In EU law, it has been recognized recently that one can act pseudonymously to defend one intellectual rights (in the Bansky case 25th October 2022 EUIPO boards of appeal) and conducting proceedings under a pseudonym has always been more opened under US law, if I remember correctly.
+
+Best would be to force disclosure of any patent right known to be covering some technical matter. That way any patent troll that would lie on rightly holding a patent would *loose the benefit of good faith* which can be useful in IP proceedings matters. Knowing that something is covered, at least the community can knowingly make the choice of using or not the technical matter covered by a patent.
+
+If there is technical element covered by a patent and we ever really need it, one strategy can be to force the patent holder to give a FRAND license to the "Bitcoin community" for using the patent at a very discounted price. That's something complex so not necessarily the most straightforward thing to do (and you have more muscular ways to legally break the arm of a patent troll, if it's necessary).
+
+On the last element on automatic license grant I think we should favor intellectual property rights staying under the ownership or control of an individual contributor. I believe philosophically the idea of open source is to favor individual contributions, or at least be neutral between the contributions made by an individual (e.g the hobbyist academic) or the one made by a corporation (whatever its forms). 
+
+The problem with a construction-like like the COPA pledge as far as I know there is a legal uncertainty on the value of unilateral contractual commitment (there are more of the kind of "forward-looking statements). COPA is also construed under Californian laws, so if you ask to any non-American entity there might not be willing to contribute valuable intellectual property under the COPA terms for that precise reason, even if they would philosophically agree with the idea (I'm fine with the US law depending on the legal question asked, though I have the chance to have some familiarity with the US culture, history and its legal system, go to ask the same to an open-source bitcoin contributor based in Nigeria or India...). 
+
+Now the good thing (well at least to simplify the reasoning), the intellectual property laws are widely harmonized among almost all the juridictions of the world, so having a generic automatic license grant that would be structured to protect the Bitcoin community and avoid patent troll a la nChain would be a positive thing in my opinion.
+
+As it was pointed out by Greg on some [legal-technical discussions](https://news.ycombinator.com/item?id=43058081) (and which is obvious to anyone who has been trained in international private law) is that generally open source license don't have a choice of venue provision. Historically, if I remember correctly it's because originally they aim to offer the most legally neutral possible framework, adapted to a worldwide environment like the global Internet is, however it's not necessarily the wisest in view of real litigation.
+
+One way to solve this question of choice of venue while respecting the open-source spirt could be to have an arbitration provision in the "automatic" license terms themselves. Neutral arbitration that's what people do in international trade since hundreds of years, literally. Going even one step further, it's possible to have open-ended arbitration provisions that in view of the residency / citizenship of the litigants have a geographically and culturally neutral arbitration seat to be designated at the time of the litigation.
+
+In my personal view, building more certainty on that kind of matters is valuable to build a culture of trust that favors a more collaborative spirit among the Bitcoin community, and by consequence a more solid Bitcoin network (anyone can observe it arises during a conversation about some security fixes concerning the future of the network). IMHO.
+
+-------------------------
+
