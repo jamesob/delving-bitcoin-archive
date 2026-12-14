@@ -36,7 +36,7 @@
   "can_recover": false,
   "can_see_hidden_post": false,
   "can_wiki": false,
-  "user_title": null,
+  "user_title": "",
   "reply_to_user": {
     "id": 1989,
     "username": "Danblitz",
