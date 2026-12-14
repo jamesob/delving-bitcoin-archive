@@ -70,3 +70,26 @@ Bruce
 
 -------------------------
 
+bruce-104 | 2026-12-14 11:31:07 UTC | #3
+
+Following up on the recovery vector I mentioned above, here's a [link to the synthetic fixture and a small replay script](https://gist.github.com/bruce-104/7ff6dabde6a654b6dd64f51d78e020ff). I checked it against the SHRINCS reference at `aba7b302`. It uses 48 fixed, public test bytes and tree configuration `010a`.
+
+| Check | Result |
+|----|----|
+| Regenerate the key from the same inputs | Full public key matches byte for byte |
+| Regenerate the stateless signature for the fixed test message | All 5,777 bytes match |
+| Verify the signature against the expected key | Accepted |
+| Verify the same signature against the key derived with configuration `0109` | Rejected |
+
+The vector starts at raw seed material. It doesn’t propose a BIP39 derivation path or try to reconstruct a stateful signing counter. In separate tests, the stateful signer refused to sign when the counter state was missing or uncertain.
+
+If anyone has an independent implementation, I’d be interested to know whether it reproduces the full public key and stateless signature byte for byte.
+
+Thanks,
+
+Bruce
+
+https://gist.github.com/bruce-104/7ff6dabde6a654b6dd64f51d78e020ff
+
+-------------------------
+
