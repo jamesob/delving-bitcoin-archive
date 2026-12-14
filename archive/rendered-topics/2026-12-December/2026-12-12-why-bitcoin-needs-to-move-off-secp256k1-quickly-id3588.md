@@ -978,7 +978,7 @@ I really prefer the assumption that any attack needs ~2^128 computation over the
 
 -------------------------
 
-conicalflask | 2026-12-14 12:49:01 UTC | #51
+conicalflask | 2026-12-14 12:55:16 UTC | #51
 
 To be clear, first: I absolutely support the introduction of new signature types to for the purposes of hardening Bitcoin. I *am* skeptical of the urgency at this moment, but introducing something like SHRINCs optionality as a backup alongside p2mr seems reasonably uncontroversial to me.
 
@@ -994,7 +994,7 @@ It doesn't. Multisig is beneficial for contexts where it's me alone, it's benefi
 * I control the software running on my laptop, but if I have a signed transaction on an internet connected device, it's because I'm broadcasting it to the network..?
 * If a sender sends to an address I haven't spent from already, no real harm done. If they send to an address I've spent from, despite my asking them not to, I can try to move it to a safe address. If it's stolen in that time, that's the sender's problem.
 
-Of course, these are all for the case where I'm attempting to spend a UTXO via its normal, ECC spend path in an environment where coins are actually being stolen, and don't apply (or only very loosely apply) to recovery spend paths we could deploy in such an environment.
+Of course, these are all for the case where I'm attempting to spend a UTXO via its normal, ECC spend path in an environment where coins are actually being stolen, and don't apply (or only very loosely applies) to recovery spend paths we could deploy in such an environment.
 
 > I really prefer the assumption that any attack needs \~2^128 computation over the assumption that any attack is executable between broadcast and confirmation.
 
