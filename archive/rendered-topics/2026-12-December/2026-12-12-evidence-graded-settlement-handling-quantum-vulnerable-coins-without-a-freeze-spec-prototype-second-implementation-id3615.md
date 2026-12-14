@@ -138,14 +138,14 @@ Don't conflate a user getting hacked, with bitcoin underlying security getting h
 
 -------------------------
 
-jonathanbulkeley | 2026-12-14 05:03:56 UTC | #11
+jonathanbulkeley | 2026-12-14 05:09:01 UTC | #11
 
 [quote="Danblitz, post:10, topic:3615"]
 Doug Ellsley’s PWLR sounds good to me
 
 [/quote]
 
-Yes, a break in Bitcoin's own cryptography is different from individual users being hacked, and I agree we should do all we can to avoid it. We still differ on owners who are alive but late, though. I'm glad PWLR looks like common ground; Doug's draft is here: https://github.com/dlite-hub/bips/blob/pwlr/bip-pwlr.md
+Yes, a break in Bitcoin's own cryptography is different from individual users being hacked, and I agree we should do all we can to avoid it. We still differ on owners who are alive but late, though. I'm glad PWLR looks like common ground; Doug's draft is here: https://github.com/dlite-hub/bips/blob/ab9fcf95b33c38c5008719c69905a7c72442f074/bip-pwlr.md
 
 -------------------------
 
