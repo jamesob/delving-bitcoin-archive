@@ -1233,3 +1233,16 @@ Maybe we *do* want to have a tripwire for any such schemes (I'm neutral, leaning
 
 -------------------------
 
+show1225 | 2026-12-14 05:00:40 UTC | #97
+
+\>secure against even the most well resourced attackers on the planet
+This is what we signed up for and this is how pubkeys should work.
+No superpower can rob my coin.
+
+"Choose your own security level (of pubkeys)" has not been in our rulebook ever before.
+Holders consider how they secure their private keys. That's it. 
+Security level of pubkeys should not be a users' topic. It should be guaranteed globally. 
+If each user has to care about security level of pubkeys, it is a fundamentally different product from our current Bitcoin.
+
+-------------------------
+
