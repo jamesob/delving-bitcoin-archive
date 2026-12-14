@@ -13,8 +13,8 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 1,
-  "reads": 9,
-  "readers_count": 8,
+  "reads": 10,
+  "readers_count": 9,
   "score": 11.8,
   "yours": false,
   "topic_id": 3583,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "Hi,\n\nThanks for raising the distinction between restoring the key and restoring the signing state. In my tests against SHRINCS main (`aba7b302`), the same 48 bytes of seed material and tree configuration reproduced both test public keys and byte-identical 5,777-byte stateless signatures. The stateful signer refused to sign when the counter state was missing or uncertain.\n\nI\u2019d suggest a recovery vector with fixed seed material and tree configuration, an expected public key and stateless signature, and a check that changing the tree configuration produces a different public key. Another implementation could then verify recovery without assuming a BIP39 derivation scheme or restoring a signing counter. I have a synthetic fixture I can share if useful.\n\nAs a separate stateless comparison, an independent ML-DSA-44 implementation restored the same receive and change addresses from a synthetic backup, and a seed-free watch-only view found the same outputs. That seems like a useful check for wallet-level recovery vectors too.\n\nThe related stateful signing benchmarks are in [SHRINCS #174](https://github.com/SHRINCS/shrincs-bip/issues/174), separate from these recovery tests.\n\nThanks,\n\nBruce",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "Hi, \nThanks for raising the distinction between restoring the key and restoring the signing state. In my tests against SHRINCS main (aba7b302), the same 48 bytes of seed material and tree configuration reproduced both test public keys and byte-identical 5,777-byte stateless signatures. The stateful &hellip;",
   "truncated": true,
   "post_url": "/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583/2",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
