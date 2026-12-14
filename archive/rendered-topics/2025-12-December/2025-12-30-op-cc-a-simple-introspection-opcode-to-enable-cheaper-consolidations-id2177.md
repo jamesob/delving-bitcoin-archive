@@ -204,3 +204,13 @@ I posted a proposal in this family which uses "scoped delegation authorization",
 
 -------------------------
 
+moonsettler | 2026-12-14 01:37:52 UTC | #18
+
+[quote="billymcbip, post:13, topic:2177, full:true"]
+Is CISA realistic with quantum signatures?
+[/quote]
+
+Who knows? We are edging towards hash based, and for that it's a pretty confident NO.
+
+-------------------------
+

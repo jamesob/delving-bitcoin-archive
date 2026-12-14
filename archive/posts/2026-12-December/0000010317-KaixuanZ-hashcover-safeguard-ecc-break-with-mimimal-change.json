@@ -13,9 +13,9 @@
   "reply_to_post_number": 4,
   "quote_count": 0,
   "incoming_link_count": 3,
-  "reads": 33,
-  "readers_count": 32,
-  "score": 36.6,
+  "reads": 37,
+  "readers_count": 36,
+  "score": 37.4,
   "yours": false,
   "topic_id": 3559,
   "topic_slug": "hashcover-safeguard-ecc-break-with-mimimal-change",
@@ -67,18 +67,18 @@
   "post_url": "/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/33",
   "reactions": [
     {
-      "id": "+1",
+      "id": "-1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     },
     {
-      "id": "-1",
+      "id": "+1",
       "type": "emoji",
       "count": 1
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 2,
+  "reaction_users_count": 3,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
