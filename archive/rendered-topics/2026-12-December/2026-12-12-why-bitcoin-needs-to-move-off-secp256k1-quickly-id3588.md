@@ -937,3 +937,17 @@ For any softfork, I assume the hardest part will be getting users to actually mi
 
 -------------------------
 
+real-or-random | 2026-12-14 09:31:37 UTC | #49
+
+[quote="Jane, post:27, topic:3588"]
+the AI labs haven’t actually found a real weakness, the entire argument is based on the trust of the people who claim to have broken ECC?
+[/quote]
+We don't need to trust them and my argument isn't based on that. My point is that we should not dismiss the possibility that they're telling the truth.
+
+[quote="Jane, post:27, topic:3588"]
+I just want to ask you, if the exact same people said the same things about ML-DSA, would you react the exact same way? Something doesn’t add up with the urgency as of late.
+[/quote]
+In a hypothetical world in which Bitcoin used ML-DSA, sure! If we're no longer confident in the security of X, we need to stop using X. This is true for all X.
+
+-------------------------
+
