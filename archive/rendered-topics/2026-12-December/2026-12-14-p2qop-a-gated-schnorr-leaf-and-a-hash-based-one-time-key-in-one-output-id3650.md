@@ -74,3 +74,15 @@ What if someone makes a transaction to a QOP address that was spent in a previou
 
 -------------------------
 
+Connoravila1 | 2026-12-14 12:23:11 UTC | #3
+
+The key that signed never signs again. A default address actually holds four W keys in a small tree, three ordinary ones plus a certificate key, and each W spend uses the next unused position. So a coin that shows up after a W spend just goes out through position 1, then 2.
+
+There are also two routes that don't use a W key at all. Before a break, the late coin can go out through E. A W spend only reveals E's leaf hash, not P or the gate, so E is still unexposed and it costs 66 vB. After a break, once the ordinary positions are used up, it goes out through a day key under the certificate key, chosen by date.
+
+The one cost is that after the first W spend the tree's 16-byte nodes are public, so a coin that sits there afterwards is held at about 2^128 classically and 2^64 with Grover, with no deadline. That's the same level as a SHRINCS key that has already signed, so wallets should move those coins along promptly rather than leaving them there.
+
+Section 8 of the spec has the details, under "Small trees by default" and "Dated keys."
+
+-------------------------
+
