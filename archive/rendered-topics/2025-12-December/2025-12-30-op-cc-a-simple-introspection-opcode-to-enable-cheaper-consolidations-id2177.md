@@ -215,3 +215,9 @@ Maybe ZK-STARKs could be used for any kind of witness aggregation tho.
 
 -------------------------
 
+JeremyRubin | 2026-12-14 02:13:36 UTC | #19
+
+working on this actually; would love some review!
+
+-------------------------
+
