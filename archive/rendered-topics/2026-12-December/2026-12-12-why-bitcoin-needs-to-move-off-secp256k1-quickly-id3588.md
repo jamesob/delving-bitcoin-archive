@@ -919,3 +919,21 @@ That choice comes with a foot-gun. If over time the attack does become cheap, th
 
 -------------------------
 
+real-or-random | 2026-12-14 09:20:38 UTC | #48
+
+[quote="pinheadmz, post:8, topic:3588"]
+Tim what do you think about moving forward quickly with P521 and leaving open a future soft fork for PQ?
+[/quote]
+
+As I said, I remain very much concerned about quantum computers. They're not the *most* urgent threat now, but they are a still an urgent serious threat. My ideal timeline for a PQ migration would pretty match [what Google had announced already before this story, namely 2029](https://blog.google/innovation-and-ai/technology/safety-security/cryptography-migration-timeline/). 
+
+My main argument against two separate upgrades is that users need to upgrade twice, as described here (though I don't agree with pubkeys behind hashes being a solution as I explained in my post):
+
+[quote="shinobi, post:23, topic:3588"]
+I really do not see a distinguishing value-add of a new hashed output type without also implementing SHRINCS. That new output would need a migration, and then any future tapscript versioning with it to include SHRINCS would require a second migration on top of that, and in the first middle period that address type offers nothing materially different than existing hashed address types beyond an increased attack cost if we are dealing with an attack that simple reduces security.
+[/quote]
+
+For any softfork, I assume the hardest part will be getting users to actually migrating their UTXOs to new cryptography. In every migration, we'll end up leaving some coins behind. One migration is challenging enough, so let's avoid two. (This doesn't exclude further upgrades that are more PQ schemes with better efficiency or functionality. But these will just be optimizations, so security will not depend on users actually migrating.)
+
+-------------------------
+
