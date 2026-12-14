@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"Jane\" data-post=\"27\" data-topic=\"3588\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/j/ecb155/48.png\" class=\"avatar\"> Jane:</div>\n<blockquote>\n<p>the AI labs haven\u2019t actually found a real weakness, the entire argument is based on the trust of the people who claim to have broken ECC?</p>\n</blockquote>\n</aside>\n<p>We don\u2019t need to trust them and my argument isn\u2019t based on that. My point is that we should not dismiss the possibility that they\u2019re telling the truth.</p>\n<aside class=\"quote no-group\" data-username=\"Jane\" data-post=\"27\" data-topic=\"3588\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/j/ecb155/48.png\" class=\"avatar\"> Jane:</div>\n<blockquote>\n<p>I just want to ask you, if the exact same people said the same things about ML-DSA, would you react the exact same way? Something doesn\u2019t add up with the urgency as of late.</p>\n</blockquote>\n</aside>\n<p>In a hypothetical world in which Bitcoin used ML-DSA, sure! If we\u2019re no longer confident in the security of X, we need to stop using X. This is true for all X.</p>",
   "post_number": 49,
   "post_type": 1,
-  "posts_count": 50,
+  "posts_count": 51,
   "updated_at": "2026-12-14T09:31:37.020Z",
   "reply_count": 0,
   "reply_to_post_number": 27,

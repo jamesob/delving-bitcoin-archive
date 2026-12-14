@@ -7,7 +7,7 @@
   "cooked": "<p>It seems strange to say \u201cdon\u2019t read too much into individual products still supporting those curves\u201d when one product no longer supporting those curves is being used as a key part of the argument to the contrary.</p>\n<p>It bears pointing out that Google and Mozilla updating their browsers to reject P256 for CAs actually incurs very little cost to either of them. It also bears pointing out that the NSA has been recommending a minimum EC key length of 384 since 2016, and that your web browser dropping support for 256-bit keys is just applying that long-standing guidance. This is all happening 6 months after an executive order for the NSA and friends to \u2018accelerate the adoption of PQ standards\u2019 was signed, with many of its deadlines coming due, wouldn\u2019t you know it, this month.</p>\n<p>We\u2019re all speculating based on very little information. We\u2019re reading tea leaves.</p>\n<p>It\u2019s a worthwhile exercise to harden Bitcoin, and plan what we might do in the event of a failure of our cryptography regardless.</p>\n<p>The EO in question, for those who haven\u2019t seen it: <a href=\"https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">Securing the Nation Against Advanced Cryptographic Attacks \u2013 The White House</a></p>",
   "post_number": 44,
   "post_type": 1,
-  "posts_count": 50,
+  "posts_count": 51,
   "updated_at": "2026-12-13T22:49:18.842Z",
   "reply_count": 1,
   "reply_to_post_number": 40,
