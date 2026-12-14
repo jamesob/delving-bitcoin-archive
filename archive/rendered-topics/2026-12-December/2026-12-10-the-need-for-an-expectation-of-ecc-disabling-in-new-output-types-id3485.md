@@ -1225,11 +1225,11 @@ Users are free, and back then reuse was seen more as a privacy concern than a th
 
 -------------------------
 
-conicalflask | 2026-12-14 00:03:10 UTC | #96
+conicalflask | 2026-12-14 01:59:22 UTC | #96
 
 Will we have a tripwire for whatever PQ scheme we end up settling on for general use? Unless and until we have a scheme with a **proven** minimum security which we find acceptable, it will always be possible for our signature scheme to be broken.
 
-Maybe we *do* want to have a tripwire for any such schemes. But teaching people to use their wallets correctly, admitting that doing so includes not unnecessarily exposing public keys, and building an ecosystem which self-enforces that as much as possible is another (not mutually exclusive) way to attain protection.
+Maybe we *do* want to have a tripwire for any such schemes (I'm neutral, leaning unnecessary, but without strong feelings for new schemes, at least). But teaching people to use their wallets correctly, admitting that doing so includes not unnecessarily exposing public keys, and building an ecosystem which self-enforces that as much as possible is another (not mutually exclusive) way to attain protection.
 
 -------------------------
 
