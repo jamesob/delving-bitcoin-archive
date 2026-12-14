@@ -953,3 +953,28 @@ In a hypothetical world in which Bitcoin used ML-DSA, sure! If we're no longer c
 
 -------------------------
 
+real-or-random | 2026-12-14 10:02:00 UTC | #50
+
+(About hashed pubkeys:)
+[quote="conicalflask, post:33, topic:3588"]
+This is defense in depth in practice, and that Satoshi made the mistake of ignoring it with p2pk, and then we replicated that mistake with tr, does not make defense in depth any less real.
+[/quote]
+
+Fair, this is useful defense in depth, and that's why I think P2MR makes sense now. But for defense in depth to make sense, you first need proper "defense in shallow". 
+
+[quote="conicalflask, post:33, topic:3588"]
+Hashing does, in fact, offer strong protection. It requires that any attack be executable between broadcast and confirmation.
+[/quote]
+
+Okay, you can choose to use a JABAO watch-only wallets, not to share your xpub with other parties (which pretty much precludes multisig), and prefer recovery options instead of a signature upgrade. But relying on a (timely) confirmation still doesn't not strong protection.
+
+ - What if the your fee is too low and your transaction never confirms?
+ - What if blocks are full and necessarily some transactions will need to wait?
+ - What if the attacker controls the nodes you're connected to or your network?
+ - What if you use a hardware wallet but the attacker controls the software running on your laptop (and sees your transaction before it confirms)? 
+ - What if you as a recipient insist that address reuses is bad practice, but some sender does reuses an address anyway?
+
+I really prefer the assumption that any attack needs ~2^128 computation over the assumption that  any attack is executable between broadcast and confirmation.
+
+-------------------------
+
