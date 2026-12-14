@@ -885,3 +885,19 @@ This is "there exists" vs "for all" and the priors for both ought to be differen
 
 -------------------------
 
+real-or-random | 2026-12-14 08:34:00 UTC | #46
+
+[quote="AdamISZ, post:5, topic:3588"]
+The fact that the steps are costly for certain parties is a signal, to some extent, true. But I would point out that it’d be extremely dubious to argue that any of this is costly for Anthropic or OpenAI. It’s very easy to argue it’s immensely profitable for them, and while that might be irrelevant, it might not.
+[/quote]
+
+Fair point. I still suspect that this costly for Anthropic or OpenAI because the entire story may put AI in a bad light. And dealing with an embargo can very annoying and time-consuming (and probably 10x if a government is involved) But in the end, this is my speculation and I don't have evidence for that claim.
+
+[quote="AdamISZ, post:5, topic:3588"]
+I would point out that the “precautionary principle” as an idea is fundamentally fallacious, as it ignores the cost of taking action against threats. There are costs to every possible decision, including doing nothing, including doing a lot.
+[/quote]
+
+Fully agreed. We need to take into account the costs for every option. I tried to capture this in my post hinted at the costs of taking action ("I’m aware that this has real costs: design, review and implementation have to happen faster than usual, and the new signatures are large"). But sure, I the post deliberately focuses on the cost of the other side: the reason I wrote this is that my impression was that the costs of not taking action are underestimated.
+
+-------------------------
+
