@@ -978,7 +978,7 @@ I really prefer the assumption that any attack needs ~2^128 computation over the
 
 -------------------------
 
-conicalflask | 2026-12-14 12:44:43 UTC | #51
+conicalflask | 2026-12-14 12:46:57 UTC | #51
 
 To be clear, first: I absolutely support the introduction of new signature types to for the purposes of hardening Bitcoin. I *am* skeptical of the urgency at this moment, but introducing something like SHRINCs optionality as a backup alongside p2mr seems reasonably uncontroversial to me.
 
@@ -986,7 +986,7 @@ My issue is that people have misrepresented by exclusion the value of hash-based
 
 > not to share your xpub with other parties (which pretty much precludes multisig)
 
-It doesn't. Multisig is beneficial for contexts where it's me alone, it's beneficial for contexts where I can be reasonably confident the people I'm participating with are not well-funded state-level attackers (eg: inheritance spend paths for family), and it's beneficial for contexts where I'm comfortable with a lower degree of security for a smaller amount of coins, for some real functionality (eg: lightning). In few of these scenarios would I *need* to share an xpub. A pub, sure, and of course it would be ideal for that public key to have >=128 bits of security. But in practical, real-world terms, it depends on the situation.
+It doesn't. Multisig is beneficial for contexts where it's me alone, it's beneficial for contexts where I can be reasonably confident the people I'm participating with are not well-funded state-level attackers (eg: inheritance spend paths for family), and it's beneficial for contexts where I'm comfortable with a lower degree of security for a smaller amount of coins, for some real functionality (eg: lightning). In few of these scenarios would I *need* to share an xpub. A pub, sure, and of course it would be ideal for that public key to have >=128 bits of security. But in practical, real-world terms, how much I *actually* need is situational.
 
 * If my fee is too low and my transaction never confirms, I can RBF it.
 * If blocks are full and necessarily some transactions will need to wait, I can not broadcast the transaction.
