@@ -7,7 +7,7 @@
   "cooked": "<p>Will we have a tripwire for whatever PQ scheme we end up settling on for general use? Unless and until we have a scheme with a <strong>proven</strong> minimum security which we find acceptable, it will always be possible for our signature scheme to be broken.</p>\n<p>Maybe we <em>do</em> want to have a tripwire for any such schemes (I\u2019m neutral, leaning unnecessary, but without strong feelings for new schemes, at least). But teaching people to use their wallets correctly, admitting that doing so includes not unnecessarily exposing public keys, and building an ecosystem which self-enforces that as much as possible is another (not mutually exclusive) way to attain protection.</p>",
   "post_number": 96,
   "post_type": 1,
-  "posts_count": 92,
+  "posts_count": 93,
   "updated_at": "2026-12-14T01:59:22.687Z",
   "reply_count": 0,
   "reply_to_post_number": 95,

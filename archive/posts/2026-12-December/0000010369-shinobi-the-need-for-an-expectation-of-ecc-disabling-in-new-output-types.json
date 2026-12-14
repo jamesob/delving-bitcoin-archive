@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"Specter1\" data-post=\"90\" data-topic=\"3485\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/s/a587f6/48.png\" class=\"avatar\"> Specter1:</div>\n<blockquote>\n<p>And any amount we\u2019d call \u201csafe enough\u201d is arbitrary, nobody\u2019s going to agree on it. And no one wants to hear there\u2019s some threshold below which their coins aren\u2019t safe, especially when things can move this fast.</p>\n</blockquote>\n</aside>\n<p>That is the basis of arguing for secp256k1/ECC <em>inside of P2MR</em> to be able to have optionality. Having the new safe output type puts the user in full control over when or to whom any ECC public keys are revealed, and having access to SHRINCS means that <em>any output can spend using SHRINCS too</em> in the event that the environment changes and a user judges the safety of using ECC inadequate at spending time.</p>",
   "post_number": 91,
   "post_type": 1,
-  "posts_count": 92,
+  "posts_count": 93,
   "updated_at": "2026-12-13T22:14:58.085Z",
   "reply_count": 1,
   "reply_to_post_number": 90,

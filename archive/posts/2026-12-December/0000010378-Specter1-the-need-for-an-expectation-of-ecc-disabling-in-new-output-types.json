@@ -7,7 +7,7 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"conicalflask\" data-post=\"94\" data-topic=\"3485\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/c/2bfe46/48.png\" class=\"avatar\"> conicalflask:</div>\n<blockquote>\n<p>It\u2019s certainly true that people have bad hygiene as far as public keys go, but how much of that is because our ecosystem at large has widely denied (and somehow, a portion continues to deny) the security benefits of withholding your public key? The protocol implies that it\u2019s no big deal to expose your public key via p2pk, p2ms and p2tr. No BIP has ever suggested that you should worry about public key exposure.</p>\n</blockquote>\n</aside>\n<p>Users are free, and back then reuse was seen more as a privacy concern than a theft risk. But educating millions of users to use their wallets correctly isn\u2019t possible, especially in the time window we have. The Tripwire is there to avoid relying on that. It coordinates everyone at the same time, so each individual risk doesn\u2019t turn into a systemic risk for everyone. Most people don\u2019t even realize the risks they\u2019re taking, for themselves or for Bitcoin as a whole.</p>",
   "post_number": 95,
   "post_type": 1,
-  "posts_count": 92,
+  "posts_count": 93,
   "updated_at": "2026-12-13T23:42:31.755Z",
   "reply_count": 1,
   "reply_to_post_number": 94,

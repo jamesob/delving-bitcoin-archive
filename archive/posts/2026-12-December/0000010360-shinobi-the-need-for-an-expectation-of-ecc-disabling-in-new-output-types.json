@@ -7,7 +7,7 @@
   "cooked": "<p>There is no \u201cjust figure out PQC alternatives.\u201d SHRINCS fundamentally is incapable of supporting those protocols. We would need entirely new signature schemes to even be able to <em>start</em> trying to bring those protocols back.</p>\n<p>Under this roadmap, a switch just flips one day, and we lose all of our materially adopted second layer scaling solutions except Lightning itself, which has already demonstrated it is a horrible fit for a direct end-user facing tool (and will itself be enormously more expensive and cumbersone under SHRINCS).</p>",
   "post_number": 87,
   "post_type": 1,
-  "posts_count": 92,
+  "posts_count": 93,
   "updated_at": "2026-12-13T19:58:33.663Z",
   "reply_count": 1,
   "reply_to_post_number": 86,
