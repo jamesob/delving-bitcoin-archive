@@ -7,7 +7,7 @@
   "cooked": "<p>Concept NACK.</p>\n<p>Right now a valid signature is the whole test of who can spend a coin. This design lets consensus delay a valid signature on outputs that already exist and override it with other \u201cevidence.\u201d That changes the spending conditions people locked their coins under, after the fact, and turns the protocol into a judge of ownership claims. Whether a given spend is theft is for the legal system where it happened, not for consensus rules. I think that precedent is more dangerous than the problem it\u2019s meant to solve, and I\u2019d object to a freeze for the same reason.</p>",
   "post_number": 6,
   "post_type": 1,
-  "posts_count": 10,
+  "posts_count": 11,
   "updated_at": "2026-12-13T09:25:48.650Z",
   "reply_count": 2,
   "reply_to_post_number": null,

@@ -7,7 +7,7 @@
   "cooked": "<p>Thanks, the first part is right. This proposal does change the spending conditions of existing outputs after the trigger. A valid signature is delayed and can be challenged. Reasonable people can argue that nothing should change, and I\u2019d rather that view be stated than hidden.</p>\n<p>Two points where I see it differently. First, consensus here doesn\u2019t judge ownership or theft, and I agree theft is for the courts. The only evidence it accepts is made with the same key, a rescue pre-signed with it or a commitment by its holder, and priority goes to the evidence provably made before the key could be broken. That is a test of timing, not of ownership. Second, a break changes what a valid signature means: today it shows the spender holds the key; afterwards it shows only that someone does. Doing nothing is also a choice about those coins.</p>\n<p>There is some precedent for tightening the signature test on existing outputs when the check itself became unreliable. BIP66 made strict DER a consensus rule after the OpenSSL inconsistency, and some previously valid signatures became invalid. Owners lost nothing because they could still sign in the new form. This proposal aims for the same property, a delay rather than a loss. In its canary form, it stays dormant unless a break is demonstrated.</p>",
   "post_number": 7,
   "post_type": 1,
-  "posts_count": 10,
+  "posts_count": 11,
   "updated_at": "2026-12-13T10:19:11.051Z",
   "reply_count": 0,
   "reply_to_post_number": null,
