@@ -1,6 +1,6 @@
 # Golditree: A modular, non-coercive soft-fork proposal for hardening Bitcoin cryptography (6 Draft BIPs + BIP-54)
 
-dr-orlovsky | 2026-12-14 11:18:43 UTC | #1
+dr-orlovsky | 2026-12-14 11:23:49 UTC | #1
 
 I would like to introduce **Golditree** — a modular, non-coercive soft-fork
 proposal and companion wallet standards suite aimed at hardening Bitcoin's
@@ -179,7 +179,7 @@ A. New Consensus-Layer Primitive & Script Specifications (3 Draft BIPs)
      10,000-byte / 520-byte witness bounds, annex and leaf-version removal, and
      64-level lexicographic `ScriptLeaf` / `ScriptBranch` Merkle verification.
      - Commit snapshot: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-p2st.md
-     - Tracking branch: https://github.com/BP-WG/bips/blob/golditree/bip-p2st.md
+     - Tracking branch: https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-p2st.md
 
    * `BIP-LeafScript` — "LeafScript: P2ST script validation rules"
      (`bip-leafscript.md`)
@@ -189,7 +189,7 @@ A. New Consensus-Layer Primitive & Script Specifications (3 Draft BIPs)
      and assigns `0xE8`–`0xEA` to `OP_CHECK448SIG`, `OP_CHECK448SIGVERIFY`, and
      `OP_CHECK448SIGADD`.
      - Commit snapshot: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-leafscript.md
-     - Tracking branch: https://github.com/BP-WG/bips/blob/golditree/bip-leafscript.md
+     - Tracking branch: https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-leafscript.md
 
    * `BIP-Schnorr448SF` — "Schnorr Signatures for Decaf448: consensus layer"
      (`bip-schnorr448sf.md`)
@@ -199,7 +199,7 @@ A. New Consensus-Layer Primitive & Script Specifications (3 Draft BIPs)
      56-byte `Decaf448` public keys and 112-byte Schnorr signatures over
      counter-mode tagged SHA-256, keeping signing heuristics out of consensus.
      - Commit snapshot: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-schnorr448sf.md
-     - Tracking branch: https://github.com/BP-WG/bips/blob/golditree/bip-schnorr448sf.md
+     - Tracking branch: https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-schnorr448sf.md
 
 B. Existing Consensus-Layer Specification Included Unchanged (1 Complete BIP)
 
@@ -208,7 +208,7 @@ B. Existing Consensus-Layer Specification Included Unchanged (1 Complete BIP)
 
      Existing consensus-cleanup specification activated atomically
      without modification alongside the `P2ST` stack (not a new BIP submission).
-     - Upstream spec: https://github.com/bitcoin/bips/blob/master/bip-0054.md
+     - Upstream spec: https://github.com/bitcoin/bips/blob/c1adae92e056679a24d0849d46a9909e5f3cbf93/bip-0054.md
 
 C. New Consensus-Layer Activation / Deployment Specification (1 Draft BIP)
 
@@ -223,7 +223,7 @@ C. New Consensus-Layer Activation / Deployment Specification (1 Draft BIP)
      `minimum_activation_height = startheight + 52,416`) and documents all
      cross-specification boundary invariants.
      - Commit snapshot: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-golditree.md
-     - Tracking branch: https://github.com/BP-WG/bips/blob/golditree/bip-golditree.md
+     - Tracking branch: https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-golditree.md
 
 D. New Non-Consensus Application / Wallet-Layer Specifications (2 Draft BIPs)
    Decoupled from consensus so full-node validation stays minimal and wallets,
@@ -238,7 +238,7 @@ D. New Non-Consensus Application / Wallet-Layer Specifications (2 Draft BIPs)
      `"decaf448/schnorr/nonce"`), fault-resistant self-verification, memory
      zeroization, and multiparty signing guidelines.
      - Commit snapshot: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-schnorr448util.md
-     - Tracking branch: https://github.com/BP-WG/bips/blob/golditree/bip-schnorr448util.md
+     - Tracking branch: https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-schnorr448util.md
 
    * `BIP-P2STAddr` — "Baid64 address format for P2ST and v2+ outputs"
      (`bip-p2staddr.md`)
@@ -251,7 +251,7 @@ D. New Non-Consensus Application / Wallet-Layer Specifications (2 Draft BIPs)
      32-bit HRI-keyed SHA-256 checksum, matching uppercase Bech32m QR sizes at
      EC-M/EC-Q while shrinking `BIP-321` payment QRs from V6 to V5.
      - Commit snapshot: https://github.com/BP-WG/bips/blob/70632ea8f9050396e3f058d5c12528e4a9be995c/bip-p2staddr.md
-     - Tracking branch: https://github.com/BP-WG/bips/blob/golditree/bip-p2staddr.md
+     - Tracking branch: https://github.com/BP-WG/bips/blob/f0a434df688dda169b894e5f37ddb7bd65920ae7/bip-p2staddr.md
 
 
 ## 4. Website, Reference Implementations, and Feedback Requested
