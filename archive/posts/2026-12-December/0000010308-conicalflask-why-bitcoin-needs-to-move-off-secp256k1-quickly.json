@@ -15,7 +15,7 @@
   "incoming_link_count": 2,
   "reads": 65,
   "readers_count": 64,
-  "score": 102.8,
+  "score": 118.0,
   "yours": false,
   "topic_id": 3588,
   "topic_slug": "why-bitcoin-needs-to-move-off-secp256k1-quickly",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 5
+      "count": 6
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 5
+      "count": 6
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 5,
+  "reaction_users_count": 6,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
