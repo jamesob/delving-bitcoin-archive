@@ -45,12 +45,7 @@
   },
   "bookmarked": false,
   "raw": "\\>secure against even the most well resourced attackers on the planet\nThis is what we signed up for and this is how pubkeys should work.\nNo superpower can rob my coin.\n\n\"Choose your own security level (of pubkeys)\" has not been in our rulebook ever before.\nHolders consider how they secure their private keys. That's it. \nSecurity level of pubkeys should not be a users' topic. It should be guaranteed globally. \nIf each user has to care about security level of pubkeys, it is a fundamentally different product from our current Bitcoin.",
-  "actions_summary": [
-    {
-      "id": 2,
-      "count": 1
-    }
-  ],
+  "actions_summary": [],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -65,15 +60,9 @@
   "excerpt": "&gt;secure against even the most well resourced attackers on the planet\nThis is what we signed up for and this is how pubkeys should work.\nNo superpower can rob my coin. \n\u201cChoose your own security level (of pubkeys)\u201d has not been in our rulebook ever before.\nHolders consider how they secure their priva&hellip;",
   "truncated": true,
   "post_url": "/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/97",
-  "reactions": [
-    {
-      "id": "heart",
-      "type": "emoji",
-      "count": 1
-    }
-  ],
+  "reactions": [],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 0,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
