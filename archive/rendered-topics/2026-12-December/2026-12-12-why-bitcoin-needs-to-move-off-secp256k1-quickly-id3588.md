@@ -978,7 +978,7 @@ I really prefer the assumption that any attack needs ~2^128 computation over the
 
 -------------------------
 
-conicalflask | 2026-12-14 12:41:40 UTC | #51
+conicalflask | 2026-12-14 12:43:14 UTC | #51
 
 To be clear, first: I absolutely support the introduction of new signature types to for the purposes of hardening Bitcoin. I *am* skeptical of the urgency at this moment, but introducing something like SHRINCs optionality as a backup alongside p2mr seems reasonably uncontroversial to me.
 
@@ -999,6 +999,8 @@ Of course, these are all for the case where I'm attempting to spend a UTXO via i
 > I really prefer the assumption that any attack needs \~2^128 computation over the assumption that any attack is executable between broadcast and confirmation.
 
 As do I. That doesn't change the basic, obvious fact that if my coins are locked behind a public key which an attacker doesn't know, they can't attack my coins.
+
+Again: how would the discussion be different had the Bitcoin client mined to p2pkh addresses by default? I know you know the answer.
 
 -------------------------
 
