@@ -13,8 +13,8 @@
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 14,
-  "readers_count": 13,
+  "reads": 15,
+  "readers_count": 14,
   "score": 12.8,
   "yours": false,
   "topic_id": 2177,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "I posted a proposal in this family which uses \"scoped delegation authorization\", realized that it links back to this concept. https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "I posted a proposal in this family which uses \u201cscoped delegation authorization\u201d, realized that it links back to this concept. <a href=\"https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html\" class=\"inline-onebox\">Scoped Authorization Delegation for P2MR \u00b7 Register Script</a>",
   "truncated": true,
   "post_url": "/t/op-cc-a-simple-introspection-opcode-to-enable-cheaper-consolidations/2177/17",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "heart",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
