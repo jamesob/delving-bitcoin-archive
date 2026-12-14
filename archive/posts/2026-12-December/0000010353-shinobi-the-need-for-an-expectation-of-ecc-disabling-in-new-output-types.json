@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"conduition, post:77, topic:3485\"]\nMy response to those (@shinobi) who say \u201cBut it gives a well-resourced actor power to affect the functionality of my coins!\u201d:\n\nIn cryptography we try to design systems that are secure against even the most well resourced attackers on the planet. Tripwire is a way of demonstrating that this level of security no longer holds for ECC, and thus that we should collectively discard it, because it is irrational to rely on a cryptosystem that is secure for only *some* people and not others. Security should be the upper limit of whatever humans are capable of breaking, scaled up by many orders of magnitude.\n\n[/quote]\n\nThis completely ignores 1) the fact that unlike conventional systems where the value of breaking a key has many derivative forms of value, i.e. a certificate root and all it's child certificates, Bitcoin has really the single value return on an attack, the value of the bitcoin stolen itself, 2) the very real and ***massive*** trade-offs the deprecating ECC (regardless of curve size) globally. Spark is just fundamentally not possible to do with SHRINCS, it has in the last year or so become a literal *backbone* of transactional use of Bitcoin that is not purely custodial. That success is almost entirely because of the failure of direct use of the Lightning Network itself by consumers as a transactional tool, the UX is just not there. Ark is also not possible at any realistic or useful scale, vUTXO leaves are just a 2-of-2, but because of the lack of template covenants n-of-n multisigs were used to emulate such covenants. It is absolutely not practical to have multisigs of the required size to have an Ark composed out of SHRINCS. \n\nThis isn't just a simple \"this is broken, we need to move to the next thing\" situation. \n\n**Our entire scaling stack when it comes to normal retail level transactions that are not purely custodial are entirely dependent currently on functionality present in ECC signature schemes and not present in hash-based schemes.** \n\nFrankly, presenting this conversation at purely a discussion of abstract or academic security parameters, and not the *massive existential trade-off* that it is in terms of our entire scalable stack for actually using Bitcoin, is bordering on the line of intentionally manipulating the framing and reception of the whole discussion.",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "This completely ignores 1) the fact that unlike conventional systems where the value of breaking a key has many derivative forms of value, i.e. a certificate root and all it\u2019s child certificates, Bitcoin has really the single value return on an attack, the value of the bitcoin stolen itself, 2) the&hellip;",
   "truncated": true,
   "post_url": "/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/84",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
