@@ -24,3 +24,9 @@ https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
 
 -------------------------
 
+mrkkk1999 | 2026-12-14 09:39:26 UTC | #3
+
+Hello.    Bitcoin’s upgrade for quantum resistance should not be viewed as a one-time search for an algorithm that remains secure forever; rather, it should involve building an architecture that allows for the continuous replacement of cryptographic components. Thank you.
+
+-------------------------
+
