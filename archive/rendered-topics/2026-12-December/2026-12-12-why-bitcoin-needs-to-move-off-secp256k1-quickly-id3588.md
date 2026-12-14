@@ -978,11 +978,11 @@ I really prefer the assumption that any attack needs ~2^128 computation over the
 
 -------------------------
 
-conicalflask | 2026-12-14 12:46:57 UTC | #51
+conicalflask | 2026-12-14 12:49:01 UTC | #51
 
 To be clear, first: I absolutely support the introduction of new signature types to for the purposes of hardening Bitcoin. I *am* skeptical of the urgency at this moment, but introducing something like SHRINCs optionality as a backup alongside p2mr seems reasonably uncontroversial to me.
 
-My issue is that people have misrepresented by exclusion the value of hash-based addresses for years, and continue to do so. It doesn't seem that SHRINCs (or any hash-based signature scheme) is going to ever replace ECC in its entirety. If and when we adopt 'PQ' signature schemes as a functional replacement for ECC, the benefits of hash-based addresses will continue to apply.
+My issue is that people have misrepresented by omission the value of hash-based addresses for years, and continue to do so. It doesn't seem that SHRINCs (or any hash-based signature scheme) is going to ever replace ECC in its entirety. If and when we adopt 'PQ' signature schemes as a functional replacement for ECC, the benefits of hash-based addresses will continue to apply.
 
 > not to share your xpub with other parties (which pretty much precludes multisig)
 
