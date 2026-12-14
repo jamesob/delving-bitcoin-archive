@@ -18,3 +18,9 @@ Thank you again for your contributions to Bitcoin and for taking the time to con
 
 -------------------------
 
+sipa | 2026-12-14 05:58:16 UTC | #2
+
+https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+
+-------------------------
+
