@@ -978,3 +978,27 @@ I really prefer the assumption that any attack needs ~2^128 computation over the
 
 -------------------------
 
+conicalflask | 2026-12-14 12:41:40 UTC | #51
+
+To be clear, first: I absolutely support the introduction of new signature types to for the purposes of hardening Bitcoin. I *am* skeptical of the urgency at this moment, but introducing something like SHRINCs optionality as a backup alongside p2mr seems reasonably uncontroversial to me.
+
+My issue is that people have misrepresented by exclusion the value of hash-based addresses for years, and continue to do so. It doesn't seem that SHRINCs (or any hash-based signature scheme) is going to ever replace ECC in its entirety. If and when we adopt 'PQ' signature schemes as a functional replacement for ECC, the benefits of hash-based addresses will continue to apply.
+
+> not to share your xpub with other parties (which pretty much precludes multisig)
+
+It doesn't. Multisig is beneficial for contexts where it's me alone, it's beneficial for contexts where I can be reasonably confident the people I'm participating with are not well-funded state-level attackers (eg: inheritance spend paths for family), and it's beneficial for contexts where I'm comfortable with a lower degree of security for a smaller amount of coins, for some real functionality (eg: lightning). In few of these scenarios would I *need* to share an xpub. A pub, sure, and of course it would be ideal for that public key to have >=128 bits of security. But in practical, real-world terms, it depends on the situation.
+
+* If my fee is too low and my transaction never confirms, I can RBF it.
+* If blocks are full and necessarily some transactions will need to wait, I can not broadcast the transaction.
+* If the attacker controls the nodes I'm connected to, or my network, I can use onion nets, private broadcast, even third party broadcast if I *really* need to.
+* I control the software running on my laptop, but if I have a signed transaction on an internet connected device, it's because I'm broadcasting it to the network..?
+* If a sender sends to an address I haven't spent from already, no real harm done. If they send to an address I've spent from, despite my asking them not to, I can try to move it to a safe address. If it's stolen in that time, that's the sender's problem.
+
+Of course, these are all for the case where I'm attempting to spend a UTXO via its normal, ECC spend path in an environment where coins are actually being stolen, and don't apply (or only very loosely apply) to recovery spend paths we could deploy in such an environment.
+
+> I really prefer the assumption that any attack needs \~2^128 computation over the assumption that any attack is executable between broadcast and confirmation.
+
+As do I. That doesn't change the basic, obvious fact that if my coins are locked behind a public key which an attacker doesn't know, they can't attack my coins.
+
+-------------------------
+
