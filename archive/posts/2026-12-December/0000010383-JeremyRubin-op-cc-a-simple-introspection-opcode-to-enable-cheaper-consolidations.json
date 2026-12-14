@@ -13,8 +13,8 @@
   "reply_to_post_number": 18,
   "quote_count": 0,
   "incoming_link_count": 2,
-  "reads": 17,
-  "readers_count": 16,
+  "reads": 18,
+  "readers_count": 17,
   "score": 13.4,
   "yours": false,
   "topic_id": 2177,
@@ -45,7 +45,12 @@
   },
   "bookmarked": false,
   "raw": "working on this actually; would love some review!",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -60,9 +65,15 @@
   "excerpt": "working on this actually; would love some review!",
   "truncated": true,
   "post_url": "/t/op-cc-a-simple-introspection-opcode-to-enable-cheaper-consolidations/2177/19",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "heart",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
