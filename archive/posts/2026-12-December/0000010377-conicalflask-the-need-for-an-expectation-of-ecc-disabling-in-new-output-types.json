@@ -13,8 +13,8 @@
   "reply_to_post_number": 93,
   "quote_count": 1,
   "incoming_link_count": 1,
-  "reads": 17,
-  "readers_count": 16,
+  "reads": 18,
+  "readers_count": 17,
   "score": 13.4,
   "yours": false,
   "topic_id": 3485,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"Specter1, post:93, topic:3485\"]\nbut that\u2019s only true if their hygiene is good and they\u2019re following the news closely enough to move in time if secp256k1 breaks.\n\n[/quote]\n\nIt's true if their hygiene is good, **or** they're following the news closely enough to move in time.\n\nIt's certainly true that people have bad hygiene as far as public keys go, but how much of that is because our ecosystem at large has widely denied (and somehow, a portion continues to deny) the security benefits of withholding your public key? The protocol implies that it's no big deal to expose your public key via p2pk, p2ms and p2tr. No BIP has ever suggested that you should worry about public key exposure.\n\nBitcoin's use of asymmetric cryptography is different to just about everything else using asymmetric cryptography. We have the almost unique benefit of being able to rely **only** on ephemeral public keys revealed **only** at spend time, with a time-bounded attack window. Not only have we not told people to take advantage of that, we've told them *not* to in our actions.\n\nHow many wallets and exchanges might have implemented protections against sending to addresses with exposed public keys, had we simply indicated that doing so was worthwhile (for reasons other than privacy, which people all to happily dismiss)?",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "It\u2019s true if their hygiene is good, or they\u2019re following the news closely enough to move in time. \nIt\u2019s certainly true that people have bad hygiene as far as public keys go, but how much of that is because our ecosystem at large has widely denied (and somehow, a portion continues to deny) the secur&hellip;",
   "truncated": true,
   "post_url": "/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/94",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
