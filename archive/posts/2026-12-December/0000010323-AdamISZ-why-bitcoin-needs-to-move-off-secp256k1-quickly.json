@@ -13,8 +13,8 @@
   "reply_to_post_number": 29,
   "quote_count": 1,
   "incoming_link_count": 0,
-  "reads": 52,
-  "readers_count": 51,
+  "reads": 53,
+  "readers_count": 52,
   "score": 20.4,
   "yours": false,
   "topic_id": 3588,
@@ -39,7 +39,12 @@
   "user_title": null,
   "bookmarked": false,
   "raw": "[quote=\"sipa, post:29, topic:3588\"]\n*Any* improvement beyond n/2 means that contrary to our assumptions, there is *some* exploitable structure in there. And once the door to those is open, I doubt whatever attack was found will be the best one.\n\nTo me, this means it is time to work on moving away from secp256k1, much as that pains me as the original author of libsecp256k1. And I believe that implies we should not continue supporting secp256k1 as an option within an output type designed to migrate away from it, except as an additive-security hybrid.\n[/quote]\n\nHow much of that applies to random oracle modelling of SHA2?\n\nIt does not have \"absolutely no structure\", right; we tend to hand-wave with \"it's not algebraic\", but there is literally algebra involved, if you squint at it right :) And people are grinding through, trying to attack its rounds,now. What's my point, just that there is no simple rule to apply. Hash based signatures have been around since the 70s and are not broken, at least not as a general algo. SHA1 is broken, but it's still in Bitcoin script :laughing: . And while it's broken, it's not *entirely* broken, even 25ish years after the first attacks were published. RSA has weakened, but in plausible ways, and it hasn't died (yet!). And that's like 40-50 years at this point.\n\nAll I'm saying is that, while your perspective there is very reasonable, it's not an unambiguous rule to apply: \"if we find any structure so that we can't treat it as a generic group, stop using it\". I mean technically that ship sailed when they made the curve, because they used a=0 in the short weierstrass form!",
-  "actions_summary": [],
+  "actions_summary": [
+    {
+      "id": 2,
+      "count": 1
+    }
+  ],
   "moderator": false,
   "admin": false,
   "staff": false,
@@ -54,9 +59,15 @@
   "excerpt": "How much of that applies to random oracle modelling of SHA2? \nIt does not have \u201cabsolutely no structure\u201d, right; we tend to hand-wave with \u201cit\u2019s not algebraic\u201d, but there is literally algebra involved, if you squint at it right :slight_smile: And people are grinding through, trying to attack its ro&hellip;",
   "truncated": true,
   "post_url": "/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/34",
-  "reactions": [],
+  "reactions": [
+    {
+      "id": "+1",
+      "type": "emoji",
+      "count": 1
+    }
+  ],
   "current_user_reaction": null,
-  "reaction_users_count": 0,
+  "reaction_users_count": 1,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
