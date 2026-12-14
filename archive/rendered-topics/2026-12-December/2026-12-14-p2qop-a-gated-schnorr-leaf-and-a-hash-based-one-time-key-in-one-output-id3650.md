@@ -64,3 +64,13 @@ Connor
 
 -------------------------
 
+Razor | 2026-12-14 09:37:34 UTC | #2
+
+[quote="Connoravila1, post:1, topic:3650"]
+**Several coins at one address.** A one-time key can’t sign once per input, so QOP adds hash type 0x04, which signs one message for the whole transaction; each later input from the same program carries the single byte 0x04. It works for E too. In mainnet blocks 979,098 to 979,997, 21.5% of inputs spent the same scriptPubKey as an earlier input in their transaction. On that traffic an all-P2QOP chain spending through E would use about 3.4% more block space than an all-Taproot one, against 8.7% without followers.
+[/quote]
+
+What if someone makes a transaction to a QOP address that was spent in a previous block? The WOTS+C key was already used to sign.
+
+-------------------------
+
