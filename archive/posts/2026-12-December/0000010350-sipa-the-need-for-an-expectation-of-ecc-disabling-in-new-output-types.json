@@ -7,15 +7,15 @@
   "cooked": "<aside class=\"quote no-group\" data-username=\"conduition\" data-post=\"77\" data-topic=\"3485\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/user_avatar/delvingbitcoin.org/conduition/48/384_2.png\" class=\"avatar\"> conduition:</div>\n<blockquote>\n<p>Perhaps it would be better to allay this outcome by deploying the bare minimum of what everyone seems to agree is reasonably secure: P2MR + SHRINCS, but without any ECC support, AKA \u201cP2QR\u201d.</p>\n</blockquote>\n</aside>\n<p>I agree with almost everything in your post here, but not with this. My goal (see <a href=\"https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/29\">here</a>) in the short term is working towards getting people off secp256k1. Giving a SHRINCS option doesn\u2019t achieve that at all in my opinion, because SHRINCS is not practical for actual usage (due to size and lack of features).</p>",
   "post_number": 82,
   "post_type": 1,
-  "posts_count": 82,
+  "posts_count": 92,
   "updated_at": "2026-12-13T18:20:42.770Z",
   "reply_count": 1,
   "reply_to_post_number": 77,
   "quote_count": 1,
   "incoming_link_count": 1,
-  "reads": 19,
-  "readers_count": 18,
-  "score": 28.4,
+  "reads": 34,
+  "readers_count": 33,
+  "score": 46.8,
   "yours": false,
   "topic_id": 3485,
   "topic_slug": "the-need-for-an-expectation-of-ecc-disabling-in-new-output-types",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 1
+      "count": 2
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 1
+      "count": 2
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

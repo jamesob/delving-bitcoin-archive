@@ -12,10 +12,10 @@
   "reply_count": 0,
   "reply_to_post_number": 4,
   "quote_count": 0,
-  "incoming_link_count": 1,
-  "reads": 29,
-  "readers_count": 28,
-  "score": 25.8,
+  "incoming_link_count": 3,
+  "reads": 33,
+  "readers_count": 32,
+  "score": 36.6,
   "yours": false,
   "topic_id": 3559,
   "topic_slug": "hashcover-safeguard-ecc-break-with-mimimal-change",
@@ -70,10 +70,15 @@
       "id": "+1",
       "type": "emoji",
       "count": 1
+    },
+    {
+      "id": "-1",
+      "type": "emoji",
+      "count": 1
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 1,
+  "reaction_users_count": 2,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,

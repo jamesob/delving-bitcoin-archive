@@ -198,3 +198,9 @@ Whatever the blocksize, there are tradeoffs. I hope people consider one benefit 
 
 -------------------------
 
+JeremyRubin | 2026-12-13 20:42:51 UTC | #17
+
+I posted a proposal in this family which uses "scoped delegation authorization", realized that it links back to this concept. https://jeremyrubin.github.io/regscript/guide/text/scoped-authorization-delegation.html
+
+-------------------------
+

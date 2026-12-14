@@ -829,3 +829,59 @@ Yes. None of that is decisive of course, but to be borne in mind. Also to be bor
 
 -------------------------
 
+Specter1 | 2026-12-13 20:04:25 UTC | #42
+
+The NSA said it wasn't an "immediate and widespread threat", but that isn't the same as far away. 
+
+For a migration that takes years, a threat a few years out is already urgent. And unlike Bitcoin, these companies can prepare everything internally and push major updates overnight without telling the public.
+
+So their silence on parts of their security doesn't mean they're doing nothing. Saying exactly what they're updating would also give away some details about the attack itself.
+
+-------------------------
+
+real-or-random | 2026-12-13 20:56:07 UTC | #43
+
+[quote="seed-cat, post:2, topic:3588"]
+If the attack is practical then:
+
+* Shouldn’t we expect other labs / intelligence agencies to soon replicate OpenAI / Antropic’s results?
+[/quote]
+
+Yes, we should. (And that's rather independent of whether the attack turns out to be practical.)
+
+[quote="seed-cat, post:2, topic:3588"]
+* If all public keys become vulnerable then how do we migrate? Even if we soft-fork tomorrow it is unlikely a large fraction of supply migrates before the attack
+[/quote]
+
+Well, that's the hard thing. If an attack happens tomorrow, it's really bad, of course. (But that's super unlikely!)
+
+If we soft-fork in a few months, and an attack happens in a year, we're already in a much better position. If we soft-fork and the attack never happens (before a quantum computer), then everything is alright. (Note that this is entirely possible. My point is not that there will be an attack. We cannot know. But it's plausible that there will be an attack and we should be prepared for it.)
+
+-------------------------
+
+conicalflask | 2026-12-13 22:49:18 UTC | #44
+
+It seems strange to say "don't read too much into individual products still supporting those curves" when one product no longer supporting those curves is being used as a key part of the argument to the contrary.
+
+It bears pointing out that Google and Mozilla updating their browsers to reject P256 for CAs actually incurs very little cost to either of them. It also bears pointing out that the NSA has been recommending a minimum EC key length of 384 since 2016, and that your web browser dropping support for 256-bit keys is just applying that long-standing guidance. This is all happening 6 months after an executive order for the NSA and friends to 'accelerate the adoption of PQ standards' was signed, with many of its deadlines coming due, wouldn't you know it, this month.
+
+We're all speculating based on very little information. We're reading tea leaves.
+
+It's a worthwhile exercise to harden Bitcoin, and plan what we might do in the event of a failure of our cryptography regardless.
+
+The EO in question, for those who haven't seen it: https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/
+
+-------------------------
+
+maaku | 2026-12-14 00:08:55 UTC | #45
+
+It is not strange. The two statements are asymmetrical.
+
+(1) These organizations are changing, or have set schedules to change signing algorithms across some product lines. This is an expensive reallocation of developer resources on a short timescale. This is significant information.
+
+(2) These organizations are not changing all signing algorithms across all product lines, that we can see. In other words there exist some products they run or support which have not had key rotation announced. This is not meaningful information because it is the default prior: one expects that across a large organization there are many products or services for which migration will be harder (e.g. HSMs are involved, deployed keys, or coordination with other orgs) and delay in these is practical reality, not indicative of lack of urgency.
+
+This is "there exists" vs "for all" and the priors for both ought to be different.
+
+-------------------------
+

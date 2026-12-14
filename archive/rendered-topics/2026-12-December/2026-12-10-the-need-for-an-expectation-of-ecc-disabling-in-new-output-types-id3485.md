@@ -954,14 +954,14 @@ Perhaps it would be better to allay this outcome by deploying the bare minimum o
 
 -------------------------
 
-harding | 2026-12-13 17:26:12 UTC | #78
+harding | 2026-12-13 21:02:32 UTC | #78
 
 [quote="sipa, post:76, topic:3485"]
 the point is making sure secp521r1 disabling isn’t considered confiscation.
 
 [/quote]
 
-Would it be sufficient to require the ECC-using merkle leaves commit to a taptweak of "I accept that this script may be rendered inoperable at any time, possibly without warning, and it is solely my responsibility to ensure that I have a working alternative non-ECC script."  (Or something to that effect.)  That's a Ricardian contract to accepting the risk, making the disablement not be confiscation.
+Would it be sufficient to require the ECC-using merkle leaves commit to a ~~taptweak~~ tagged hash of "I accept that this script may be rendered inoperable at any time, possibly without warning, and it is solely my responsibility to ensure that I have a working alternative non-ECC script."  (Or something to that effect.)  That's a Ricardian contract to accepting the risk, making the disablement not be confiscation.
 
 I think putting legalese in consensus is silly, but I'm also unconvinced that the Tripwire as designed is logically sound: anyone who believes an ECC break is a risk will provide a non-ECC alternative spend path, Tripwire or not; conversely, anyone who doesn't believe an ECC break is a risk has no reason to worry about the Tripwire; therefore the Tripwire does not bias behavior.  I also think that putting a warning about disablement in consensus has no significant value over just putting a warning in the BIP (people who pay no heed to the BIP are also unlikely to pay heed to required strings), but it's essentially costless and seems to me that it accomplishes the stated goal.
 
@@ -1082,6 +1082,154 @@ It allows ECC paths to remain available during the transition, with eventual ECC
 Regarding the scaling concerns you raised, I’m certainly not an expert and would welcome your suggestions. However, I don’t see a fundamental conflict between sipa’s proposal and the issues you’re discussing. It seems to give protocols like Spark and Ark time to develop PQC alternatives before ECC paths are eventually disabled.
 
 Am I missing something?
+
+-------------------------
+
+shinobi | 2026-12-13 19:58:33 UTC | #87
+
+There is no "just figure out PQC alternatives." SHRINCS fundamentally is incapable of supporting those protocols. We would need entirely new signature schemes to even be able to *start* trying to bring those protocols back.
+
+Under this roadmap, a switch just flips one day, and we lose all of our materially adopted second layer scaling solutions except Lightning itself, which has already demonstrated it is a horrible fit for a direct end-user facing tool (and will itself be enormously more expensive and cumbersone under SHRINCS).
+
+-------------------------
+
+Specter1 | 2026-12-13 20:23:20 UTC | #88
+
+[quote="KaixuanZ, post:86, topic:3485"]
+Given the cost of mounting a practical quantum attack, smaller transactions may also remain reasonably safe using legacy ECC addresses for quite some time.
+
+[/quote]
+
+if precomputation is possible, as Tim explained, the expensive part is done once, and each key after that is cheap to attack. So small amounts aren't really protected by being small. And who decides what counts as small? It's arbitrary,
+
+[quote="shinobi, post:87, topic:3485"]
+Under this roadmap, a switch just flips one day, and we lose all of our materially adopted second layer scaling solutions except Lightning itself, which has already demonstrated it is a horrible fit for a direct end-user facing tool (and will itself be enormously more expensive and cumbersone under SHRINCS).
+
+[/quote]
+
+If the tripwire ever fires, it's because P-521 is no longer secure. Why would anyone keep using those L2s, even great ones like the ones you mention, on top of broken curve? No serious protocol would allow that, and no wallet would take the risk of letting its users keep funds in something vulnerable. With or without the tripwire, people would move to SHRINCS after a break anyway. The tripwire just makes the cutoff automatic, so you don't have to be glued to the news to protect your coins.
+
+-------------------------
+
+shinobi | 2026-12-13 20:54:18 UTC | #89
+
+[quote="Specter1, post:88, topic:3485"]
+If the tripwire ever fires, it’s because P-521 is no longer secure.
+
+[/quote]
+
+No, it does not. This is the entire assumed and taken for granted premise that all of you keep coming to the table with, and it is not true. It means that the curve has broken, it does not say through what means, it does not say what the cost to break it was, it gives zero specifics of anything.
+
+As has been pointed out numerous times in all of these threads in the last week, the security of a UTXO is not a binary true or false situation. It is a balance between the cost to break a key securing a UTXO, and the value that UTXO is securing. If the value returned by expending that cost does not exceed the cost, no economically rational actor will incur that cost. 
+
+This entire conversation continues circling back to a reductionist and over-simplified characterization of security, and that is just not the reality in the real world. This is not a "oh we will just port these L2s", or "it's 100% not safe in all situations if the tripwire triggers!", it is not possible with the existing proposed signature schemes, it is not binary in the reality of how a crypto-economic system functions in the real world. 
+
+At this point, I am just utterly flabberghasted at how willing some people seem to be to make these decisions on behalf of users, lecturing like a stern parent, when *that decision **literally** removes from these users the option to have any affordable or scalable way to even use Bitcoin in the scenario you are painting*.
+
+-------------------------
+
+Specter1 | 2026-12-13 21:38:39 UTC | #90
+
+[quote="shinobi, post:89, topic:3485"]
+No, it does not. This is the entire assumed and taken for granted premise that all of you keep coming to the table with, and it is not true. It means that the curve has broken, it does not say through what means, it does not say what the cost to break it was, it gives zero specifics of anything.
+
+[/quote]
+
+Fair, a trip doesn't tell you how it was done or what it cost. But that's exactly the problem: when it fires, nobody has a full paper explaining the attack. Understanding it could take months or years, and we can't sit back and calmly work out whether it's dangerous in the meantime. A public break is a clear enough signal.
+
+I agree security isn't binary, it's cost vs value. But if precomputation works, the first key is the expensive one and the rest get a lot cheaper, so small UTXOs are at risk too. And any amount we'd call "safe enough" is arbitrary, nobody's going to agree on it. And no one wants to hear there's some threshold below which their coins aren't safe, especially when things can move this fast.
+
+Even as an opt-in, I think it's worth having. It doesn't take any freedom away: you can still use ECC, you just keep a SHRINCS path next to it. What you're asking for is complete freedom and that's where I disagree. Freedom matters, but not at the expense of security. Security is the foundation, without it Bitcoin just disappears.
+
+-------------------------
+
+shinobi | 2026-12-13 22:14:58 UTC | #91
+
+[quote="Specter1, post:90, topic:3485"]
+And any amount we’d call “safe enough” is arbitrary, nobody’s going to agree on it. And no one wants to hear there’s some threshold below which their coins aren’t safe, especially when things can move this fast.
+
+[/quote]
+
+That is the basis of arguing for secp256k1/ECC *inside of P2MR* to be able to have optionality. Having the new safe output type puts the user in full control over when or to whom any ECC public keys are revealed, and having access to SHRINCS means that *any output can spend using SHRINCS too* in the event that the environment changes and a user judges the safety of using ECC inadequate at spending time.
+
+-------------------------
+
+fjahr | 2026-12-13 22:46:37 UTC | #92
+
+[quote="conduition, post:77, topic:3485"]
+But doing so would ignite fierce consensus debate, because it would confiscate coins: According to the consensus rules we *all agreed to deploy,* using ECC on P2MR with no fallback leaf was acceptable, so people will do it, and would be completely in-the-right to do so. There was no codified contract enforcing that a PQ backup leaf was necessary.
+
+[/quote]
+
+I am assuming that the BIP would prescribe that the PQC leaf needs to be included in the construction of the P2MR output with the clear warning of possible ECC disabling/loss of funds. Isn't that a codified contract? If you don't follow the BIP you are going to have a bad time even if it works out for you for some time, see the current ledger issue. Anyone asking to get their funds back from those hacks will likely get the same reaction as the reaction to the Mt. Gox recovery BIP earlier this year. The users who have funds in vulnerable outputs would get a heads-up and still move their funds if the deactivation happens through a soft fork. A big debate really could only happen after the fork is activated and users discover they actually can't move their funds because of an issue in the wallet. That could be the non-inclusion of a PQC leaf or a wrong implementation of the PQC leaf or something else. But I don't think it would be different from any of these "wallet made an error and now the funds are gone" cases we have unfortunately been seeing a lot lately.
+
+Responding to the above fit into this message but the bigger point actually I wanted to make before I started to catch up on this thread is that I don't believe Tripwire would make an actual difference in the development practice at the wallet implementation level and if that is the case then by default we should rather avoid the additional complexity in the consensus rules and save ourselves the dangers that come with that.
+
+What do I mean by no difference in practice? The premise is that in a non-tripwire world there will be wallet developers in the future that see a big fat rule/warning in the PQ BIP that tells them they MUST include the PQC leaf or otherwise they seriously risk loss (theft) of funds and to that they just shrug and don't implement this when they implement this new output type in their wallet software. Keep in mind that we are talking about at least 6 months in the future and these yolo-devs will certainly use AI for their development. In 6 months Claude Sonnet will have the capabilities of \~Fable 5.2 at probably the same price, so even if they are dirt cheap they should have today's (public) top-notch frontier AI capabilities. So these yolo-devs for some reason will tell their agent to implement the PQ BIP WITHOUT the PQC leaf included. Claude would obviously use BDK or similar by default but in this case it couldn't do that and would need to either write a custom implementation or make its own insecure BDK fork. On top of that I am 90% sure Claude will even refuse to do that for them! It will probably just shut down and close their account for trying to evade the spec and build insecure software. So these devs will need to find some abliterated open-weights model that builds this for them. What would be their motivation to do this if they are not outright malicious?
+
+So these same yolo-devs would not do this if there is instead a note in the BIP that tells them they MUST include the PQC leaf or otherwise they seriously risk loss of funds because there is a consensus rule (Tripwire) that may deactivate the ECC leaves when at the same time the champion for this consensus rule says:
+
+[quote="sipa, post:1, topic:3485"]
+Its goal isn't even to be triggered
+
+[/quote]
+
+I just don't see the people that I described above being impressed by this instead. Why would they be more scared of "the funds may be stolen, or frozen by a trigger we don't expect to fire" than "the funds may be stolen and possibly confiscated by a future soft fork"? I think we can communicate the possibility of deactivation clearly enough that nobody can accidentally miss it and if tripwire isn't actually triggered we will have to do a new soft fork to deactivate the ECC path either way.
+
+Note: This is particularly in response to the PQC-leaf inclusion motivation argument for tripwire, there are others like protection of multiparty protocol ECC leaf usage (EDIT: sipa mentioned it in this thread now as well) that I have seen now that I need to think more about. But this may move me to favor inclusion of opt-in tripwire.
+
+-------------------------
+
+Specter1 | 2026-12-13 22:40:12 UTC | #93
+
+[quote="shinobi, post:91, topic:3485"]
+That is the basis of arguing for secp256k1/ECC *inside of P2MR* to be able to have optionality. Having the new safe output type puts the user in full control over when or to whom any ECC public keys are revealed, and having access to SHRINCS means that *any output can spend using SHRINCS too* in the event that the environment changes and a user judges the safety of using ECC inadequate at spending time.
+
+[/quote]
+
+https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637
+
+That works if your ECC pubkey never leaks. But it's an OR: anyone who gets the ECC pubkey can spend through the ECC leaf, and the SHRINCS leaf doesn't stop them. So the escape only works with perfect key hygiene, and the data says most people don't have it.
+
+@Faycal numbers show it pretty well. Around 7.19M BTC (35.7% of supply) already has its pubkey out there. 87% of the value on reused addresses arrived after the key was already public, people just keep sending to them. P2WSH, where a lot of multisig lives, is at 44.1%. And that's without counting leaked xpubs.
+
+P2MR won't fix those habits. People will think their secp256k1 leaf is safe because there's a SHRINCS path next to it, but that's only true if their hygiene is good and they're following the news closely enough to move in time if secp256k1 breaks. For most users, that's not going to happen, and their secp256k1 leaf in P2MR would be no safer than an old address.A hybrid doesn't have that problem, since an attacker would need to break both curves. You and a few others can handle it, but you're a small minority, and the protocol has to account for everyone else.
+
+-------------------------
+
+conicalflask | 2026-12-13 23:30:15 UTC | #94
+
+[quote="Specter1, post:93, topic:3485"]
+but that’s only true if their hygiene is good and they’re following the news closely enough to move in time if secp256k1 breaks.
+
+[/quote]
+
+It's true if their hygiene is good, **or** they're following the news closely enough to move in time.
+
+It's certainly true that people have bad hygiene as far as public keys go, but how much of that is because our ecosystem at large has widely denied (and somehow, a portion continues to deny) the security benefits of withholding your public key? The protocol implies that it's no big deal to expose your public key via p2pk, p2ms and p2tr. No BIP has ever suggested that you should worry about public key exposure.
+
+Bitcoin's use of asymmetric cryptography is different to just about everything else using asymmetric cryptography. We have the almost unique benefit of being able to rely **only** on ephemeral public keys revealed **only** at spend time, with a time-bounded attack window. Not only have we not told people to take advantage of that, we've told them *not* to in our actions.
+
+How many wallets and exchanges might have implemented protections against sending to addresses with exposed public keys, had we simply indicated that doing so was worthwhile (for reasons other than privacy, which people all to happily dismiss)?
+
+-------------------------
+
+Specter1 | 2026-12-13 23:42:31 UTC | #95
+
+[quote="conicalflask, post:94, topic:3485"]
+It’s certainly true that people have bad hygiene as far as public keys go, but how much of that is because our ecosystem at large has widely denied (and somehow, a portion continues to deny) the security benefits of withholding your public key? The protocol implies that it’s no big deal to expose your public key via p2pk, p2ms and p2tr. No BIP has ever suggested that you should worry about public key exposure.
+
+[/quote]
+
+Users are free, and back then reuse was seen more as a privacy concern than a theft risk. But educating millions of users to use their wallets correctly isn't possible, especially in the time window we have. The Tripwire is there to avoid relying on that. It coordinates everyone at the same time, so each individual risk doesn't turn into a systemic risk for everyone. Most people don't even realize the risks they're taking, for themselves or for Bitcoin as a whole.
+
+-------------------------
+
+conicalflask | 2026-12-14 00:03:10 UTC | #96
+
+Will we have a tripwire for whatever PQ scheme we end up settling on for general use? Unless and until we have a scheme with a **proven** minimum security which we find acceptable, it will always be possible for our signature scheme to be broken.
+
+Maybe we *do* want to have a tripwire for any such schemes. But teaching people to use their wallets correctly, admitting that doing so includes not unnecessarily exposing public keys, and building an ecosystem which self-enforces that as much as possible is another (not mutually exclusive) way to attain protection.
 
 -------------------------
 

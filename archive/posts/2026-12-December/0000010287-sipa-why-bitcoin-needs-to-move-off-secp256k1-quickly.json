@@ -7,15 +7,15 @@
   "cooked": "<p>Great write-up, <a class=\"mention\" href=\"/u/real-or-random\">@real-or-random</a>, I agree entirely.</p>\n<p>I want to highlight one aspect of it, because it is for me the most impactful aspect, even though it is rather technical.</p>\n<p>Today\u2019s assumption that elliptic curve cryptography has n/2 bits of security is based on the assumption that elliptic curves have <strong>no exploitable structure</strong> beyond being a cyclic group. It isn\u2019t merely \u201cn/2 is the best known attack\u201d (which is also true), but it is known to be the best we can do without exploitable structure.</p>\n<p><em>Any</em> improvement beyond n/2 means that contrary to our assumptions, there is <em>some</em> exploitable structure in there. And once the door to those is open, I doubt whatever attack was found will be the best one.</p>\n<p>To me, this means it is time to work on moving away from secp256k1, much as that pains me as the original author of libsecp256k1. And I believe that implies we should not continue supporting secp256k1 as an option within an output type designed to migrate away from it, except as an additive-security hybrid.</p>\n<p>It is entirely possible that the concerns turn out to be unfounded. If that is the case, it is entirely possible to amend the proposal to include a secp256k1 option still, or soft fork it back in as an additional option later. Going in the other direction is however not an option.</p>",
   "post_number": 29,
   "post_type": 1,
-  "posts_count": 41,
+  "posts_count": 44,
   "updated_at": "2026-12-12T23:40:20.219Z",
   "reply_count": 3,
   "reply_to_post_number": null,
   "quote_count": 0,
   "incoming_link_count": 6,
-  "reads": 73,
-  "readers_count": 72,
-  "score": 254.6,
+  "reads": 81,
+  "readers_count": 80,
+  "score": 286.2,
   "yours": false,
   "topic_id": 3588,
   "topic_slug": "why-bitcoin-needs-to-move-off-secp256k1-quickly",
@@ -42,7 +42,7 @@
   "actions_summary": [
     {
       "id": 2,
-      "count": 13
+      "count": 15
     }
   ],
   "moderator": false,
@@ -63,11 +63,11 @@
     {
       "id": "+1",
       "type": "emoji",
-      "count": 13
+      "count": 15
     }
   ],
   "current_user_reaction": null,
-  "reaction_users_count": 13,
+  "reaction_users_count": 15,
   "current_user_used_main_reaction": false,
   "can_accept_answer": false,
   "can_unaccept_answer": false,
