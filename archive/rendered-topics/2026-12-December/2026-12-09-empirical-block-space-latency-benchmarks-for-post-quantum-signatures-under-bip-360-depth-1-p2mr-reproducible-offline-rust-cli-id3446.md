@@ -301,3 +301,34 @@ Most of the saving arrives by 20 coins: stateless falls from 3,340 vB at one coi
 
 -------------------------
 
+bruce-104 | 2026-12-14 10:59:20 UTC | #13
+
+Hi,
+
+Thanks for putting these comparisons together. I ran a benchmark using the same depth-one P2MR model with one input and two outputs.
+
+The following table separates measured verification CPU from modelled transaction weight.
+
+| Verifier | Signature | Median CPU | p95 CPU | Modelled vsize |
+|----|---:|---:|---:|---:|
+| Native libsecp256k1 Schnorr | 64 B | 33.57 µs | 41.91 µs | 172 vB |
+| SHRINCS reference, stateful depth 1 | 548 B | 1.049 ms | 1.283 ms | 297 vB |
+| SHRINCS reference, stateful depth 10 | 693 B | 1.127 ms | 1.313 ms | 334 vB |
+| **Optimised SHRINCS**, stateful depth 10 | 693 B | 196.58 µs | 292.30 µs | 334 vB |
+| SHRINCS reference, stateless fallback | 5,777 B | 6.97 ms | 8.20 ms | 1,605 vB |
+| Retained SHRINCS build, stateless fallback | 5,777 B | 6.91 ms | 8.92 ms | 1,605 vB |
+|  |  |  |  |  |
+
+
+At the same 693-byte signature size, median CPU fell from 1.127 ms to 0.197 ms; stateless fallback was essentially unchanged. The SHRINCS paths still use Python, whereas Schnorr is native. These aren’t Bitcoin Core script-execution timings.
+
+I can share the synthetic fixtures, raw timings and offline replay if useful.
+
+A native SHRINCS verifier measured against the same libsecp256k1 baseline seems like the next useful comparison.
+
+Thanks,
+
+Bruce
+
+-------------------------
+
