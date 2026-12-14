@@ -901,7 +901,7 @@ Fully agreed. We need to take into account the costs for every option. I tried t
 
 -------------------------
 
-sjors | 2026-12-14 09:13:26 UTC | #47
+sjors | 2026-12-14 09:43:30 UTC | #47
 
 [quote="sipa, post:29, topic:3588"]
 *Any* improvement beyond n/2 means that contrary to our assumptions, there is *some* exploitable structure in there. And once the door to those is open, I doubt whatever attack was found will be the best one.
@@ -914,6 +914,8 @@ And I believe that implies we should not continue supporting secp256k1 as an opt
 [/quote]
 
 I do think offering secp256k1 behind a hash is useful, because we don't know if the attack is so bad that it can take in-flight coins (in the short run). Some people may prefer to take their chances with that, holding off on P521 for a while, and they also don't want to pay 3x^[3x fees for the signature itself, but the full transaction fee increases much less than that] for the hybrid.
+
+*Update*: it's not just the cost in fees, it's also the engineering effort needed for wallet software to quickly support at least some part of the new soft-fork. It just needs to bump the SegWit version and spend a leaf instead of key-path. Though even that is more work than spending-to-taproot was...^[https://whentaproot.org]
 
 That choice comes with a foot-gun. If over time the attack does become cheap, those people have to _change their descriptor_ to remove the secp256k1 path entirely. They may realize this only when it's too late, and have to result to private mempool broadcast. Still, in the soft-fork-soon scenario, my inclination is to allow it, but make this trade-off very clear and recommend the hybrid (especially for long-term storage).
 
