@@ -2,7 +2,7 @@
   "id": 10392,
   "name": "Jonathan Bulkeley",
   "username": "jonathanbulkeley",
-  "avatar_template": "/user_avatar/delvingbitcoin.org/jonathanbulkeley/{size}/2729_2.png",
+  "avatar_template": "/letter_avatar_proxy/v4/letter/j/90db22/{size}.png",
   "created_at": "2026-12-14T05:03:56.471Z",
   "cooked": "<aside class=\"quote no-group\" data-username=\"Danblitz\" data-post=\"10\" data-topic=\"3615\">\n<div class=\"title\">\n<div class=\"quote-controls\"></div>\n<img alt=\"\" width=\"24\" height=\"24\" src=\"https://delvingbitcoin.org/letter_avatar_proxy/v4/letter/d/6bbea6/48.png\" class=\"avatar\"> Danblitz:</div>\n<blockquote>\n<p>Doug Ellsley\u2019s PWLR sounds good to me</p>\n</blockquote>\n</aside>\n<p>Yes, a break in Bitcoin\u2019s own cryptography is different from individual users being hacked, and I agree we should do all we can to avoid it. We still differ on owners who are alive but late, though. I\u2019m glad PWLR looks like common ground; Doug\u2019s draft is here: <a href=\"https://github.com/dlite-hub/bips/blob/ab9fcf95b33c38c5008719c69905a7c72442f074/bip-pwlr.md\" class=\"inline-onebox\" rel=\"noopener nofollow ugc\">bips/bip-pwlr.md at ab9fcf95b33c38c5008719c69905a7c72442f074 \u00b7 dlite-hub/bips \u00b7 GitHub</a></p>",
   "post_number": 11,
