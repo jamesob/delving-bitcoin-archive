@@ -1,6 +1,6 @@
 # SHRINCS: subaccounts for stateful signatures after a seed restore
 
-sjors | 2026-12-14 12:42:53 UTC | #1
+sjors | 2026-12-14 12:44:35 UTC | #1
 
 People seem reluctant about stateless signing for SHRINCS. There's also the common suggestion of only using a single static key. I think we should fully embrace stateless signing, and there's no need for key reuse.
 
@@ -10,11 +10,11 @@ I wrote a draft BIP that lets you keep using one seed. It's similar to the per-d
 
 * The identifier is two hardened path levels, a "subaccount": `m/360'/coin_type'/account'/g1'/g2'/…`, 62 bits. A device that generated the seed uses `0'/0'`, so a restore from the seed alone still finds everything. A device that got the seed from outside draws its own `g1'/g2'` and signs statefully only for coins there. It signs statelessly everywhere else.
 * On-chain backup. Every transaction that spends a coin from outside the device's own subaccount carries a (masked) 12-byte `OP_RETURN` and sends its change to the own subaccount. 
-* A wallet only hands out receive addresses of the new subaccount once an announcement has 6 confirmations. It can optionally still receive at `0'/0'`, but should warn the user that this is expense.
+* A wallet only hands out receive addresses of the new subaccount once an announcement has 6 confirmations. It can optionally still receive at `0'/0'`, but should warn the user that this is expensive.
 
 The draft (still mostly vibed): https://git.sprovoost.nl/bips/prs/e0baba4a
 
-My agent is implementing it in Bitcoin Core's wallet, HWI, all the device firmwares - including a WASM-based Trezor. It should have [web-based demo](https://nadonet.sprovoost.nl) ready later today.
+My agent is implementing it in Bitcoin Core's wallet, HWI and all the device firmwares - including a [WASM-built Trezor](https://git.sprovoost.nl/trezor-firmware/prs/283a3ae6). It should have [web-based demo](https://nadonet.sprovoost.nl) ready later today.
 
 -------------------------
 
