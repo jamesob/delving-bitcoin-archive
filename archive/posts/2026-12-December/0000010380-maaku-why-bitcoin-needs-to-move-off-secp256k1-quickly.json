@@ -7,7 +7,7 @@
   "cooked": "<p>It is not strange. The two statements are asymmetrical.</p>\n<p>(1) These organizations are changing, or have set schedules to change signing algorithms across some product lines. This is an expensive reallocation of developer resources on a short timescale. This is significant information.</p>\n<p>(2) These organizations are not changing all signing algorithms across all product lines, that we can see. In other words there exist some products they run or support which have not had key rotation announced. This is not meaningful information because it is the default prior: one expects that across a large organization there are many products or services for which migration will be harder (e.g. HSMs are involved, deployed keys, or coordination with other orgs) and delay in these is practical reality, not indicative of lack of urgency.</p>\n<p>This is \u201cthere exists\u201d vs \u201cfor all\u201d and the priors for both ought to be different.</p>",
   "post_number": 45,
   "post_type": 1,
-  "posts_count": 48,
+  "posts_count": 49,
   "updated_at": "2026-12-14T00:08:55.832Z",
   "reply_count": 0,
   "reply_to_post_number": 44,
